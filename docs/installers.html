@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Installers &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ARM device image readiness" href="arm-devices.html" />
+    <link rel="prev" title="Artifact formats" href="artifacts.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="installers">
+<h1>Installers<a class="headerlink" href="#installers" title="Link to this heading">¶</a></h1>
+<p>The detailed research notes for future d-i overlays, initrd repacking, scripts
+and GTK customization are in <a class="reference internal" href="live-build-reference.html"><span class="std std-doc">the live-build reference guide</span></a>.</p>
+<p>ARM64 Calamares finalization uses the <code class="docutils literal notranslate"><span class="pre">target_unmount</span></code> policy in
+<code class="docutils literal notranslate"><span class="pre">configs/customization/calamares.json</span></code>. The native Calamares 3.3.14
+<a class="reference external" href="https://github.com/calamares/calamares/blob/v3.3.14/src/libcalamares/partition/Mount.cpp">partition unmount helper</a>
+hardcodes a 10-second process timeout. The observed QEMU installation exceeded
+that timeout even though the target was no longer mounted when inspected later;
+this establishes the timeout failure, not its precise performance cause.
+For selected architectures (currently only <code class="docutils literal notranslate"><span class="pre">aarch64</span></code>), the builder deploys a
+standalone Python <code class="docutils literal notranslate"><span class="pre">umount</span></code> job with the same required sequence identity and
+emergency flag. Its per-command timeout defaults to 300 seconds. It flushes the
+target filesystem, reads <code class="docutils literal notranslate"><span class="pre">/proc/self/mountinfo</span></code>, unmounts only that target and
+its descendants from deepest to shallowest, then verifies no mounts remain.
+Actual errors are reported to Calamares, without forced or lazy unmounting;
+the native best-effort ZFS pool export behavior is retained. Other architectures
+keep their native module. Apply policy changes with a clean ISO rebuild.
+Rebuilt Debian 12, Debian 13 and Debian Testing ARM64 media completed Calamares
+installation and boot testing in QEMU.</p>
+<p>The separate <code class="docutils literal notranslate"><span class="pre">validation_timeout</span></code> policy defaults to 1800 seconds for each
+target preparation, encrypted-unlock preparation and boot-validation command.
+The previous 300-second limit was exceeded during ARM64 testing; a later
+inspection of the same Devuan 5 target showed successful validation despite
+Calamares reporting a timeout. Validation now emits timestamped phase messages
+to stderr and <code class="docutils literal notranslate"><span class="pre">var/log/installer/deb-dev-validation.log</span></code> inside the target,
+without exposing key contents. All boot, crypttab and embedded-key checks
+remain mandatory. The increased limit still requires rebuilt-media testing.
+Implemented initrd editing, shared live-package cleanup and JSON options are
+documented in <a class="reference internal" href="live-build-applied.html"><span class="std std-doc">the applied improvements guide</span></a>.
+The <a class="reference internal" href="installer-flow-audit.html"><span class="std std-doc">installation-flow audit</span></a> documents lifecycle
+validation, identity handling and the optional d-i autologin question.</p>
+<p>For desktop d-i installations, automatic login can be selected near the end of
+installation or preseeded with <code class="docutils literal notranslate"><span class="pre">d-i</span> <span class="pre">deb-dev/autologin</span> <span class="pre">boolean</span> <span class="pre">true</span></code>. It defaults
+to false. Policy and LightDM/SDDM/GDM mappings live in
+<code class="docutils literal notranslate"><span class="pre">configs/debian-installer/autologin.json</span></code>; account passwords, disk encryption
+and sudo policy are unchanged by this choice.</p>
+<section id="calamares-live-installer">
+<h2>Calamares live installer<a class="headerlink" href="#calamares-live-installer" title="Link to this heading">¶</a></h2>
+<p>Calamares optionally suggests the interface language from the country reported
+by KDE’s GeoIP service and the timezone from its timezone endpoint. These
+lookups require internet access but do not make it an installation requirement.
+Without a response, the installer keeps its language and uses the live system’s
+timezone (UTC is the configured fallback). Language, regional formats and
+timezone can still be reviewed and changed before installation. Shared module
+configuration applies to both Debian and Devuan and requires no systemd service.</p>
+<p>Calamares is available only on a live ISO with a desktop. The builder installs
+the <code class="docutils literal notranslate"><span class="pre">configs/software/calamares.json</span></code> package profile, deploys the custom
+Calamares settings, creates the desktop launcher and adds the live-session
+polkit rule.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--desktop<span class="w"> </span>kde<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-calamares<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>Validation rejects Calamares without a desktop, on VM/container output, or in
+installer-only modes.</p>
+<p>The Calamares software profile explicitly includes <code class="docutils literal notranslate"><span class="pre">cryptsetup</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cryptsetup-bin</span></code> and <code class="docutils literal notranslate"><span class="pre">cryptsetup-initramfs</span></code> for encrypted installations. Both
+init-system sequences configure and rebuild the installed initramfs after
+writing crypttab and removing live packages, before generating GRUB settings.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">grubcfg</span></code> job writes <code class="docutils literal notranslate"><span class="pre">/etc/default/grub</span></code> directly (<code class="docutils literal notranslate"><span class="pre">prefer_grub_d:</span> <span class="pre">false</span></code>).
+Its native partition detection enables <code class="docutils literal notranslate"><span class="pre">GRUB_ENABLE_CRYPTODISK=y</span></code> when GRUB must
+read encrypted boot files, while leaving it unset for an unencrypted separate
+<code class="docutils literal notranslate"><span class="pre">/boot</span></code>. The alternate Calamares output <code class="docutils literal notranslate"><span class="pre">grub.d/00calamares</span></code> is unsuitable here:
+<code class="docutils literal notranslate"><span class="pre">grub-install</span></code> needs the main defaults file and Debian’s drop-in loader expects
+a <code class="docutils literal notranslate"><span class="pre">.cfg</span></code> suffix.</p>
+<p>Installer storage support is shared by Calamares and d-i live through
+<code class="docutils literal notranslate"><span class="pre">configs/storage/installer.json</span></code>: cryptsetup, its initramfs integration and
+LVM are installed in the target package pass, rather than being live-only
+dependencies. <code class="docutils literal notranslate"><span class="pre">systemd-cryptsetup</span></code> is additionally selected for the configured
+systemd suites that ship this split package; Bookworm does not require it.</p>
+</section>
+<section id="debian-installer">
+<h2>Debian Installer<a class="headerlink" href="#debian-installer" title="Link to this heading">¶</a></h2>
+<p>The three modes use the selected distribution’s official d-i kernels and
+initrds for the suite and dpkg architecture. Debian profiles use Debian images;
+Devuan profiles use Devuan’s native installer. They never reuse the live kernel.
+The existing <code class="docutils literal notranslate"><span class="pre">--with-debian-installer</span></code> flag selects either distribution’s d-i.</p>
+<p>Before packing a d-i live filesystem, the builder materializes hardlinked regular
+files under <code class="docutils literal notranslate"><span class="pre">/boot</span></code>. This preserves their contents and metadata while allowing
+installation onto a separate <code class="docutils literal notranslate"><span class="pre">/boot</span></code> filesystem: BusyBox tar cannot restore
+hardlinks between <code class="docutils literal notranslate"><span class="pre">/boot</span></code> and <code class="docutils literal notranslate"><span class="pre">/usr/lib/modules</span></code> across filesystems. The installer
+also verifies the copied usr-merge layout and executable loader before native
+configuration hooks, and requires a successful check before finishing.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Installer source</p></th>
+<th class="head"><p>Installation behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">live</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/cdrom</span></code></p></td>
+<td><p>Copies <code class="docutils literal notranslate"><span class="pre">/live/filesystem.squashfs</span></code>, preserving the built desktop, packages and customizations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">netinstall</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">images/netboot</span></code></p></td>
+<td><p>Minimal bootable ISO; installs the system from network repositories</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">netboot</span></code></p></td>
+<td><p>Official <code class="docutils literal notranslate"><span class="pre">images/netboot/netboot.tar.gz</span></code></p></td>
+<td><p>PXE/TFTP boot tree; installs through the network</p></td>
+</tr>
+</tbody>
+</table>
+<p>Debian testing/Forky and Sid use the official daily d-i images from
+<code class="docutils literal notranslate"><span class="pre">https://d-i.debian.org/daily-images/{architecture}/daily</span></code>, paired with installer
+components from Sid. The installed system still uses the selected target suite.
+The builder requires an exact match between the installer kernel and module
+udebs. Live ISO builds resolve and freeze those inputs before toolchain setup,
+rootfs bootstrap or SquashFS compression; later build stages use that same set.
+Stable Debian and Devuan keep their suite-specific installer images. Explicit
+installer mirror overrides select the archive image layout instead of daily images.</p>
+<p>Installer-only netinstall and netboot builds skip rootfs bootstrap and package
+installation. A netinstall ISO here is a minimal network installer, without a
+local base-package repository; it requires a working network connection.</p>
+<p>Mode sources, download policy, live preseeding, component exclusions and menu
+labels are configured in <code class="docutils literal notranslate"><span class="pre">configs/debian-installer/media.json</span></code>.</p>
+<section id="coherent-installer-bundles-during-archive-updates">
+<h3>Coherent installer bundles during archive updates<a class="headerlink" href="#coherent-installer-bundles-during-archive-updates" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">bundle</span></code> policy in <code class="docutils literal notranslate"><span class="pre">configs/debian-installer/media.json</span></code> applies to live
+Debian and Devuan installer media. Each bundle contains the original text and
+available graphical images, the udeb index and every selected udeb. Image hashes
+come from the native <code class="docutils literal notranslate"><span class="pre">SHA256SUMS</span></code>; package hashes come from the selected index.
+Kernel ABI must match. Embedded component versions are recorded for diagnostics;
+normal native userspace updates do not require identical versions in the image
+and archive. The target live kernel may differ from the installer kernel.</p>
+<p>The resolver first tries the configured native archive. If Debian’s daily images
+lag behind Sid, it tries timestamped
+<a class="reference external" href="https://snapshot.debian.org/">Debian Snapshot</a> repositories around the images’
+publication time. These repositories supply installer components only; the
+installed system retains its requested distribution and normal APT sources.
+Download and generation retries are bounded and configurable.</p>
+<p>Only a completely downloaded and verified bundle becomes <code class="docutils literal notranslate"><span class="pre">last-good.json</span></code>.
+Bundles are stored under
+<code class="docutils literal notranslate"><span class="pre">cache/installer-bundles/{family}/{suite}/{architecture}/{source}</span></code> and rechecked
+before use. An unchanged image checksum list reuses the frozen set without
+reading a newer package index. If refreshing fails, the last verified complete
+bundle is retained. Build reports record its identifier, kernel, repository and
+manifest/index hashes. Initrd customization modifies staged copies only.</p>
+<p>Devuan uses the same cache and fallback mechanism with its own native images,
+merged archive and required <code class="docutils literal notranslate"><span class="pre">choose-init</span></code> component. It never falls back to
+Debian images, repositories or bundles. No Devuan snapshot endpoint is configured
+by default; <code class="docutils literal notranslate"><span class="pre">bundle.snapshot_mirrors.devuan</span></code> can supply a native HTTPS archive
+with a <code class="docutils literal notranslate"><span class="pre">{timestamp}</span></code> placeholder when one is available. A first build still needs
+a coherent upstream set: without a compatible archive/snapshot or a previously
+verified bundle, it stops during preflight rather than producing broken media.
+Netinstall and netboot remain network installer modes outside this live bundle
+policy.</p>
+</section>
+<section id="devuan-installer-origins-and-init-selection">
+<h3>Devuan installer origins and init selection<a class="headerlink" href="#devuan-installer-origins-and-init-selection" title="Link to this heading">¶</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">distributions</span></code> map supplies family defaults before explicit runtime
+overrides. For Devuan, images come from
+<code class="docutils literal notranslate"><span class="pre">https://pkgmaster.devuan.org/devuan/dists/{suite}/main/installer-{architecture}/current/images/</span></code>;
+udeb indexes and their <code class="docutils literal notranslate"><span class="pre">pool/DEVUAN</span></code> / <code class="docutils literal notranslate"><span class="pre">pool/DEBIAN</span></code> payloads come from
+<code class="docutils literal notranslate"><span class="pre">https://pkgmaster.devuan.org/merged</span></code>. This follows the
+<a class="reference external" href="https://www.devuan.org/get-devuan">official Devuan download guide</a>.
+Do not derive image URLs from the merged APT mirror. Image and archive origins
+can be overridden separately with <code class="docutils literal notranslate"><span class="pre">runtime.installer.image_mirror</span></code> and
+<code class="docutils literal notranslate"><span class="pre">runtime.installer.archive_mirror</span></code>, or the direct configuration keys
+<code class="docutils literal notranslate"><span class="pre">installer_image_mirror</span></code> and <code class="docutils literal notranslate"><span class="pre">installer_mirror</span></code> respectively.</p>
+<p>Devuan uses its own udeb cache namespace and <code class="docutils literal notranslate"><span class="pre">Origin</span></code> / <code class="docutils literal notranslate"><span class="pre">Label</span></code> metadata. Live
+media include the native <code class="docutils literal notranslate"><span class="pre">choose-init</span></code> module and show its SysVinit, OpenRC or
+runit selection dialog. The build’s selected init is the initial suggestion;
+the question is marked unseen so that the installer asks for confirmation.
+All three init package sets and their dependency closures are downloaded
+separately for offline installation, since the alternatives can conflict.
+Set <code class="docutils literal notranslate"><span class="pre">runtime.installer.init_ask:</span> <span class="pre">false</span></code> for an unattended install that retains
+the build’s selected init and downloads only that init’s package set.
+Kernel ABI matching and SHA256 validation of udebs
+remain mandatory, including packages inherited from Debian through the merged
+archive. This does not replace Devuan’s forked installer components with their
+Debian counterparts.</p>
+<p>Devuan’s native <code class="docutils literal notranslate"><span class="pre">choose-init</span></code> calls target APT directly rather than using the
+installer’s <code class="docutils literal notranslate"><span class="pre">apt-install</span></code> CD-handling helper. For live installs, the builder
+therefore bind-mounts the current <code class="docutils literal notranslate"><span class="pre">/cdrom</span></code> at <code class="docutils literal notranslate"><span class="pre">/target/media/deb-dev-installer</span></code>.
+A temporary target APT configuration selects this already available medium,
+disables CD autodetection and prevents independent remount/eject attempts.
+The normal CD identity database and package hash checks remain in use. The
+binding is shared across target package operations, including init selection;
+it is not a replacement for the native <code class="docutils literal notranslate"><span class="pre">choose-init</span></code> module.</p>
+<p>The media binding must be ready before final boot validation. Its finish hook
+runs after that validation and before native <code class="docutils literal notranslate"><span class="pre">15cdrom-detect</span></code>, releasing the
+binding and restoring/removing the temporary APT configuration before the
+normal installation-media eject step. The policy is under <code class="docutils literal notranslate"><span class="pre">target_cdrom</span></code> in
+<code class="docutils literal notranslate"><span class="pre">media.json</span></code>; it is enabled by default only for Devuan. The existing Debian
+flow is unchanged. Tests cover preparation/cleanup and a native APT CD-ROM
+fetch with media identification and a SHA256 check; the rebuilt Devuan ISO
+still requires a complete VM installation test.</p>
+<p>Automatically selected network-install profiles receive Devuan mirror/suite
+answers and the selected init answer. Explicit <code class="docutils literal notranslate"><span class="pre">--preseed</span></code> files and named
+profiles remain authoritative: their mirrors, suites and package selections
+must be suitable for Devuan. The shared GTK overlay and mandatory installation
+hooks are applied after staging the native initrds. Generated hook paths resolve
+directory aliases inside the archive, so <code class="docutils literal notranslate"><span class="pre">/lib</span> <span class="pre">-&gt;</span> <span class="pre">usr/lib</span></code> layouts receive
+partman hooks under <code class="docutils literal notranslate"><span class="pre">usr/lib/partman</span></code> while preserving the native alias. The
+editor never follows these links on the host and rejects alias loops, escapes
+from the archive root and non-directory parents before replacing the initrd.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>devuan-6<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--init-system<span class="w"> </span>sysvinit<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-debian-installer<span class="w"> </span>--di-mode<span class="w"> </span>live<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>Installer publication is suite-dependent. An image directory alone does not
+establish compatibility with the available module udebs. Missing or incompatible
+inputs fail preflight unless a complete verified native bundle is already
+cached; the builder does not substitute Debian or another Devuan suite.
+Configuration support is not a claim that every suite/architecture combination
+has compatible published media. Native source selection, repository composition,
+init answers and hook preservation are tested; these checks do not replace a
+complete VM installation and installed-disk boot.</p>
+</section>
+<section id="known-upstream-limitation-devuan-ceres-unstable">
+<h3>Known upstream limitation: Devuan Ceres / unstable<a class="headerlink" href="#known-upstream-limitation-devuan-ceres-unstable" title="Link to this heading">¶</a></h3>
+<p>Verified on <strong>2026-11-12</strong>, for <strong>amd64</strong>: no compatible native d-i image/module
+set is available from the checked official Ceres sources. Ceres is Devuan’s
+unstable branch; this limitation concerns Devuan, not Debian Sid.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Verified state</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://pkgmaster.devuan.org/devuan/dists/ceres/main/installer-amd64/20260628devuan1/images/">Dated installer images</a></p></td>
+<td><p>Build <code class="docutils literal notranslate"><span class="pre">20260628devuan1</span></code>; kernel <code class="docutils literal notranslate"><span class="pre">7.0.13+deb14-amd64</span></code>, recorded in <code class="docutils literal notranslate"><span class="pre">MANIFEST.udebs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pkgmaster.devuan.org/devuan/dists/ceres/main/installer-amd64/current/images/SHA256SUMS">Current image checksums</a></p></td>
+<td><p>Identical to the dated build’s <code class="docutils literal notranslate"><span class="pre">SHA256SUMS</span></code>; using the dated URL supplies the same images</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://pkgmaster.devuan.org/merged/dists/ceres/main/debian-installer/binary-amd64/Packages.gz">Merged Ceres installer index</a></p></td>
+<td><p>Module udebs only for <code class="docutils literal notranslate"><span class="pre">7.3.4+deb14-amd64</span></code>; no matching <code class="docutils literal notranslate"><span class="pre">7.0.13+deb14-amd64</span></code> modules</p></td>
+</tr>
+</tbody>
+</table>
+<p>The presence of <code class="docutils literal notranslate"><span class="pre">live-installer</span></code> and <code class="docutils literal notranslate"><span class="pre">choose-init</span></code> does not resolve this kernel
+ABI mismatch. A new Ceres live ISO with d-i cannot obtain its first complete
+bundle from these sources. Record this combination as <strong>blocked by upstream
+installer availability</strong>, not as a successfully validated installation path.
+The cache mechanism can preserve a compatible set once one becomes available;
+it cannot supply missing historical modules on its first use.</p>
+<p>Recheck this status when Devuan publishes updated native installer images or a
+matching native archive becomes available. Keep the compatibility check dynamic
+so a future coherent publication can work without removing a permanent block.
+Freia/Testing is a separate suite: its amd64 installer image directory returned
+HTTP 404 when checked on 2026-11-08; it has not been revalidated by this Ceres check.</p>
+</section>
+<section id="bios-installation-of-a-copied-live-system">
+<span id="id1"></span><h3>BIOS installation of a copied live system<a class="headerlink" href="#bios-installation-of-a-copied-live-system" title="Link to this heading">¶</a></h3>
+<p>The hybrid x86 ISO includes BIOS boot support and an offline <code class="docutils literal notranslate"><span class="pre">grub-pc</span></code>
+dependency closure. BIOS installation with encrypted LVM is supported with an
+unencrypted <code class="docutils literal notranslate"><span class="pre">/boot</span></code>, following the native
+<a class="reference external" href="https://www.debian.org/releases/bookworm/i386/ch06s03.en.html">Debian Installer layout</a>.
+GPT disks additionally require an unformatted BIOS Boot Partition, typically
+1 MiB with the <code class="docutils literal notranslate"><span class="pre">bios_grub</span></code> flag; see the
+<a class="reference external" href="https://www.gnu.org/software/grub/manual/grub/html_node/BIOS-installation.html">GRUB BIOS installation requirements</a>.</p>
+<p>On 2026-11-12, the i386 BIOS test exposed a copied-package conflict before
+GRUB installation: native <code class="docutils literal notranslate"><span class="pre">grub-installer</span></code> purges EFI GRUB packages, but
+<code class="docutils literal notranslate"><span class="pre">shim-signed:i386</span></code> depends on <code class="docutils literal notranslate"><span class="pre">grub-efi-ia32-bin</span></code> and prevents that purge.
+The package can be installed through recommendations even when it is absent
+from the build’s explicitly requested package list.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">bootloader_prepare</span></code> policy in <code class="docutils literal notranslate"><span class="pre">configs/debian-installer/media.json</span></code> now
+supplies <code class="docutils literal notranslate"><span class="pre">usr/lib/post-base-installer.d/95deb-dev-bootloader</span></code>. It purges copied
+<code class="docutils literal notranslate"><span class="pre">shim-signed</span></code> instances from the target only for BIOS installation, including
+an explicit native <code class="docutils literal notranslate"><span class="pre">ignore_uefi</span></code> selection. Native UEFI installs retain them.
+No forced dependency removal or autoremove is used; native <code class="docutils literal notranslate"><span class="pre">grub-installer</span></code>
+then performs its normal EFI-to-BIOS GRUB package cleanup and installation.
+The final target gate requires the preparation marker so an ignored hook
+failure cannot silently complete installation. Tests reproduce the dependency
+check with real dpkg in dry-run mode and verify BIOS/UEFI behavior and retries;
+the complete rebuilt-media BIOS installation still requires VM validation.</p>
+<p>The purge runs with a clean, noninteractive target debconf environment, closed
+installer protocol descriptor 3 and no input from the installer. In particular,
+it must not inherit <code class="docutils literal notranslate"><span class="pre">DEBIAN_HAS_FRONTEND</span></code> or <code class="docutils literal notranslate"><span class="pre">DEBCONF_*</span></code> variables: the native
+<code class="docutils literal notranslate"><span class="pre">shim-signed</span></code> post-removal script calls <code class="docutils literal notranslate"><span class="pre">db_purge</span></code>, which could otherwise reach
+the active d-i frontend instead of the target database. A regression test checks
+the child environment, input and descriptor isolation. The reported failure on
+2026-11-13 was a restarting d-i process with missing <code class="docutils literal notranslate"><span class="pre">debian-installer/main-menu</span></code>
+questions after BIOS package preparation; rebuilt-media validation of this
+isolation fix is pending.</p>
+<p>An earlier partitioning failure in the same test was caused by <code class="docutils literal notranslate"><span class="pre">/dev/sda1</span></code>
+remaining mounted as FAT at <code class="docutils literal notranslate"><span class="pre">/media</span></code>, so <code class="docutils literal notranslate"><span class="pre">mke2fs</span></code> correctly refused to format
+it. The installer CD was mounted separately from <code class="docutils literal notranslate"><span class="pre">/dev/sr0</span></code> at <code class="docutils literal notranslate"><span class="pre">/cdrom</span></code>.
+Unmounting that confirmed stale <code class="docutils literal notranslate"><span class="pre">/media</span></code> mount allowed partitioning to continue.
+This is separate from the GRUB dependency conflict; inspect mount sources
+before applying the same recovery to another installation.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">partition_media_cleanup</span></code> policy now embeds a shared helper and two native
+partman hooks in both Debian and Devuan live-install initrds: one before disk
+discovery, and one before partition commit/formatting. The helper releases the
+auxiliary <code class="docutils literal notranslate"><span class="pre">/media</span></code> mount only when the installer medium is present and its
+mount sources are independent. It preserves the sources mounted at <code class="docutils literal notranslate"><span class="pre">/cdrom</span></code>,
+<code class="docutils literal notranslate"><span class="pre">/hd-media</span></code>, <code class="docutils literal notranslate"><span class="pre">/isodevice</span></code> and <code class="docutils literal notranslate"><span class="pre">/run/live/medium</span></code>, including device aliases and
+loopback media backed by <code class="docutils literal notranslate"><span class="pre">/media</span></code>. Ambiguous, stacked or nested mounts are left
+alone. Unmounting uses no force, lazy or recursive options; busy mounts remain
+protected. Successful cleanup is logged under <code class="docutils literal notranslate"><span class="pre">deb-dev-partition-media</span></code>.</p>
+<p>Passing partitioning in one Debian VM did not establish a shared automatic fix;
+the previous builder had no dedicated pre-partition <code class="docutils literal notranslate"><span class="pre">/media</span></code> cleanup. Tests now
+execute the generated helper against simulated mount tables, including optical,
+USB and loopback installation sources, and verify that both text and GTK
+initrds receive the hooks for each distribution. A rebuilt Devuan installation
+must still confirm the automatic recovery in a VM.</p>
+</section>
+<section id="appearance-and-advanced-startup-options">
+<h3>Appearance and advanced startup options<a class="headerlink" href="#appearance-and-advanced-startup-options" title="Link to this heading">¶</a></h3>
+<p>The graphical installer uses the compact AçorOS Atlantic GTK2 theme, with a
+navy header, teal accents, visible keyboard focus and matching installer artwork.
+The banner fits 640-pixel-wide displays and leaves room on the right for native
+installer status text. The theme uses the Clearlooks engine already supplied
+by d-i; it does not require desktop packages or systemd. Native translations,
+language-specific fonts, keyboard navigation and zoom remain available.
+The GTK overlay includes the regular DejaVu Sans face alongside the bold and
+oblique faces supplied by the native udeb. This prevents body text and lists
+from falling back to bold; native title emphasis is preserved.
+The original text frontend and native high-contrast theme are preserved.</p>
+<p>GRUB and ISOLINUX offer additional native modes, configured through
+<code class="docutils literal notranslate"><span class="pre">extra_boot_entries</span></code> in <code class="docutils literal notranslate"><span class="pre">media.json</span></code>:</p>
+<ul class="simple">
+<li><p><strong>Expert install (text)</strong> exposes low-priority installation questions.</p></li>
+<li><p><strong>Rescue an installed system (text)</strong> starts d-i rescue mode.</p></li>
+<li><p><strong>Accessible install (graphical, high contrast)</strong> selects the original
+<code class="docutils literal notranslate"><span class="pre">theme=dark</span></code> accessibility theme. This entry is omitted when no graphical
+installer image is available.</p></li>
+</ul>
+<p>The GTK-only overlay lives in <code class="docutils literal notranslate"><span class="pre">configs/debian-installer/includes/gtk</span></code>; disable
+optional customization with <code class="docutils literal notranslate"><span class="pre">runtime.installer.customization.enabled:</span> <span class="pre">false</span></code>.
+It is embedded into graphical live-install, network-install and netboot initrds
+through the same validated repacking path. Required installation hooks keep
+their precedence over optional artwork. The editable banner source is
+<code class="docutils literal notranslate"><span class="pre">configs/debian-installer/artwork/banner.svg</span></code>. Regenerate the two PNG banners
+with <code class="docutils literal notranslate"><span class="pre">rsvg-convert</span></code> after editing it; the installer itself needs only the PNGs.</p>
+<p>For a disposable, representative GTK2 widget preview (not a full installation):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xvfb-run<span class="w"> </span>-a<span class="w"> </span>env<span class="w"> </span><span class="nv">GTK_IM_MODULE</span><span class="o">=</span>gtk-im-context-simple<span class="w"> </span><span class="nv">NO_AT_BRIDGE</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span>tools/preview-di.py<span class="w"> </span>--size<span class="w"> </span>640x480<span class="w"> </span>--output<span class="w"> </span>/tmp/di-preview.png
+</pre></div>
+</div>
+<p>The preview requires host GTK2 and the Clearlooks engine. <code class="docutils literal notranslate"><span class="pre">--gtk-path</span></code> can point
+to a GTK2 engine tree extracted from the matching <code class="docutils literal notranslate"><span class="pre">gtk2-engines-udeb</span></code>. Theme
+rendering, frontend isolation and boot-menu generation are checked locally;
+complete expert/rescue flows and the final appearance still require VM testing
+with a rebuilt ISO.</p>
+<p>Live ISO with d-i installing the built system:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-debian-installer<span class="w"> </span>--di-mode<span class="w"> </span>live<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>The live mode supplies a SHA256-verified local udeb repository, including
+<code class="docutils literal notranslate"><span class="pre">live-installer</span></code>, and a mandatory offline bootloader/storage repository. Its explicit
+architecture-specific package sets include the GRUB EFI/BIOS metapackages and
+their full dependency closures, even when those packages are already installed
+in the live root. Conflicting EFI and BIOS sets are resolved separately using an
+empty temporary APT status database; nothing is installed into the live system
+by this download step. This repository is automatic and does not require
+<code class="docutils literal notranslate"><span class="pre">--with-offline-repo</span></code>; that option still controls extra optional packages.
+Both text and
+graphical initrds embed the live preseed, so the manual menu entries also select
+SquashFS installation. The native <code class="docutils literal notranslate"><span class="pre">live-installer/mode</span></code> answer is <code class="docutils literal notranslate"><span class="pre">normal</span></code>:
+this installs a normal disk system rather than retaining live boot semantics.
+Desktop network-install preseed profiles are not selected automatically for
+live media. Live policy disables tasksel/package upgrades and network mirrors
+by default, enables the installation CD as an APT source, and avoids asking for
+another CD; explicitly selected preseed files still supply other answers.
+The ISO build fails if required bootloader packages are absent from its local
+repository. Package sets and CD preseeding are owned by <code class="docutils literal notranslate"><span class="pre">media.json</span></code>.
+The storage package set and its dependency closure are downloaded separately
+as well, even if already installed in the live filesystem. Native partman
+attempts to install cryptsetup/LVM but tolerates package-installation failures;
+their presence in the installer environment does not supply the target OS.
+The native Debian base-installer sets CD trust through its own <code class="docutils literal notranslate"><span class="pre">00trustcdrom</span></code>.
+The builder does not duplicate that authentication setting. A temporary APT
+file, sorted after the live system’s <code class="docutils literal notranslate"><span class="pre">99optimize</span></code>, disables recommendations
+during offline installation and applies <code class="docutils literal notranslate"><span class="pre">--force-confdef</span></code>/<code class="docutils literal notranslate"><span class="pre">--force-confold</span></code> to
+resolve dpkg conffile questions while preserving existing customizations. The
+finish hook removes this temporary policy. The prepared <code class="docutils literal notranslate"><span class="pre">.deb</span></code>
+files are indexed and checked before ISO creation.</p>
+<p>GRUB manages <code class="docutils literal notranslate"><span class="pre">/etc/default/grub</span></code> through <code class="docutils literal notranslate"><span class="pre">ucf</span></code>, separately from dpkg conffile
+handling. Live d-i installs temporarily add a destination-specific rule to the
+target’s <code class="docutils literal notranslate"><span class="pre">/etc/ucf.conf</span></code>, retaining the copied <code class="docutils literal notranslate"><span class="pre">/etc/default/grub</span></code> without a
+maintainer-version question. Other destinations keep their existing ucf policy.
+The original ucf configuration is backed up with its permissions and restored
+at completion; if it was originally absent, the temporary file is removed.
+This leaves normal ucf behavior available for future upgrades. Preparation and
+restoration are idempotent, and the final target validation requires evidence
+that the preservation policy was prepared. Paths and protected destinations
+are configured in <code class="docutils literal notranslate"><span class="pre">media.json</span></code> under <code class="docutils literal notranslate"><span class="pre">ucf_preservation</span></code>. Native GRUB package
+configuration, bootloader installation and final menu regeneration still run.
+The behavior follows <a class="reference external" href="https://manpages.debian.org/trixie/ucf/ucf.1.en.html">ucf’s preservation controls</a>
+and is tested against the native script with isolated state and debconf transport.</p>
+<p>The live source <code class="docutils literal notranslate"><span class="pre">file:/run/live/medium/repo/</span></code> is removed from the copied target:
+that mount path exists only in the running live session. A dedicated hook also
+temporarily saves inherited <code class="docutils literal notranslate"><span class="pre">sources.list</span></code>, <code class="docutils literal notranslate"><span class="pre">.list</span></code> and deb822 <code class="docutils literal notranslate"><span class="pre">.sources</span></code> files
+outside <code class="docutils literal notranslate"><span class="pre">sources.list.d</span></code>, before native d-i configures its CD source. The finish
+hook restores normal sources and leaves the live-only source removed. Paths and
+the live source template belong to <code class="docutils literal notranslate"><span class="pre">customization/offline-repository.json</span></code>.
+APT preparation runs separately from live-account cleanup so it cannot be
+skipped by an account-removal failure. Calamares target cleanup also removes
+the live-only APT source.</p>
+<p>The archive layout follows live-build’s <code class="docutils literal notranslate"><span class="pre">installer_debian-installer</span></code> and
+<code class="docutils literal notranslate"><span class="pre">binary_disk</span></code> scripts (reference reviewed at commit <code class="docutils literal notranslate"><span class="pre">531cdb985</span></code>): <code class="docutils literal notranslate"><span class="pre">.deb</span></code> files
+use <code class="docutils literal notranslate"><span class="pre">pool/&lt;component&gt;/&lt;prefix&gt;/&lt;source&gt;/</span></code>, udebs use <code class="docutils literal notranslate"><span class="pre">pool-udeb/</span></code>, and indexes
+remain separate. Each binary component gets the mirror’s <code class="docutils literal notranslate"><span class="pre">Release</span></code>; the
+top-level <code class="docutils literal notranslate"><span class="pre">Release</span></code> is generated by <code class="docutils literal notranslate"><span class="pre">apt-ftparchive</span> <span class="pre">release</span></code>, with its checksum
+sections. Live media declares <code class="docutils literal notranslate"><span class="pre">.disk/base_components</span></code>, <code class="docutils literal notranslate"><span class="pre">.disk/cd_type=live</span></code>,
+and the conventional <code class="docutils literal notranslate"><span class="pre">debian</span> <span class="pre">-&gt;</span> <span class="pre">.</span></code> symlink. These values belong to <code class="docutils literal notranslate"><span class="pre">media.json</span></code>.
+The optional flat <code class="docutils literal notranslate"><span class="pre">/repo</span></code> and target-source preservation hooks remain specific
+to this builder; this is not a full live-build backend.</p>
+<p>An installer hook removes the temporary live account, its sudo rule, generated
+live autologin settings and installer launchers before d-i configures the final
+user. The standard live-installer finish step removes live boot packages.
+After that purge and autoremove, a generated finish hook reinstates and marks
+the storage packages as manual, sets the configured cryptsetup initramfs option,
+and rebuilds every installed initramfs. It checks for cryptroot, LVM binaries
+and udev activation rules, and the encrypted-volume configuration when crypttab
+has entries. Missing support fails the hook instead of silently accepting an
+unbootable target. Failures return native finish-install status 10 to stop and
+return to the installer menu, since ordinary nonzero exits are only logged by
+that runner. This runs before restoring the final APT sources, while
+the offline CD is still usable. Modern Debian LVM activation uses the
+<a class="reference external" href="https://packages.debian.org/trixie/amd64/lvm2/filelist">packaged udev rules</a>,
+not a presumed <code class="docutils literal notranslate"><span class="pre">scripts/local-top/lvm2</span></code> file.
+Configured aliases also accept the older <code class="docutils literal notranslate"><span class="pre">/sbin</span></code> and <code class="docutils literal notranslate"><span class="pre">/lib/udev</span></code> archive paths.
+The network-install overlay late-command is not run on the copied live system.</p>
+<p>Installer-only netinstall ISO:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--di-mode<span class="w"> </span>netinstall<span class="w"> </span>--preseed<span class="w"> </span>server<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>PXE/TFTP netboot archive:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--di-mode<span class="w"> </span>netboot<span class="w"> </span>--preseed<span class="w"> </span>server<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>The netboot result is <code class="docutils literal notranslate"><span class="pre">.netboot.tar.gz</span></code> and contains the complete official d-i
+netboot tree plus the selected <code class="docutils literal notranslate"><span class="pre">preseed.cfg</span></code>, <code class="docutils literal notranslate"><span class="pre">early_command.sh</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">late_command.sh</span></code> when present. Named preseed files are resolved below
+<code class="docutils literal notranslate"><span class="pre">configs/debian-installer/</span></code>; an explicit filesystem path is also accepted.
+Missing explicit preseed files are validation errors.</p>
+<p>For PXE, serve the extracted archive through TFTP and configure the network’s
+DHCP boot settings. Optional preseed files in the archive must be exposed at
+the URL used by the PXE kernel command line.</p>
+</section>
+</section>
+<section id="calamares-completion-and-restart">
+<h2>Calamares completion and restart<a class="headerlink" href="#calamares-completion-and-restart" title="Link to this heading">¶</a></h2>
+<p>The final page selects <strong>Restart now</strong> by default. Clicking the final <strong>Done</strong>
+button after successful installation restarts the live system; the user can
+uncheck the option to remain in the live session. This does not start a timed
+restart before the final confirmation.</p>
+<p>The systemd variant uses <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">-i</span> <span class="pre">reboot</span></code>. The non-systemd variant uses
+<code class="docutils literal notranslate"><span class="pre">/sbin/shutdown</span> <span class="pre">-r</span> <span class="pre">now</span></code>, supplied by the selected init system. Their native
+<code class="docutils literal notranslate"><span class="pre">finished.conf</span></code> files are kept with the corresponding module overlays.
+Calamares disables restart after an installation failure. The existing
+live-medium-removal prompt remains part of the normal shutdown flow.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#calamares-live-installer">Calamares live installer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#debian-installer">Debian Installer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calamares-completion-and-restart">Calamares completion and restart</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="artifacts.html" title="previous chapter">Artifact formats</a></li>
+      <li>Next: <a href="arm-devices.html" title="next chapter">ARM device image readiness</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/installers.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

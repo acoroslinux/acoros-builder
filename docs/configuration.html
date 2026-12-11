@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Configuration profiles &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Build pipeline" href="build-pipeline.html" />
+    <link rel="prev" title="Getting started" href="getting-started.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="configuration-profiles">
+<h1>Configuration profiles<a class="headerlink" href="#configuration-profiles" title="Link to this heading">¶</a></h1>
+<p>Operational settings are distributed by responsibility. <code class="docutils literal notranslate"><span class="pre">configs/catalog.json</span></code>
+is a loading index containing paths, not another copy of the settings. The
+former monolithic <code class="docutils literal notranslate"><span class="pre">runtime.json</span></code> is no longer needed.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Responsibility</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">build/cli.json</span></code>, <code class="docutils literal notranslate"><span class="pre">build/policy.json</span></code></p></td>
+<td><p>CLI defaults, automatic profiles, feature packages and required tools</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">build/artifact-naming.json</span></code></p></td>
+<td><p>Artifact naming template, image/installer labels and UTC build timestamp format</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">debian-installer/media.json</span></code></p></td>
+<td><p>Installer sources, live component repository, preseeding and target cleanup policy</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">architectures/*.json</span></code></p></td>
+<td><p>Architecture aliases, kernel suffixes (including non-PAE i386), EFI targets, image packages and optional bootable-suite/kernel-flavor restrictions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system/generic.json</span></code>, <code class="docutils literal notranslate"><span class="pre">rt.json</span></code>, <code class="docutils literal notranslate"><span class="pre">cloud.json</span></code></p></td>
+<td><p>Kernel package templates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system/systemd.json</span></code>, <code class="docutils literal notranslate"><span class="pre">sysvinit.json</span></code>, <code class="docutils literal notranslate"><span class="pre">openrc.json</span></code>, <code class="docutils literal notranslate"><span class="pre">runit.json</span></code></p></td>
+<td><p>Init packages, live-config and zram package selection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system/defaults.json</span></code>, <code class="docutils literal notranslate"><span class="pre">global_build.json</span></code></p></td>
+<td><p>System defaults and build overrides</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system/&lt;distro&gt;.json</span></code></p></td>
+<td><p>Repository suite, mirrors and components; APT fallbacks use the default distro profile</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boot/policy.json</span></code>, <code class="docutils literal notranslate"><span class="pre">boot/&lt;loader&gt;.json</span></code></p></td>
+<td><p>Boot defaults, image dependencies and selectable loader packages</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">live-users/*.json</span></code></p></td>
+<td><p>Account credentials and groups; <code class="docutils literal notranslate"><span class="pre">policy.json</span></code> owns shell and permissions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">services/*.json</span></code></p></td>
+<td><p>Selectable service profiles; <code class="docutils literal notranslate"><span class="pre">policy.json</span></code> owns automatic services and masks</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">customization/session-audio.json</span></code></p></td>
+<td><p>Per-user PipeWire startup for sessions without systemd</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">desktops/session-defaults.json</span></code>, <code class="docutils literal notranslate"><span class="pre">display-managers/*.json</span></code></p></td>
+<td><p>Session detection, PAM fallback and manager-specific templates</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">customization/*.json</span></code></p></td>
+<td><p>One policy per subject: zram, Samba, Flathub, branding, themes, overlays and polkit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">customization/offline-repository.json</span></code></p></td>
+<td><p>Live APT source URI/template and installer source backup paths</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">images/*.json</span></code></p></td>
+<td><p>Separate SquashFS, ISO and disk settings</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">toolchain/defaults.json</span></code></p></td>
+<td><p>Isolated build host, dependency packages and pinned keyring metadata</p></td>
+</tr>
+</tbody>
+</table>
+<p>Paths in this table are relative to <code class="docutils literal notranslate"><span class="pre">configs/</span></code>. Files listed as module documents
+in the catalog are excluded from selectable profile lists and from profile-role
+validation. The architecture and kernel lookup maps are built from the actual
+profiles, so changing a suffix or EFI target has a single source of truth.</p>
+<p><code class="docutils literal notranslate"><span class="pre">custom_files/</span></code> is the shared AçorOS target filesystem overlay. Native GTK,
+GRUB, Plymouth, Calamares, preseed and shell files keep the formats required by
+their consumers. Conventional source paths map into their matching system
+locations; explicit <code class="docutils literal notranslate"><span class="pre">custom_files</span></code> entries handle exceptional destinations.
+The branding is applied to every selected Debian or Devuan release profile.</p>
+<p>Desktop-specific user defaults belong in
+<code class="docutils literal notranslate"><span class="pre">custom_files/desktops/&lt;desktop&gt;/</span></code>, using paths such as
+<code class="docutils literal notranslate"><span class="pre">&lt;desktop&gt;/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml</span></code>. The builder
+copies these trees through the generic overlay. Add a <code class="docutils literal notranslate"><span class="pre">.acoros-desktop-profile</span></code>
+marker file inside each desktop directory that contains defaults. The chroot
+hook merges only the selected desktop’s files into <code class="docutils literal notranslate"><span class="pre">/etc/skel</span></code> and the live
+user’s home, then removes marked directories for other desktops. For example,
+the XFCE file lands at
+<code class="docutils literal notranslate"><span class="pre">/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml</span></code> and in the
+live user’s matching <code class="docutils literal notranslate"><span class="pre">.config</span></code> path. Empty desktop scaffolds need no marker.
+The directory scaffolds mirror the selectable desktop profiles in
+<code class="docutils literal notranslate"><span class="pre">configs/desktops/</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">customization.overlay.profile_only</span></code> for build-time files that must not be
+copied into the live root filesystem. Paths are relative to the overlay
+source. Debian Installer overlays use this setting because their assets are
+copied into the installer initrd by the installer pipeline.</p>
+<p>Override a subset in the <code class="docutils literal notranslate"><span class="pre">runtime</span></code> object of the global JSON selected by
+<code class="docutils literal notranslate"><span class="pre">--config</span></code>. Objects merge recursively; lists inside <code class="docutils literal notranslate"><span class="pre">runtime</span></code> <strong>replace</strong> the
+default list, and <code class="docutils literal notranslate"><span class="pre">[]</span></code> explicitly removes it. For example:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;runtime&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;build&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;default_live_profile&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;liveuser&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;desktop_update_profiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;services&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;auto_enable&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;NetworkManager&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;cups&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;artifacts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;squashfs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;compression&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xz&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;block_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1M&quot;</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;disk&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;efi_size_mib&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">512</span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>This fragment is added alongside the usual <code class="docutils literal notranslate"><span class="pre">system</span></code>, <code class="docutils literal notranslate"><span class="pre">boot</span></code>, <code class="docutils literal notranslate"><span class="pre">hooks</span></code>, <code class="docutils literal notranslate"><span class="pre">cleanup</span></code>
+and <code class="docutils literal notranslate"><span class="pre">toolchain</span></code> settings. CLI options and selected profiles keep their existing
+precedence over runtime fallbacks. CLI defaults are read from the selected
+global JSON before parsing the remaining options. Automatic profile selection
+uses the global runtime policy; profile package lists still compose normally.</p>
+<p>Display-manager templates accept <code class="docutils literal notranslate"><span class="pre">{live_user}</span></code>, <code class="docutils literal notranslate"><span class="pre">{session}</span></code> and
+<code class="docutils literal notranslate"><span class="pre">{display_server}</span></code>. Only the selected manager is configured, and an existing
+packaged PAM policy is preserved. Account names, passwords and exact group
+membership remain in <code class="docutils literal notranslate"><span class="pre">configs/live-users/*.json</span></code>; changing a runtime policy does
+not copy the default account’s password into an explicitly selected account.</p>
+<p>Project defaults come from <code class="docutils literal notranslate"><span class="pre">configs/base_customizations.json</span></code>; global build
+settings come from <code class="docutils literal notranslate"><span class="pre">configs/global_build.json</span></code>. Selected profiles are then
+merged in this order: distribution, init system, architecture, variant,
+desktop, display-protocol support, kernel, bootloader, base software, requested
+software, services, and live user.</p>
+<p>The default live account comes from <code class="docutils literal notranslate"><span class="pre">configs/live-users/liveuser.json</span></code>, loaded
+before global customization settings. A named <code class="docutils literal notranslate"><span class="pre">--live-profile</span></code> is applied last;
+it uses its own credentials and exact group membership.</p>
+<p>Lists are merged without duplicates; dictionaries are merged recursively. JSON
+files must contain an object. Profile <code class="docutils literal notranslate"><span class="pre">packages</span></code> entries are normalized to the
+runtime <code class="docutils literal notranslate"><span class="pre">software</span></code> list. A variant may use <code class="docutils literal notranslate"><span class="pre">exclude_packages</span></code> after composition;
+the <code class="docutils literal notranslate"><span class="pre">minimal</span></code> variant uses this to remove nonessential convenience packages.
+Service profiles install their required package as well as enabling the unit.
+A selected live-user profile replaces the default group membership, so the
+<code class="docutils literal notranslate"><span class="pre">guest</span></code> profile never inherits <code class="docutils literal notranslate"><span class="pre">sudo</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Directory</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">configs/architectures</span></code></p></td>
+<td><p>User and dpkg architecture names</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aarch64</span></code> maps to <code class="docutils literal notranslate"><span class="pre">arm64</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configs/system</span></code></p></td>
+<td><p>Distribution, init, kernel, and variant</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">debian-12</span></code>, <code class="docutils literal notranslate"><span class="pre">openrc</span></code>, <code class="docutils literal notranslate"><span class="pre">generic</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">configs/desktops</span></code></p></td>
+<td><p>Desktop and display manager packages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xfce</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configs/software</span></code></p></td>
+<td><p>Optional package groups</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">development</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">configs/services</span></code></p></td>
+<td><p>Services to enable or disable</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">network</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configs/repos</span></code></p></td>
+<td><p>Optional user-supplied APT repository profiles</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">company</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">configs/boot</span></code></p></td>
+<td><p>Bootloader packages and settings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grub2-hybrid</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configs/hardware</span></code></p></td>
+<td><p>Device architecture/format defaults</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rpi4</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">configs/vm</span></code></p></td>
+<td><p>VM format, architecture support and guest packages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qemu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">configs/live-users</span></code></p></td>
+<td><p>Live-user name and exact group membership</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">guest</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Desktop profiles declare <code class="docutils literal notranslate"><span class="pre">session_type</span></code> (<code class="docutils literal notranslate"><span class="pre">x11</span></code>, <code class="docutils literal notranslate"><span class="pre">wayland</span></code>, or <code class="docutils literal notranslate"><span class="pre">both</span></code>) so a pure
+Wayland build does not install the complete Xorg profile. A profile can declare
+<code class="docutils literal notranslate"><span class="pre">supported_suites</span></code>; selecting it on another suite is rejected.</p>
+<p>Live and d-i login share the desktop session candidates declared in
+<code class="docutils literal notranslate"><span class="pre">desktops/session-defaults.json</span></code>. They select an installed candidate such as
+<code class="docutils literal notranslate"><span class="pre">plasma</span></code> or <code class="docutils literal notranslate"><span class="pre">plasmax11</span></code>, with an explicit <code class="docutils literal notranslate"><span class="pre">desktop_session</span></code> taking precedence.
+SDDM’s autologin session includes the <code class="docutils literal notranslate"><span class="pre">.desktop</span></code> extension in both environments.
+See <a class="reference internal" href="desktop-validation.html"><span class="std std-doc">desktop validation</span></a> for the test matrix and the
+difference between configuration checks and confirmed VM behavior.
+The <a class="reference internal" href="desktop-catalog.html"><span class="std std-doc">desktop catalog</span></a> lists the available profiles and their
+suite limits, including native shell sessions and standalone window managers.</p>
+<p>Desktop profiles can also declare <code class="docutils literal notranslate"><span class="pre">distribution_overrides</span></code>, keyed by distribution
+family (for example <code class="docutils literal notranslate"><span class="pre">devuan</span></code>) or release profile (for example <code class="docutils literal notranslate"><span class="pre">devuan-6</span></code>). Each
+entry accepts <code class="docutils literal notranslate"><span class="pre">packages</span></code>, <code class="docutils literal notranslate"><span class="pre">exclude_packages</span></code>, <code class="docutils literal notranslate"><span class="pre">display_manager</span></code>, <code class="docutils literal notranslate"><span class="pre">session_type</span></code>,
+<code class="docutils literal notranslate"><span class="pre">backports_mirror</span></code>, <code class="docutils literal notranslate"><span class="pre">backports_suite</span></code> and <code class="docutils literal notranslate"><span class="pre">apt_target_release</span></code>; family settings are applied before
+release settings. The target release applies to the package-install command,
+not a persistent global APT default. Stable Hyprland uses this to resolve its
+backports dependencies. XFCE on Devuan selects <code class="docutils literal notranslate"><span class="pre">xfce-polkit</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">policykit-1-gnome</span></code> on Daedalus, and excludes <code class="docutils literal notranslate"><span class="pre">mate-polkit</span></code>/<code class="docutils literal notranslate"><span class="pre">lxpolkit</span></code> to avoid
+competing authentication agents. This override does not apply to Debian or
+other desktops.
+Budgie uses session overrides to follow its upstream transition from X11 to
+Wayland on newer suites, including the corresponding display manager and Labwc.</p>
+<p>Hardware marked <code class="docutils literal notranslate"><span class="pre">experimental</span></code> is accepted with an explicit warning. The disk
+engine supports declarative raw boot-artifact offsets, reserved space before
+partitions, U-Boot <code class="docutils literal notranslate"><span class="pre">extlinux.conf</span></code>, and firmware trees. Vendor firmware remains
+external: required files must exist in the paths declared by the profile and
+can be supplied by a <code class="docutils literal notranslate"><span class="pre">configs/hooks/chroot/</span></code> script. Missing required
+files stop a real build instead of producing a knowingly unbootable image.</p>
+<p>Bootable formats automatically include the firmware profile. Rootfs tarballs
+and OCI images do not, which keeps container artifacts free of live-media and
+hardware-only packages.</p>
+<p>Examples:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cli.py<span class="w"> </span>--list-options
+python<span class="w"> </span>cli.py<span class="w"> </span>aarch64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--package-profile<span class="w"> </span>development<span class="w"> </span>--service-profile<span class="w"> </span>network<span class="w"> </span>--validate
+python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--live-profile<span class="w"> </span>guest<span class="w"> </span>--validate
+python<span class="w"> </span>cli.py<span class="w"> </span>--device<span class="w"> </span>rpi4<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--mode<span class="w"> </span>mock
+python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--vm-profile<span class="w"> </span>qemu<span class="w"> </span>--validate
+</pre></div>
+</div>
+<section id="toolchain-selection">
+<h2>Toolchain selection<a class="headerlink" href="#toolchain-selection" title="Link to this heading">¶</a></h2>
+<p>The global configuration accepts <code class="docutils literal notranslate"><span class="pre">toolchain.backend</span></code> values <code class="docutils literal notranslate"><span class="pre">auto</span></code>,
+<code class="docutils literal notranslate"><span class="pre">isolated-oci</span></code> and <code class="docutils literal notranslate"><span class="pre">isolated-tarball</span></code>. Real builds use an isolated build host;
+native execution is disabled. <code class="docutils literal notranslate"><span class="pre">auto</span></code> and <code class="docutils literal notranslate"><span class="pre">isolated-oci</span></code> reuse a verified cached
+tarball first, then bootstrap from the official Debian OCI image if none exists.
+<code class="docutils literal notranslate"><span class="pre">isolated-tarball</span></code> requires a verified local, cached or downloaded tarball.
+See <a class="reference internal" href="toolchain.html"><span class="std std-doc">toolchain configuration</span></a> for paths and checksums.</p>
+</section>
+<section id="additional-repositories">
+<h2>Additional repositories<a class="headerlink" href="#additional-repositories" title="Link to this heading">¶</a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">configs/repos/company.json</span></code> and select it with <code class="docutils literal notranslate"><span class="pre">--repo-profile</span> <span class="pre">company</span></code>.
+This optional directory is not needed for the built-in distro repositories.
+Profiles accept <code class="docutils literal notranslate"><span class="pre">repos</span></code> or <code class="docutils literal notranslate"><span class="pre">extra_repos</span></code>, containing APT source strings or
+objects such as:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;repos&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nt">&quot;url&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://packages.example.org/debian&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;suite&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;trixie&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;components&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;main&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;architectures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;amd64&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;signed_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/usr/share/keyrings/company.gpg&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;key_source&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;configs/keys/company.gpg&quot;</span>
+<span class="w">  </span><span class="p">}]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The local <code class="docutils literal notranslate"><span class="pre">key_source</span></code> file is copied into the target before APT metadata is
+updated. Relative key sources resolve from the project root. It requires a
+<code class="docutils literal notranslate"><span class="pre">signed_by</span></code> destination below <code class="docutils literal notranslate"><span class="pre">/usr/share/keyrings</span></code> or <code class="docutils literal notranslate"><span class="pre">/etc/apt/keyrings</span></code>.
+The builder does not disable authentication for third-party repositories.
+Repository profiles accept repeated and comma-separated names, like package
+and service profiles.</p>
+<p><code class="docutils literal notranslate"><span class="pre">systemd-boot</span></code> is available as a bootloader profile for disk output. ISO output
+uses GRUB2 or syslinux. Disk images use a matching kernel/initramfs pair,
+architecture-specific removable UEFI paths and an <code class="docutils literal notranslate"><span class="pre">/etc/fstab</span></code> for the ROOTFS
+and EFI labels. Live-only kernel options are removed from disk boot entries.</p>
+<p>Live boot is selected by the ISO kernel command line (<code class="docutils literal notranslate"><span class="pre">boot=live</span></code>). The builder
+must not persist <code class="docutils literal notranslate"><span class="pre">BOOT=live</span></code> in <code class="docutils literal notranslate"><span class="pre">/etc/initramfs-tools/conf.d/</span></code>: Calamares copies
+that directory to the installed system, then removes the live-boot backend.
+An installed initramfs forced into live mode would source a missing
+<code class="docutils literal notranslate"><span class="pre">/scripts/live</span></code> and terminate PID 1. Reused build roots have the builder’s old
+<code class="docutils literal notranslate"><span class="pre">live.conf</span></code> override removed before initramfs regeneration.</p>
+<p>Calamares shortcut policy is owned by <code class="docutils literal notranslate"><span class="pre">configs/customization/calamares.json</span></code>.
+The generated session helper checks the configured installer executable and the
+live kernel option before writing anything. It uses the current user’s XDG
+Desktop directory, with a configurable fallback, and does not assume a login
+name. Installer icons are no longer seeded into <code class="docutils literal notranslate"><span class="pre">/etc/skel</span></code> or unrelated home
+directories. The launchers also declare <code class="docutils literal notranslate"><span class="pre">TryExec</span></code>.</p>
+<p>Both init variants schedule <code class="docutils literal notranslate"><span class="pre">shellprocess&#64;cleanup-live-installer</span></code> after user
+creation, package removal and bootloader setup, immediately before unmounting.
+Its generated configuration removes the target’s installer autostart, helper,
+menu entry, polkit rule and generated desktop icons (including localized home
+directories and old skeleton copies). Every command is rooted in Calamares’
+<code class="docutils literal notranslate"><span class="pre">${ROOT}</span></code> target; a guard rejects an empty target or <code class="docutils literal notranslate"><span class="pre">/</span></code>. The live session’s
+installer remains available. Existing installed systems need a one-time removal
+of those old artifacts; the new build policy is not applied retroactively.</p>
+</section>
+<section id="audio-sessions-without-systemd">
+<h2>Audio sessions without systemd<a class="headerlink" href="#audio-sessions-without-systemd" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">configs/customization/session-audio.json</span></code> installs an XDG autostart entry and a
+user-session launcher for the selected non-systemd inits, when the PipeWire,
+WirePlumber and pipewire-pulse binaries are installed. It waits for the core
+socket before starting its clients. Commands, startup checks, retry limits and
+paths come from JSON. The launcher requires the user-owned <code class="docutils literal notranslate"><span class="pre">XDG_RUNTIME_DIR</span></code>
+provided by the login session, prevents duplicate launches with a per-user lock,
+and stops its children when it exits. The lock descriptor is not inherited by
+the audio processes. Systemd builds continue to use the packaged user units.</p>
+<p>The generated audio startup remains on the installed system. It is a user
+service, not a root system service. Verification used the native PipeWire 1.4.2
+stack, a private D-Bus session, a virtual sink and a PulseAudio client stream,
+including a second launch and a stop/restart cycle. Playback through guest
+hardware still needs checking in the rebuilt ISO.</p>
+<p>Overlay file copies replace destination symlinks such as Devuan’s XFCE
+<code class="docutils literal notranslate"><span class="pre">xsettings.xml</span></code> and <code class="docutils literal notranslate"><span class="pre">xfwm4.xml</span></code> alternatives links. Parent links are interpreted
+relative to the target rootfs (including merged <code class="docutils literal notranslate"><span class="pre">/usr</span></code> layouts); a destination
+must not resolve above that root. This lets the same desktop defaults apply
+on Debian and Devuan without writing through absolute links into the host.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#toolchain-selection">Toolchain selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-repositories">Additional repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#audio-sessions-without-systemd">Audio sessions without systemd</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="getting-started.html" title="previous chapter">Getting started</a></li>
+      <li>Next: <a href="build-pipeline.html" title="next chapter">Build pipeline</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/configuration.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Troubleshooting &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Development and verification" href="development.html" />
+    <link rel="prev" title="Portable build toolchain" href="toolchain.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="troubleshooting">
+<h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h1>
+<section id="read-only-filesystem">
+<h2>Read-only filesystem<a class="headerlink" href="#read-only-filesystem" title="Link to this heading">¶</a></h2>
+<p>The project root must be writable for default <code class="docutils literal notranslate"><span class="pre">workdir/</span></code>, <code class="docutils literal notranslate"><span class="pre">cache/</span></code>, and <code class="docutils literal notranslate"><span class="pre">output/</span></code>
+paths. If the source checkout is read-only, provide a writable checkout or bind
+mount it read-write. An explicit <code class="docutils literal notranslate"><span class="pre">--output</span></code> changes the final artifact location,
+but real builds still need writable work and cache directories.</p>
+</section>
+<section id="apt-or-bootstrap-failure">
+<h2>APT or bootstrap failure<a class="headerlink" href="#apt-or-bootstrap-failure" title="Link to this heading">¶</a></h2>
+<p>Confirm the selected distro profile has a valid <code class="docutils literal notranslate"><span class="pre">mirror</span></code>, <code class="docutils literal notranslate"><span class="pre">suite</span></code>, and non-empty
+<code class="docutils literal notranslate"><span class="pre">components</span></code>. The builder now stops on package-install/download failures. For a
+clean retry use <code class="docutils literal notranslate"><span class="pre">--clean</span> <span class="pre">--recreate-seed</span></code>; use <code class="docutils literal notranslate"><span class="pre">--no-clean</span></code> only with a known-good
+rootfs.</p>
+</section>
+<section id="stale-mounts">
+<h2>Stale mounts<a class="headerlink" href="#stale-mounts" title="Link to this heading">¶</a></h2>
+<p>Normal and exceptional exits unmount target/build-host filesystems. After a hard
+kill, inspect <code class="docutils literal notranslate"><span class="pre">findmnt</span></code> and unmount only paths below this project’s <code class="docutils literal notranslate"><span class="pre">workdir/</span></code>
+before deleting it.</p>
+</section>
+<section id="cleanup-and-retained-workdirs">
+<h2>Cleanup and retained workdirs<a class="headerlink" href="#cleanup-and-retained-workdirs" title="Link to this heading">¶</a></h2>
+<p>Real builds use <code class="docutils literal notranslate"><span class="pre">--clean</span></code> by default: the target architecture workdir is
+removed before a fresh build and again after success or failure. Use
+<code class="docutils literal notranslate"><span class="pre">--no-clean</span></code> to retain it for inspection or reuse a matching bootstrap marker.
+The builder refuses output paths inside <code class="docutils literal notranslate"><span class="pre">workdir/</span></code>, because those artifacts
+would otherwise be disposable staging data. A cleanup hook only removes its
+own exact hook-staging directory; it cannot select an arbitrary tree.</p>
+</section>
+<section id="cross-architecture">
+<h2>Cross architecture<a class="headerlink" href="#cross-architecture" title="Link to this heading">¶</a></h2>
+<p>The profile name remains <code class="docutils literal notranslate"><span class="pre">aarch64</span></code>, while Debian tools receive the <code class="docutils literal notranslate"><span class="pre">arm64</span></code> dpkg
+architecture. The host still needs matching binfmt/QEMU support to execute target
+binaries during a real cross-architecture build.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#read-only-filesystem">Read-only filesystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#apt-or-bootstrap-failure">APT or bootstrap failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#stale-mounts">Stale mounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cleanup-and-retained-workdirs">Cleanup and retained workdirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cross-architecture">Cross architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="toolchain.html" title="previous chapter">Portable build toolchain</a></li>
+      <li>Next: <a href="development.html" title="next chapter">Development and verification</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/troubleshooting.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

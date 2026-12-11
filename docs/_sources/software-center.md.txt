@@ -1,0 +1,97 @@
+# AçorOS Software Center
+
+The first desktop prototype reuses the APT backend and package model from the
+PeppermintOS Software Center, with a new Aurora UI interface. It is installed
+as `/usr/bin/acoros-software-center` and appears in the application menu.
+
+The application keeps its package catalog in SQLite under the user's XDG cache
+directory and loads it in pages. The interface uses a category sidebar, a
+searchable package catalog, and a details panel. Category filters work across
+APT and Flatpak packages, with dedicated Installed, Updates, and Flatpak views.
+Install, remove, update, and repository-refresh output appears in a separate
+operation dialog that can be reopened while the application remains open.
+
+The Settings window offers optional update checks at startup and a preference
+to include Flatpak applications in general results. Software Sources lists
+APT entries and Flatpak remotes. The APT editor adds deb822 `.sources` files
+and edits existing `.list` and `.sources` files. It imports public OpenPGP keys into
+dedicated keyrings under `/etc/apt/keyrings` after fingerprint confirmation.
+Use `Signed-By` to associate an imported key with its repository.
+Software Sources can install the Flatpak client through APT, add Flathub,
+enable or disable Flatpak remotes, and remove remotes when no installed
+applications depend on them. System-wide changes use `pkexec` when available;
+`sudo -A` is used only if `pkexec` is not installed. The application never
+collects or stores passwords and delegates sudo authentication to its configured
+askpass program.
+The interface always follows the active desktop theme. Preferences are stored in
+`$XDG_CONFIG_HOME/acoros/software-center/settings.json` (or
+`~/.config/acoros/software-center/settings.json` when `XDG_CONFIG_HOME` is unset).
+
+Check for updates refreshes APT and configured Flatpak metadata before listing
+available updates. Update system upgrades APT packages and Flatpak applications.
+Flatpak support is activated when Flatpak is installed and remotes are
+configured. Builder images that include `--with-flathub` install Flatpak and
+configure Flathub. Refresh catalog reindexes the metadata already present on
+the system without contacting repositories.
+
+PackageKit and Package Update Indicator handle periodic checks and desktop
+notifications. When both the indicator and the Software Center are present in
+the image, the indicator defaults to `/usr/bin/acoros-software-center --updates`.
+This opens the Updates view using the existing APT lists. Package installation
+requires confirmation in the Software Center.
+
+On an installed Btrfs system with Snapper, the AçorOS Snapshot Manager is
+available from the system menu and from Configuration in the Software Center.
+Enable protection for each detected subvolume you want to cover. The manager uses
+Snapper to create, list, and delete snapshots. It also shows the free space on
+the selected filesystem.
+
+The Software Center creates one snapshot per protected subvolume before
+installing, updating, or removing packages, including system and user Flatpak
+installations. A failed snapshot stops the package operation. The operation
+log reports any paths without protection. Automatic snapshots use Snapper's
+number cleanup policy with a limit of 10 per subvolume and a minimum age of
+30 minutes. Manual snapshots stay until deleted.
+
+Select a root snapshot and choose **Add to GRUB** to prepare a writable trial
+copy. Select its entry in GRUB after restarting. **Restore system** prepares
+the selected root for the next boot and adds an **AcorOS (before restore)**
+GRUB entry. It retains the original root and a bootable copy of the previous
+system. Restart after the manager reports success.
+
+Recovery supports a named Btrfs root subvolume, a separate mounted `/home`,
+and kernel and GRUB files stored on the root subvolume. It preserves the
+current mount configuration and keeps separately mounted filesystems in use,
+including during trial boots. The selected snapshot must contain a matching
+kernel, initramfs, and kernel modules.
+
+While open, the interface follows desktop appearance settings without assuming
+XFCE. It reads GTK settings from the active desktop's settings service, XSettings
+daemons, GTK configuration files, or `GTK_THEME`; Qt-oriented desktops and
+explicit Qt platform themes use the native Qt palette, with KDE color schemes
+read from `kdeglobals`. Standalone window managers can provide GTK preferences
+through XSettings or the standard GTK settings files. The application checks
+for appearance changes every five seconds and updates the Aurora palette
+without restarting.
+
+The selected Aurora UI Debian package and its source distribution are bundled
+under `configs/custom_files/`. The `chroot/05-install-acoros-software-center.sh`
+hook checks whether the package dependencies are available for the selected
+APT suite. If they are unavailable, it omits the launcher and application from
+that image. The hook installs Aurora UI without recommendations and lets APT
+resolve its declared Qt and PySide6 dependencies.
+
+When updating Aurora UI, replace both the Debian package and matching source
+archive in `configs/custom_files/`, then update this documentation if the
+version or dependency requirements change. The bundled Aurora source archive
+is retained in `/usr/share/doc/acoros-software-center/source/` alongside the
+installed copyright notice.
+
+The reused package model and APT backend retain the PeppermintOS Team notices
+and GPL-3.0-or-later licensing. Aurora UI is a separate GPL-3.0-only
+dependency. See the installed copyright information and bundled source archive.
+
+The interface is composed in Python through Aurora UI and rendered by Qt Quick.
+Aurora provides Qt-backed dock panels, dialogs, secondary windows, tables, and
+system theming. Add reusable controls to Aurora when the software center needs
+capabilities beyond its current component set.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verify the AçorOS ISO, prepare a bootable USB drive, and try the live desktop before installing.">
+  <meta name="theme-color" content="#101b20">
+  <title>First steps — AçorOS</title>
+  <link rel="icon" href="assets/acoros.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="assets/acoros.png" width="38" height="38" alt="">AçorOS</a>
+      <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="first-steps.html" aria-current="page">First steps</a>
+          <a href="release-notes.html">Release notes</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap inner-page">
+    <div class="page-intro">
+      <h1>First steps</h1>
+      <p>Try AçorOS from a USB drive before deciding whether to install it.</p>
+    </div>
+    <ol class="guide">
+      <li>
+        <h2>Download and verify the ISO</h2>
+        <p>Choose Cinnamon or XFCE on the <a href="downloads.html">Downloads page</a>. Calculate the SHA-256 sum of the downloaded file and compare it with the value listed for that edition and version.</p>
+        <dl class="commands">
+          <dt>Linux</dt><dd><code>sha256sum acoros.iso</code></dd>
+          <dt>macOS</dt><dd><code>shasum -a 256 acoros.iso</code></dd>
+          <dt>Windows PowerShell</dt><dd><code>Get-FileHash .\acoros.iso -Algorithm SHA256</code></dd>
+        </dl>
+        <p>Use your downloaded file name in place of <code>acoros.iso</code>. If the values differ, download a fresh copy and verify it again.</p>
+      </li>
+      <li>
+        <h2>Write the image to a USB drive</h2>
+        <p>Back up any files on the USB drive first. Writing the ISO erases the selected drive. In a USB image writer, select the ISO as the source, then check the capacity and name of the destination drive before starting.</p>
+      </li>
+      <li>
+        <h2>Start the live desktop</h2>
+        <p>Restart the computer and select the USB drive from its boot menu. In the live session, check that your display, audio, network, and input devices work with the edition you chose.</p>
+      </li>
+      <li>
+        <h2>Install when you are ready</h2>
+        <p>Back up important files from the computer. Open <strong>Install System</strong> on the live desktop, follow the installer, and review the disk and partition choices before confirming. Remove the USB drive when prompted after installation.</p>
+      </li>
+    </ol>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html"><img src="assets/acoros.png" width="32" height="32" alt="">AçorOS</a>
+      <div class="footer-links">
+        <a href="release-notes.html">Release notes</a>
+        <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Rootfs cleanup &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="AçorOS Software Center" href="software-center.html" />
+    <link rel="prev" title="Build hooks" href="hooks.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="rootfs-cleanup">
+<h1>Rootfs cleanup<a class="headerlink" href="#rootfs-cleanup" title="Link to this heading">¶</a></h1>
+<p>Before packaging, the builder unmounts every mountpoint below the target root and verifies that no host filesystem remains mounted there. It then performs a conservative cleanup inspired by the <code class="docutils literal notranslate"><span class="pre">live-build</span></code> cleanup stages: APT lists and downloaded archives, logs, temporary files, user caches, Python bytecode and builder metadata are removed. Required directories and package databases are preserved.</p>
+<p>The policy is controlled by the <code class="docutils literal notranslate"><span class="pre">cleanup</span></code> object in <code class="docutils literal notranslate"><span class="pre">configs/global_build.json</span></code>. Documentation, locales and package files are deliberately not removed automatically because doing so can break installed applications or accessibility.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">chroot</span></code> hook phase runs before unmounting and cleanup. <code class="docutils literal notranslate"><span class="pre">post-chroot</span></code> runs
+after artifact creation. Resource cleanup also runs on failure, independently
+of user hooks. Use <code class="docutils literal notranslate"><span class="pre">--no-rootfs-cleanup</span></code> to skip transient rootfs file removal;
+resource unmounting still takes place. See <a class="reference internal" href="hooks.html"><span class="std std-doc">hooks</span></a>.</p>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="hooks.html" title="previous chapter">Build hooks</a></li>
+      <li>Next: <a href="software-center.html" title="next chapter">AçorOS Software Center</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/chroot-cleanup.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

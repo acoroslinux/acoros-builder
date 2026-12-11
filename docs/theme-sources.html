@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Theme sources and customization &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="AçorOS Atlantic wallpaper collection" href="wallpaper-collection.html" />
+    <link rel="prev" title="AcorOS appearance themes" href="appearance.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="theme-sources-and-customization">
+<h1>Theme sources and customization<a class="headerlink" href="#theme-sources-and-customization" title="Link to this heading">¶</a></h1>
+<section id="yaru">
+<h2>Yaru<a class="headerlink" href="#yaru" title="Link to this heading">¶</a></h2>
+<p>The theme files under <code class="docutils literal notranslate"><span class="pre">configs/custom_files/themes/Yaru-red</span></code> and
+<code class="docutils literal notranslate"><span class="pre">configs/custom_files/themes/Yaru-red-dark</span></code>, and the corresponding icon themes,
+are generated from the <a class="reference external" href="https://github.com/ubuntu/yaru">upstream Yaru project</a>.
+The source archive was downloaded from the upstream repository and has SHA-256
+<code class="docutils literal notranslate"><span class="pre">212d37b0aede3e35f567934942e1b52ca10766a68d52726b469ff29ddd3d7837</span></code>.</p>
+<p>The upstream red accent was softened to <code class="docutils literal notranslate"><span class="pre">#B75062</span></code> before compiling GTK and icon
+assets. The GTK 3 and GTK 4 styles also add restrained six-pixel control
+rounding. The GTK 2 compatibility layer uses Murrine with the same palette.
+Yaru’s upstream license files and author list are installed alongside the
+theme under <code class="docutils literal notranslate"><span class="pre">/usr/share/doc/acoros-yaru-theme</span></code>.</p>
+</section>
+<section id="palette">
+<h2>Palette<a class="headerlink" href="#palette" title="Link to this heading">¶</a></h2>
+<p>The icon themes under <code class="docutils literal notranslate"><span class="pre">configs/custom_files/icons/Palette*</span></code> are based on the
+<a class="reference external" href="https://github.com/mjkim0727/Palette-icon-theme">upstream Palette icon theme</a>.
+The downloaded source archive has SHA-256
+<code class="docutils literal notranslate"><span class="pre">cbd4b3170c93a863f505a7a64481138f4a4d1012d987685b1d13b5657d6d9257</span></code>.</p>
+<p>Upstream files missing from the existing project variants were added while
+preserving files already customized for AcorOS. Their <code class="docutils literal notranslate"><span class="pre">index.theme</span></code> files use
+the matching Yaru-red variant, Breeze and <code class="docutils literal notranslate"><span class="pre">hicolor</span></code> fallbacks. Upstream notes that some Palette designs
+originate in Papirus; Papirus is not an installed theme dependency or a runtime
+fallback. The upstream README and GPL-3.0 license are installed under
+<code class="docutils literal notranslate"><span class="pre">/usr/share/doc/acoros-palette-theme</span></code>.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Theme sources and customization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#yaru">Yaru</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#palette">Palette</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="appearance.html" title="previous chapter">AcorOS appearance themes</a></li>
+      <li>Next: <a href="wallpaper-collection.html" title="next chapter">AçorOS Atlantic wallpaper collection</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/theme-sources.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

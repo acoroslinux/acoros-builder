@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Desktop and window-manager catalog &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="AcorOS appearance themes" href="appearance.html" />
+    <link rel="prev" title="Desktop baseline and validation" href="desktop-validation.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="desktop-and-window-manager-catalog">
+<h1>Desktop and window-manager catalog<a class="headerlink" href="#desktop-and-window-manager-catalog" title="Link to this heading">¶</a></h1>
+<p>The catalog contains 23 selectable profiles for PCs. The names below are the values for
+<code class="docutils literal notranslate"><span class="pre">--desktop</span></code>; <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">cli.py</span> <span class="pre">--list-options</span></code> lists the installed project profiles.
+Profiles use distribution packages and native appearance. Standalone window
+managers intentionally retain their own interaction model rather than adding a
+full desktop shell. New profiles require VM validation before release.</p>
+<section id="desktop-environments-and-shell-sessions">
+<h2>Desktop environments and shell sessions<a class="headerlink" href="#desktop-environments-and-shell-sessions" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">budgie</span></code>, <code class="docutils literal notranslate"><span class="pre">cinnamon</span></code>, <code class="docutils literal notranslate"><span class="pre">enlightenment</span></code>, <code class="docutils literal notranslate"><span class="pre">gnome</span></code>, <code class="docutils literal notranslate"><span class="pre">gnome-flashback</span></code>, <code class="docutils literal notranslate"><span class="pre">kde</span></code>, <code class="docutils literal notranslate"><span class="pre">lxde</span></code>, <code class="docutils literal notranslate"><span class="pre">lxqt</span></code>, <code class="docutils literal notranslate"><span class="pre">mate</span></code>, <code class="docutils literal notranslate"><span class="pre">sugar</span></code>, <code class="docutils literal notranslate"><span class="pre">ukui</span></code>, <code class="docutils literal notranslate"><span class="pre">xfce</span></code>.</p>
+<p>Sugar is an educational shell for PCs.
+Select <code class="docutils literal notranslate"><span class="pre">--desktop</span> <span class="pre">gnome</span></code> for GNOME and the native GNOME Classic login option.
+GNOME Flashback keeps its own X11 session and native screen locker. Enlightenment
+uses its native X11 session in this profile.
+UKUI is enabled where its full package set is available in Debian; the
+corresponding Devuan package set is incomplete in the checked snapshots.
+Budgie selects X11/LightDM on stable and oldstable, and its native
+Wayland/Labwc session with SDDM on testing and unstable. This follows the
+packaged 10.10 transition instead of forcing the older session type.</p>
+</section>
+<section id="standalone-x11-window-managers">
+<h2>Standalone X11 window managers<a class="headerlink" href="#standalone-x11-window-managers" title="Link to this heading">¶</a></h2>
+<p>Stacking sessions use <code class="docutils literal notranslate"><span class="pre">fluxbox</span></code>, <code class="docutils literal notranslate"><span class="pre">icewm</span></code> or <code class="docutils literal notranslate"><span class="pre">openbox</span></code>. Tiling sessions use <code class="docutils literal notranslate"><span class="pre">awesome</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bspwm</span></code>, <code class="docutils literal notranslate"><span class="pre">i3</span></code> or <code class="docutils literal notranslate"><span class="pre">qtile</span></code>.</p>
+</section>
+<section id="additional-wayland-compositors">
+<h2>Additional Wayland compositors<a class="headerlink" href="#additional-wayland-compositors" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">hyprland</span></code>, <code class="docutils literal notranslate"><span class="pre">labwc</span></code>, <code class="docutils literal notranslate"><span class="pre">sway</span></code>, <code class="docutils literal notranslate"><span class="pre">wayfire</span></code>.</p>
+<p>The greeter remains on X11 while the selected session uses Wayland. Labwc uses
+its native startup-command interface. Wayfire receives its packaged example
+configuration with a session-services entry. Its effective runtime configuration
+fills absent keyboard defaults from the installed system settings, preserving
+explicit user choices and the original file.</p>
+</section>
+<section id="minimum-session-integration">
+<h2>Minimum session integration<a class="headerlink" href="#minimum-session-integration" title="Link to this heading">¶</a></h2>
+<p>Complete standalone X11 sessions appear as <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span> <span class="pre">(complete</span> <span class="pre">session)</span></code> in the
+login manager. Autologin and the installers select their <code class="docutils literal notranslate"><span class="pre">deb-dev-&lt;name&gt;</span></code> session
+entries. These sessions provide D-Bus activation, XDG autostart, authentication
+and screen-lock services, and stop their owned processes when the window
+manager exits. An individual autostart failure does not abort login.</p>
+<p>Terminal commands used by native examples are installed, including xterm and
+urxvt. The bspwm and sxhkd examples are copied unchanged from the installed
+package to <code class="docutils literal notranslate"><span class="pre">/etc/skel</span></code>, only when no configuration is present. Native
+window-manager configuration and existing user configuration remain authoritative.
+LXDE keeps its native panel and desktop startup, explicitly starts its power
+manager, and uses light-locker instead of the obsolete xscreensaver startup line.</p>
+</section>
+<section id="automated-verification">
+<h2>Automated verification<a class="headerlink" href="#automated-verification" title="Link to this heading">¶</a></h2>
+<p>The November 2026 amd64 audit accepted 540 of 594 configurations across nine
+distribution profiles. It checked the declared package names against the
+distribution archives and resolved all 480 distinct suite and desktop
+combinations with native APT, including package exclusions and recommendations.
+Debian’s <code class="docutils literal notranslate"><span class="pre">testing</span></code> profile shared the Forky snapshot for that audit.</p>
+<p>The automated session checks cover generated launcher syntax, native example
+preservation, logout cleanup, autostart failures, keyboard defaults, and Budgie’s
+protocol transition. These checks do not replace boot and installation tests in
+VMs. A real bootable desktop build also checks that the target contains a
+login-session file matching the selected desktop before packaging the artifact.</p>
+<p>The December 2026 audit resolved the live ISO package sets with Calamares for
+all 2,137 accepted combinations of the then-current 65 desktop profiles, nine distribution
+profiles, and five builder architectures. Debian Testing and Debian 14 used
+identical package indexes on each checked architecture. Bookworm and Daedalus
+have no native RISC-V archive and are rejected for bootable RISC-V builds.
+On Devuan Excalibur, Freia, and Ceres, ARMHF builds omit
+<code class="docutils literal notranslate"><span class="pre">desktop-base</span></code>. The package pulls in a theme that requires an unavailable
+version of <code class="docutils literal notranslate"><span class="pre">libgtk-3-0</span></code> on that architecture. Cinnamon and LXQt require
+<code class="docutils literal notranslate"><span class="pre">desktop-base</span></code> in those suites, as does GNOME on Excalibur. Those ARMHF
+combinations are rejected before package installation.</p>
+</section>
+<section id="suite-availability">
+<h2>Suite availability<a class="headerlink" href="#suite-availability" title="Link to this heading">¶</a></h2>
+<p>The table describes amd64 configuration eligibility. Graphical boot evidence
+is in <a class="reference internal" href="desktop-validation.html"><span class="std std-doc">Desktop baseline and validation</span></a>. Package checks
+are time-sensitive for moving suites. Debian testing follows the Forky column.
+A dash means the profile is rejected before building.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile</p></th>
+<th class="head"><p>Bookworm</p></th>
+<th class="head"><p>Trixie</p></th>
+<th class="head"><p>Forky</p></th>
+<th class="head"><p>Sid</p></th>
+<th class="head"><p>Daedalus</p></th>
+<th class="head"><p>Excalibur</p></th>
+<th class="head"><p>Freia</p></th>
+<th class="head"><p>Ceres</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">awesome</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bspwm</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">budgie</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cinnamon</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enlightenment</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fluxbox</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gnome</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gnome-flashback</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hyprland</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i3</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">icewm</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kde</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">labwc</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lxde</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lxqt</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mate</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">openbox</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qtile</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sugar</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sway</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ukui</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wayfire</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+<td><p>—</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xfce</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+<p>Stable Hyprland uses the corresponding official backports archive. GNOME and
+GNOME Flashback remain excluded on Freia and Ceres because of the current
+GDM/elogind dependency conflict. Other exclusions reflect missing packages or
+unintegrated native session requirements.</p>
+<p>Niri, River, COSMIC, Trinity, Pantheon and a full Deepin desktop stack were
+not available as complete installable desktop stacks in the checked official
+archives. They are not added as package-name placeholders or through external
+repositories. Kiosk-only compositors and alternate builds of an existing window
+manager are not separate general desktop profiles.</p>
+<p>See <a class="reference internal" href="desktop-validation.html"><span class="std std-doc">desktop validation</span></a> for runtime evidence and the
+live/installed test procedure. Package sources: <a class="reference external" href="https://deb.debian.org/debian/dists/">Debian package archive</a>
+and <a class="reference external" href="https://pkgmaster.devuan.org/merged/dists/">Devuan merged archive</a>.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Desktop and window-manager catalog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#desktop-environments-and-shell-sessions">Desktop environments and shell sessions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#standalone-x11-window-managers">Standalone X11 window managers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-wayland-compositors">Additional Wayland compositors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#minimum-session-integration">Minimum session integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automated-verification">Automated verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#suite-availability">Suite availability</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="desktop-validation.html" title="previous chapter">Desktop baseline and validation</a></li>
+      <li>Next: <a href="appearance.html" title="next chapter">AcorOS appearance themes</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/desktop-catalog.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

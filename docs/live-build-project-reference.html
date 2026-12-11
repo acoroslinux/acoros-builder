@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Additional live-build mechanisms useful to this project &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Improvements implemented from the live-build reference" href="live-build-applied.html" />
+    <link rel="prev" title="live-build reference and future Debian Installer customization" href="live-build-reference.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="additional-live-build-mechanisms-useful-to-this-project">
+<h1>Additional live-build mechanisms useful to this project<a class="headerlink" href="#additional-live-build-mechanisms-useful-to-this-project" title="Link to this heading">¶</a></h1>
+<p>See <a class="reference internal" href="live-build-applied.html"><span class="std std-doc">implemented improvements</span></a> for subsequent changes.
+This survey complements the <a class="reference internal" href="live-build-reference.html"><span class="std std-doc">Debian Installer investigation</span></a>.
+It examined <code class="docutils literal notranslate"><span class="pre">/iso-builder/live-build</span></code> at commit
+<code class="docutils literal notranslate"><span class="pre">531cdb9854e04d08c3c3770463454d8a5e91b129</span></code>. References below are paths within
+that clone. They describe examined code, not guarantees that every combination
+works or features automatically available in this builder.</p>
+<p>Suggested applications were future work at the time of this investigation.
+This survey does not execute upstream hooks, replace build engines or introduce
+a runtime dependency on live-build.</p>
+<section id="reuse-map">
+<h2>Reuse map<a class="headerlink" href="#reuse-map" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Subject</p></th>
+<th class="head"><p>Main reference</p></th>
+<th class="head"><p>Potential application</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Build ordering</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scripts/build/chroot</span></code>, <code class="docutils literal notranslate"><span class="pre">binary</span></code></p></td>
+<td><p>Explicit internal dependencies without multiplying public hook stages</p></td>
+</tr>
+<tr class="row-odd"><td><p>Live/installed packages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chroot_package-lists</span></code>, <code class="docutils literal notranslate"><span class="pre">binary_manifest</span></code></p></td>
+<td><p>Inventory-derived live-package cleanup</p></td>
+</tr>
+<tr class="row-even"><td><p>Repository contexts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chroot_archives</span></code>, <code class="docutils literal notranslate"><span class="pre">functions/sourcelist.sh</span></code></p></td>
+<td><p>Separate build sources from published system sources</p></td>
+</tr>
+<tr class="row-odd"><td><p>Local packages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chroot_archives</span></code></p></td>
+<td><p>Install custom DEBs through APT</p></td>
+</tr>
+<tr class="row-even"><td><p>Multiarch</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chroot_package-lists</span></code>, <code class="docutils literal notranslate"><span class="pre">chroot_install-packages</span></code></p></td>
+<td><p>Declare additional package architectures</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cache/resume</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bootstrap_cache</span></code>, <code class="docutils literal notranslate"><span class="pre">chroot_cache</span></code>, <code class="docutils literal notranslate"><span class="pre">functions/cache.sh</span></code></p></td>
+<td><p>Validate prerequisites and distinguish completed stages</p></td>
+</tr>
+<tr class="row-even"><td><p>Mounts/failures</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">functions/exit.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">chroot_sysv-rc</span></code></p></td>
+<td><p>Predictable cleanup and service-policy restoration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Overlays</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chroot_includes_*</span></code>, <code class="docutils literal notranslate"><span class="pre">functions/chroot.sh</span></code></p></td>
+<td><p>Explicit ordering, ownership and link handling</p></td>
+</tr>
+<tr class="row-even"><td><p>Firmware</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">functions/firmwarelists.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">chroot_firmware</span></code></p></td>
+<td><p>Architecture/archive-content selection</p></td>
+</tr>
+<tr class="row-odd"><td><p>Alternate initramfs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">share/hooks/normal/5050-dracut.hook.chroot</span></code></p></td>
+<td><p>Adapt paths, installers and jobs together</p></td>
+</tr>
+<tr class="row-even"><td><p>UEFI/Secure Boot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_grub-efi</span></code>, <code class="docutils literal notranslate"><span class="pre">efi-image</span></code>, <code class="docutils literal notranslate"><span class="pre">grub-cpmodules</span></code></p></td>
+<td><p>Declare required support and verify published binaries</p></td>
+</tr>
+<tr class="row-odd"><td><p>SquashFS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_rootfs</span></code></p></td>
+<td><p>Profile-specific ordering, exclusions and compression</p></td>
+</tr>
+<tr class="row-even"><td><p>Inventories/checksums</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_manifest</span></code>, <code class="docutils literal notranslate"><span class="pre">binary_checksums</span></code></p></td>
+<td><p>Content diagnostics and media verification</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reproducibility</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary</span></code>, <code class="docutils literal notranslate"><span class="pre">binary_iso</span></code>, <code class="docutils literal notranslate"><span class="pre">examples/hooks/reproducible/</span></code></p></td>
+<td><p>Separate development identity from reproducible content</p></td>
+</tr>
+<tr class="row-even"><td><p>Network/disk images</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_netboot</span></code>, <code class="docutils literal notranslate"><span class="pre">binary_hdd</span></code>, <code class="docutils literal notranslate"><span class="pre">binary_tar</span></code></p></td>
+<td><p>Separate format contracts</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rootfs integrity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_dm-verity</span></code></p></td>
+<td><p>Future hash-tree and boot verification support</p></td>
+</tr>
+<tr class="row-even"><td><p>Incremental publishing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">binary_zsync</span></code></p></td>
+<td><p>Auxiliary files for distributed ISO updates</p></td>
+</tr>
+<tr class="row-odd"><td><p>Package sources</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source_debian</span></code></p></td>
+<td><p>Record source versions and unavailable sources</p></td>
+</tr>
+<tr class="row-even"><td><p>Validation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">functions/configuration.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">debian/tests/</span></code>, <code class="docutils literal notranslate"><span class="pre">Makefile</span></code></p></td>
+<td><p>Reject incompatible combinations and test distinct levels</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="installed-system-and-live-only-packages">
+<h2>Installed-system and live-only packages<a class="headerlink" href="#installed-system-and-live-only-packages" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">scripts/build/chroot</span></code> installs in <code class="docutils literal notranslate"><span class="pre">install</span></code> and <code class="docutils literal notranslate"><span class="pre">live</span></code> passes. It records
+<code class="docutils literal notranslate"><span class="pre">chroot.packages.install</span></code> after the first and <code class="docutils literal notranslate"><span class="pre">chroot.packages.live</span></code> after
+customization. <code class="docutils literal notranslate"><span class="pre">chroot_package-lists</span></code> selects common lists and
+<code class="docutils literal notranslate"><span class="pre">.list.chroot_&lt;pass&gt;</span></code> lists. <code class="docutils literal notranslate"><span class="pre">binary_manifest</span></code> publishes
+<code class="docutils literal notranslate"><span class="pre">live/filesystem.packages</span></code>, derives <code class="docutils literal notranslate"><span class="pre">filesystem.packages-remove</span></code> from the
+inventory difference and publishes inventories outside the image.</p>
+<p><strong>Proposed application:</strong> declare live-only packages in JSON and derive one
+cleanup policy for d-i and Calamares. Compare package identities, explicitly
+handling architectures and version changes rather than copying upstream’s
+<code class="docutils literal notranslate"><span class="pre">diff</span> <span class="pre">|</span> <span class="pre">awk</span></code>. A dependency needed by the installed system must not become
+removable just because it was added during the live pass.</p>
+<p>At the time of the survey, this builder already generated
+<code class="docutils literal notranslate"><span class="pre">filesystem.packages</span></code>, an external manifest and a configured d-i removal list.
+That was not yet the two-inventory model described above.</p>
+</section>
+<section id="build-and-runtime-repositories">
+<h2>Build and runtime repositories<a class="headerlink" href="#build-and-runtime-repositories" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">chroot_archives</span></code> installs sources, preferences, APT configuration, authentication
+and keys for the build context. Cleanup removes <code class="docutils literal notranslate"><span class="pre">.chroot</span></code>-only resources and
+prepares <code class="docutils literal notranslate"><span class="pre">binary</span></code> resources, mounting local <code class="docutils literal notranslate"><span class="pre">file:</span></code> sources when necessary.
+Upstream distinguishes bootstrap, chroot, security, final-image and installer
+mirrors so a local build mirror need not leak into the delivered system.</p>
+<p><strong>Proposed application:</strong> represent contexts in JSON and validate final sources
+in the toolchain, live rootfs, d-i and <code class="docutils literal notranslate"><span class="pre">/target</span></code>. Existing offline policy covers
+part of this separation, not all upstream pinning/key/source management. Use
+supported APT formats and explicit key scope instead of importing legacy
+mechanisms automatically.</p>
+<section id="local-debs-and-multiarch">
+<h3>Local DEBs and multiarch<a class="headerlink" href="#local-debs-and-multiarch" title="Link to this heading">¶</a></h3>
+<p>Upstream gathers architecture-specific and <code class="docutils literal notranslate"><span class="pre">_all.deb</span></code> packages into temporary
+<code class="docutils literal notranslate"><span class="pre">/packages</span></code>, generates <code class="docutils literal notranslate"><span class="pre">Packages</span></code>, <code class="docutils literal notranslate"><span class="pre">Packages.gz</span></code> and <code class="docutils literal notranslate"><span class="pre">Release</span></code> with
+<code class="docutils literal notranslate"><span class="pre">apt-ftparchive</span></code>, installs through APT and removes the repository afterwards.
+This is distinct from the offline pool published on the ISO.</p>
+<p>Package lists accept <code class="docutils literal notranslate"><span class="pre">package:architecture</span></code>. The pipeline discovers additional
+architectures, calls <code class="docutils literal notranslate"><span class="pre">dpkg</span> <span class="pre">--add-architecture</span></code> and updates indexes before
+installation. This differs from building another architecture’s image using
+QEMU.</p>
+<p><strong>Proposed application:</strong> APT-resolved local-DEB/additional-architecture profiles,
+with useful missing-package/version errors and preserved dependency handling.
+Upstream package-list syntax supports shell commands and conditionals; our
+composition should remain declarative JSON, not acquire a second language.</p>
+</section>
+</section>
+<section id="cache-resume-and-mutual-exclusion">
+<h2>Cache, resume and mutual exclusion<a class="headerlink" href="#cache-resume-and-mutual-exclusion" title="Link to this heading">¶</a></h2>
+<p>Bootstrap, chroot, packages and indexes have separate caches. Bootstrap restore
+checks that DEBs required by certain d-i modes remain available, rejecting the
+cache otherwise. <code class="docutils literal notranslate"><span class="pre">functions/cache.sh</span></code> uses hardlinks on the same filesystem and
+copies across filesystems.</p>
+<p><code class="docutils literal notranslate"><span class="pre">functions/stagefile.sh</span></code> records dependencies/completion in <code class="docutils literal notranslate"><span class="pre">.build</span></code>; those
+markers are execution records, not complete configuration fingerprints.
+<code class="docutils literal notranslate"><span class="pre">functions/lockfile.sh</span></code> checks and creates a lock file. It should not replace
+our atomic <code class="docutils literal notranslate"><span class="pre">flock</span></code> locking with a check-then-create sequence.</p>
+<p><strong>Proposed application:</strong> store relevant configuration, suite, architecture,
+versions and dependencies with caches. Invalidate consumers when producers
+change, and verify required artifacts rather than directory presence alone.
+The existing toolchain/rootfs/APT caches can benefit from stronger validity and
+resume rules. Hardlinks are appropriate only for immutable content: editing
+staging must not change the original cache.</p>
+</section>
+<section id="chroot-overlays-and-failure-recovery">
+<h2>Chroot, overlays and failure recovery<a class="headerlink" href="#chroot-overlays-and-failure-recovery" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">functions/chroot.sh</span></code> runs commands with <code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">-i</span></code> and an explicit environment.
+<code class="docutils literal notranslate"><span class="pre">chroot_sysv-rc</span></code> blocks service startup through <code class="docutils literal notranslate"><span class="pre">policy-rc.d</span></code>, removing its
+alternative afterwards. <code class="docutils literal notranslate"><span class="pre">functions/exit.sh</span></code> installs traps, attempts unmounts
+and preserves packages after failures.</p>
+<p>The Python builder already handles temporary service policies, mounts and
+cleanup. Use upstream to review interruptions, busy mounts and temporary
+configuration leakage, not to replace these mechanisms with shell traps.</p>
+<p>Upstream distinguishes pre-package and post-package overlays. <code class="docutils literal notranslate"><span class="pre">Chroot_copy_dir</span></code>
+uses rsync ownership/link options or tar inside the chroot with
+<code class="docutils literal notranslate"><span class="pre">--keep-directory-symlink</span></code>; these paths need not preserve identical metadata.</p>
+<p><strong>Proposed application:</strong> document precedence against packages and declare
+paths, modes, ownership and link policy in profiles. Retain the three public
+hook stages. <code class="docutils literal notranslate"><span class="pre">chroot_hooks</span></code>’ read-only configuration bind mount is useful if
+scripts need access without permission to change the source.</p>
+</section>
+<section id="firmware-kernel-and-initramfs-backends">
+<h2>Firmware, kernel and initramfs backends<a class="headerlink" href="#firmware-kernel-and-initramfs-backends" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Firmware_List_From_Contents</span></code> reads <code class="docutils literal notranslate"><span class="pre">Contents-all.gz</span></code> and architecture indexes
+per component/suite. It selects packages containing <code class="docutils literal notranslate"><span class="pre">lib/firmware</span></code> or
+<code class="docutils literal notranslate"><span class="pre">usr/lib/firmware</span></code>, deduplicates and applies architecture-family exclusions and
+other policies. Chroot and installer consume these results.</p>
+<p><strong>Proposed application:</strong> combine configurable lists with architecture selection
+and documented exclusion reasons. Do not copy another suite’s blocklist
+without review. Firmware in live, firmware detectable by d-i and kernel modules
+inside an initrd are different checks.</p>
+<p><code class="docutils literal notranslate"><span class="pre">5050-dracut.hook.chroot</span></code> demonstrates that dracut changes require moving the
+live-media mount from <code class="docutils literal notranslate"><span class="pre">/run/live/medium</span></code> to <code class="docutils literal notranslate"><span class="pre">/run/initramfs/live</span></code>, adapting
+Calamares <code class="docutils literal notranslate"><span class="pre">unpackfs</span></code>, replacing initramfs jobs and reviewing removed packages
+and APT helpers.</p>
+<p><strong>Proposed application:</strong> a JSON-backed backend contract supplying all consumer
+values. Changing only the generator package leaves incorrect installer paths.
+The cryptsetup hook also shows why binary presence alone is insufficient;
+initramfs content must be prepared and verified against the package version.</p>
+</section>
+<section id="hybrid-boot-uefi-and-secure-boot">
+<h2>Hybrid boot, UEFI and Secure Boot<a class="headerlink" href="#hybrid-boot-uefi-and-secure-boot" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">binary_grub-efi</span></code> distinguishes <code class="docutils literal notranslate"><span class="pre">auto</span></code>, <code class="docutils literal notranslate"><span class="pre">enable</span></code> and <code class="docutils literal notranslate"><span class="pre">disable</span></code>. Required mode
+needs signed shim/GRUB; automatic mode diagnoses missing components and the
+limited shim-only case.</p>
+<p><code class="docutils literal notranslate"><span class="pre">efi-image</span></code> builds separate local-media and network GRUB binaries. Local boot
+finds <code class="docutils literal notranslate"><span class="pre">/.disk/info</span></code> before loading ISO configuration. It builds FAT with mtools
+and copies GRUB modules/fonts, distinguishing EFI names/platforms by architecture.
+Some amd64 images also include 32-bit UEFI support.</p>
+<p><strong>Proposed application:</strong> declare required/optional Secure Boot, verify binaries
+actually shipped and test the boot chain. Listing <code class="docutils literal notranslate"><span class="pre">shim-signed</span></code> is not proof of
+that chain. Existing BIOS/UEFI output and conditional signed-binary copying do
+not replace a Secure Boot test. Media identity must match labels/menus; network
+boot needs its own prefixes/modules rather than blindly reusing local EFI.</p>
+</section>
+<section id="rootfs-integrity-and-inventories">
+<h2>Rootfs integrity and inventories<a class="headerlink" href="#rootfs-integrity-and-inventories" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">binary_rootfs</span></code> supports <code class="docutils literal notranslate"><span class="pre">squashfs.sort</span></code>, exclusions, compressor and level, and
+suppresses progress without a terminal. Compression/exclusions already exist;
+profile-specific ordering can improve boot reads.</p>
+<p><code class="docutils literal notranslate"><span class="pre">binary_checksums</span></code> sorts with a stable locale, uses NUL-terminated names and
+excludes checksum files and selected boot images that will change. It supplies
+verification instructions and a <code class="docutils literal notranslate"><span class="pre">.contents</span></code> inventory. Binary-tree hooks run
+before internal checksums, unlike the external ISO hash generated after our
+final hooks.</p>
+<p><strong>Proposed application:</strong> match exclusions to files xorriso actually changes;
+avoid broad exclusions. Add useful comparison inventories and JSON reports
+with resolved configuration, tool versions and artifact identities. A package
+manifest alone is not a complete SBOM.</p>
+<p><code class="docutils literal notranslate"><span class="pre">binary_dm-verity</span></code> produces a hash tree, roothash, optional FEC and optional
+external-script signatures. It needs matching initramfs support and a roothash
+trust policy. This is separate future work, distinct from Secure Boot and
+transport checksums.</p>
+</section>
+<section id="reproducibility-and-unique-development-names">
+<h2>Reproducibility and unique development names<a class="headerlink" href="#reproducibility-and-unique-development-names" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">functions/configuration.sh</span></code> establishes <code class="docutils literal notranslate"><span class="pre">SOURCE_DATE_EPOCH</span></code>; <code class="docutils literal notranslate"><span class="pre">binary</span></code> normalizes
+recent timestamps and <code class="docutils literal notranslate"><span class="pre">binary_iso</span></code> supplies that date to xorriso. <code class="docutils literal notranslate"><span class="pre">efi-image</span></code>
+derives FAT identity from the same reference.</p>
+<p>Example reproducibility hooks address font/AppStream caches, UUIDs, initrds and
+package-generated files. They are optional examples, not automatic guarantees;
+some interfere with generators and require corresponding cleanup. Do not copy
+them wholesale.</p>
+<p><strong>Proposed application:</strong> retain unique development names while allowing a
+separate release-content date. Pin versions/origins/configuration, build twice
+in isolation and compare. Renaming an ISO changes no bytes; random internal
+metadata does. Sanitization hooks also suggest reviewing machine IDs, SSH
+keys, logs, adjtime, persistent device rules and generated certificates. Each
+cleanup must retain a first-boot regeneration path.</p>
+</section>
+<section id="network-disks-publishing-and-sources">
+<h2>Network, disks, publishing and sources<a class="headerlink" href="#network-disks-publishing-and-sources" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">binary_netboot</span></code> packages <code class="docutils literal notranslate"><span class="pre">tftpboot</span></code> and live trees, moving kernel/initrd to
+TFTP. It does not configure DHCP/TFTP, HTTP or NFS itself. Network output
+format and d-i operating mode remain separate choices.</p>
+<p><code class="docutils literal notranslate"><span class="pre">binary_hdd</span></code> illustrates sizing, partitioning, loop devices, formatting, copying
+and bootloader installation. Its limitations/legacy mechanisms are references
+for operations and cleanup, not guarantees about our GPT/UEFI or other-platform
+images. <code class="docutils literal notranslate"><span class="pre">binary_tar</span></code> is another backend, not a bootable-disk guarantee.</p>
+<p><code class="docutils literal notranslate"><span class="pre">binary_zsync</span></code> creates control files after the image, limited in the examined
+code to ISO/hybrid ISO. It may later reduce download traffic. URLs must identify
+the published artifact under its final name.</p>
+<p><code class="docutils literal notranslate"><span class="pre">source_debian</span></code> obtains <code class="docutils literal notranslate"><span class="pre">${source:Package}=${source:Version}</span></code> from installed
+packages, downloads corresponding sources and records missing ones. This is
+useful release traceability when mirrors no longer retain versions. Keeping
+builder configuration is not the same as preserving source packages.</p>
+</section>
+<section id="validation-and-suggested-sequence">
+<h2>Validation and suggested sequence<a class="headerlink" href="#validation-and-suggested-sequence" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">functions/configuration.sh</span></code> checks bootloader, image type, filesystem,
+initramfs and architecture combinations. Some restrictions belong to that
+implementation, not all builders. The useful idea is declarative capabilities
+and early errors before downloads/builds.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Makefile</span></code> checks shell syntax and bashisms.
+<code class="docutils literal notranslate"><span class="pre">debian/tests/build-default-image</span></code> validates options and builds an image; it
+does not demonstrate complete installation and installed-disk boot.</p>
+<p>Suggested implementation order:</p>
+<ol class="arabic simple">
+<li><p>Consolidate repository contexts and verify complete offline d-i installation,
+including GRUB and installed-system boot.</p></li>
+<li><p>Unify live-package declarations and d-i/Calamares cleanup.</p></li>
+<li><p>Implement the initrd editor from the dedicated d-i guide.</p></li>
+<li><p>Improve build reports, cache validity and capability validation.</p></li>
+<li><p>Expand runtime boot/install tests across desktops and formats.</p></li>
+<li><p>Evaluate reproducibility, dracut, dm-verity, source preservation and zsync
+according to release needs.</p></li>
+</ol>
+<p>This was a proposal, not a statement of implemented scope. Keep build,
+integrity, live boot, installation and installed-disk boot as distinct results:
+success in one stage does not establish the following stages.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Additional live-build mechanisms useful to this project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#reuse-map">Reuse map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installed-system-and-live-only-packages">Installed-system and live-only packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-and-runtime-repositories">Build and runtime repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cache-resume-and-mutual-exclusion">Cache, resume and mutual exclusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#chroot-overlays-and-failure-recovery">Chroot, overlays and failure recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#firmware-kernel-and-initramfs-backends">Firmware, kernel and initramfs backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hybrid-boot-uefi-and-secure-boot">Hybrid boot, UEFI and Secure Boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rootfs-integrity-and-inventories">Rootfs integrity and inventories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reproducibility-and-unique-development-names">Reproducibility and unique development names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#network-disks-publishing-and-sources">Network, disks, publishing and sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#validation-and-suggested-sequence">Validation and suggested sequence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="live-build-reference.html" title="previous chapter">live-build reference and future Debian Installer customization</a></li>
+      <li>Next: <a href="live-build-applied.html" title="next chapter">Improvements implemented from the live-build reference</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/live-build-project-reference.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

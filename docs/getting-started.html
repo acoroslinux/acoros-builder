@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Getting started &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Configuration profiles" href="configuration.html" />
+    <link rel="prev" title="Deb-Dev-Builder" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="getting-started">
+<h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h1>
+<p>Root filesystem builds refresh the APT indexes and upgrade installed packages
+from the configured repositories, including security updates and packages
+restored from a cached seed or reused rootfs. This runs after system package
+installation and before customization and image creation. Dependency upgrades
+may install new packages; upgrades requiring package removal fail the build.
+Updates published after this step can still appear on the first boot.</p>
+<p>Restored build-tool caches and target root filesystems have <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> and
+<code class="docutils literal notranslate"><span class="pre">/var/tmp</span></code> recreated with mode <code class="docutils literal notranslate"><span class="pre">1777</span></code> before APT refreshes. An index refresh
+failure stops package installation instead of falling back to stale indexes.
+The isolated disk-image toolchain also includes <code class="docutils literal notranslate"><span class="pre">grub2-common</span></code>, which provides
+<code class="docutils literal notranslate"><span class="pre">grub-install</span></code>; no host package installation is required for this repair.</p>
+<section id="host-setup">
+<h2>Host setup<a class="headerlink" href="#host-setup" title="Link to this heading">¶</a></h2>
+<p>Use Debian or Ubuntu and install the host dependencies with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>./tools/setup_host_build_env.sh
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>Check an existing cross-architecture setup without installing packages or
+restarting services:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tools/setup_host_build_env.sh<span class="w"> </span>--check<span class="w"> </span>--target<span class="w"> </span>aarch64
+</pre></div>
+</div>
+<p>This verifies that <code class="docutils literal notranslate"><span class="pre">binfmt_misc</span></code> is enabled and that the target QEMU handler is
+enabled with the <code class="docutils literal notranslate"><span class="pre">F</span></code> flag for use inside chroots. A service reporting active
+does not replace this check. Run it directly on the host; restricted mount
+namespaces may hide the kernel registration interface. It does not execute a
+foreign binary or replace the build’s bootstrap checks.</p>
+<p>On APT hosts, <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">./tools/setup_host_build_env.sh</span> <span class="pre">--target</span> <span class="pre">aarch64</span> <span class="pre">--with-arm-vm</span></code>
+also installs the ARM system emulator and AAVMF firmware used by the VM runner.
+Setup applies binfmt rules through <code class="docutils literal notranslate"><span class="pre">systemd-binfmt</span></code> on systemd hosts or
+<code class="docutils literal notranslate"><span class="pre">update-binfmts</span></code> otherwise, propagates failures and checks registrations before
+reporting completion. Non-APT package branches remain convenience provisioning
+paths and have not been verified on every host distribution.</p>
+<p>Real builds always prepare an isolated Debian build host from a verified cache
+or the official OCI image. Build and artifact commands do not fall back to
+native tools when that environment is unavailable. The setup script is an
+optional convenience for provisioning a host; cross-architecture builds also
+require working QEMU/binfmt handlers. See <a class="reference internal" href="toolchain.html"><span class="std std-doc">the toolchain guide</span></a>.</p>
+</section>
+<section id="arm64-installation-testing-with-qemu">
+<h2>ARM64 installation testing with QEMU<a class="headerlink" href="#arm64-installation-testing-with-qemu" title="Link to this heading">¶</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">aarch64</span></code> build profile uses Debian’s <code class="docutils literal notranslate"><span class="pre">arm64</span></code> architecture and the
+<code class="docutils literal notranslate"><span class="pre">BOOTAA64.EFI</span></code> loader. Start with Debian 13, XFCE and native d-i, without
+Calamares:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python3<span class="w"> </span>cli.py<span class="w"> </span>aarch64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bootloader<span class="w"> </span>grub2-uefi<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--mode<span class="w"> </span>real<span class="w"> </span>--with-debian-installer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--recreate-seed<span class="w"> </span>--with-flathub<span class="w"> </span>--with-zram<span class="w"> </span>--tmpfs<span class="w"> </span>--clean
+</pre></div>
+</div>
+<p>Cross-architecture builds require working QEMU/binfmt handlers as described in
+<a class="reference internal" href="toolchain.html"><span class="std std-doc">the toolchain guide</span></a>. Configuration validation alone does not
+verify upstream installer kernel/udeb availability; the build resolves and
+checks that bundle before preparing the root filesystem.</p>
+<p>For the VM, install the host packages <code class="docutils literal notranslate"><span class="pre">qemu-system-arm</span></code>, <code class="docutils literal notranslate"><span class="pre">qemu-utils</span></code> and
+<code class="docutils literal notranslate"><span class="pre">qemu-efi-aarch64</span></code>. The ARM runner uses QEMU’s generic <code class="docutils literal notranslate"><span class="pre">virt</span></code> machine, VirtIO
+graphics, disk and networking, USB keyboard/tablet and AAVMF UEFI. It also
+exposes an output-only HDA sound card through
+PulseAudio (<code class="docutils literal notranslate"><span class="pre">--audio</span> <span class="pre">pa</span></code>, also usable through PipeWire’s PulseAudio service).
+Use <code class="docutils literal notranslate"><span class="pre">--audio</span> <span class="pre">pipewire</span></code> for native PipeWire, <code class="docutils literal notranslate"><span class="pre">--audio</span> <span class="pre">alsa</span></code> for ALSA, or
+<code class="docutils literal notranslate"><span class="pre">--audio</span> <span class="pre">none</span></code> to omit sound. The host backend must be supported by the installed
+QEMU build and its audio service available in your desktop session. Run as
+your normal desktop user, replacing the ISO path with the produced artifact:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tools/qemu/run_qemu_aarch64.sh<span class="w"> </span>--iso<span class="w"> </span>output/YOUR-ARM64-IMAGE.iso<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--state-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/.local/state/deb-dev-builder/qemu-aarch64/debian-13&quot;</span>
+</pre></div>
+</div>
+<p>Keep VM state in your home directory: builds run with sudo may leave <code class="docutils literal notranslate"><span class="pre">workdir</span></code>
+owned by root, and VM disks should remain outside disposable build directories.
+The first launch creates a sparse 32 GiB qcow2 disk and a private UEFI variables
+file; later launches preserve both. <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> prints the command without
+creating VM files. Defaults are 4 GiB RAM and four CPUs. An x86 host uses TCG
+software emulation; KVM is used only on an ARM64 host with accessible <code class="docutils literal notranslate"><span class="pre">/dev/kvm</span></code>.
+Software emulation is slower and does not represent real ARM performance.</p>
+<p>First check live XFCE and networking. Reboot into the ISO’s d-i entry, install
+with an EFI System Partition, separate unencrypted <code class="docutils literal notranslate"><span class="pre">/boot</span></code> and encrypted LVM,
+then shut down the VM. Omit the ISO to test the installed disk with the same
+firmware state:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./tools/qemu/run_qemu_aarch64.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--state-dir<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/.local/state/deb-dev-builder/qemu-aarch64/debian-13&quot;</span>
+</pre></div>
+</div>
+<p>Check visible unlock, successful decryption, XFCE and networking after boot.
+ARM64 graphical d-i entries use <code class="docutils literal notranslate"><span class="pre">console=tty1</span></code> and omit x86 VESA/VGA parameters.
+The native <code class="docutils literal notranslate"><span class="pre">reopen-console</span></code> script in the tested Trixie initrd translates <code class="docutils literal notranslate"><span class="pre">tty0</span></code>
+to <code class="docutils literal notranslate"><span class="pre">tty1</span></code> before looking up its console flags, which can lose the preferred
+console indication. Embedded preseeding then runs only on the selected console;
+selecting <code class="docutils literal notranslate"><span class="pre">tty1</span></code> directly avoids that alias mismatch. The graphical installer
+was confirmed working with this parameter in the ARM64 QEMU test on 2026-11-14.
+Text entries retain native console selection for serial installations. On older
+media, edit the graphical entry in GRUB, remove <code class="docutils literal notranslate"><span class="pre">video=vesa:ywrap,mtrr</span></code> and
+<code class="docutils literal notranslate"><span class="pre">vga=788</span></code>, add <code class="docutils literal notranslate"><span class="pre">console=tty1</span></code> before <code class="docutils literal notranslate"><span class="pre">---</span></code>, then boot with Ctrl+X. This temporary
+change can validate console selection without rebuilding the ISO.
+The installed Debian ARM64 encrypted-LVM system also reached XFCE, but initially
+displayed unlock only on the serial console. A one-boot <code class="docutils literal notranslate"><span class="pre">console=tty1</span></code> edit
+confirmed visible unlock in the VM window. For subsequent desktop installations,
+the d-i GRUB hook preserves <code class="docutils literal notranslate"><span class="pre">tty1</span></code> only when it was the installer’s preferred
+console and no explicit <code class="docutils literal notranslate"><span class="pre">console=</span></code> parameter already exists in the installed
+GRUB defaults. Serial installations, server profiles and other architectures
+are unchanged. Rebuilt-media validation of this persistence step remains pending.
+Use a separate state directory for Devuan 6; its build command uses
+<code class="docutils literal notranslate"><span class="pre">--distro</span> <span class="pre">devuan-6</span></code>. These tests validate the generic QEMU platform; boards
+requiring different firmware, device trees or boot methods need separate tests.
+Use <code class="docutils literal notranslate"><span class="pre">./tools/qemu/run_qemu.sh</span></code> for x86 images.</p>
+</section>
+<section id="validate-first">
+<h2>Validate first<a class="headerlink" href="#validate-first" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--validate
+python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>devuan-5<span class="w"> </span>--init-system<span class="w"> </span>openrc<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--mode<span class="w"> </span>mock
+</pre></div>
+</div>
+<p>Devuan defaults to <code class="docutils literal notranslate"><span class="pre">sysvinit</span></code>; Debian defaults to <code class="docutils literal notranslate"><span class="pre">systemd</span></code>. A missing or invalid
+selected JSON profile is an error instead of being silently ignored.</p>
+<section id="bit-x86-builds">
+<h3>32-bit x86 builds<a class="headerlink" href="#bit-x86-builds" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">i686</span></code> is an alias for Debian’s <code class="docutils literal notranslate"><span class="pre">i386</span></code> package architecture. Standalone bootable
+32-bit builds currently use <strong>Debian 12 Bookworm</strong> or <strong>Devuan 5 Daedalus</strong>.
+<a class="reference external" href="https://www.debian.org/releases/trixie/release-notes/issues.html#reduced-support-for-i386">Debian 13 and later</a>
+and <a class="reference external" href="https://files.devuan.org/devuan_excalibur/Release_notes.txt">Devuan 6 and later</a>
+provide compatibility packages without an official i386 kernel/installer.
+The builder rejects those bootable combinations during validation.</p>
+<p>Choose PAE support at build time: <code class="docutils literal notranslate"><span class="pre">--pae</span></code> selects <code class="docutils literal notranslate"><span class="pre">linux-image-686-pae</span></code> and
+<code class="docutils literal notranslate"><span class="pre">linux-headers-686-pae</span></code>; <code class="docutils literal notranslate"><span class="pre">--no-pae</span></code> selects <code class="docutils literal notranslate"><span class="pre">linux-image-686</span></code> and
+<code class="docutils literal notranslate"><span class="pre">linux-headers-686</span></code>. PAE is the default and requires a PAE-capable CPU.
+This choice applies to the live system and the system copied by either live
+installer; it does not add a question to d-i or replace d-i’s native boot kernel.
+The flags are mutually exclusive and apply only to i386/i686 builds. A global
+JSON setting <code class="docutils literal notranslate"><span class="pre">&quot;pae&quot;:</span> <span class="pre">false</span></code> can set the default; an explicit CLI flag wins.
+Artifact names identify <code class="docutils literal notranslate"><span class="pre">generic-pae</span></code> or <code class="docutils literal notranslate"><span class="pre">generic-non-pae</span></code>, and build reports
+record the choice and kernel suffix. Use the default clean build when switching
+between these kernels.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">generic</span></code> and <code class="docutils literal notranslate"><span class="pre">rt</span></code> flavors are available with PAE; non-PAE supports <code class="docutils literal notranslate"><span class="pre">generic</span></code>
+only. <code class="docutils literal notranslate"><span class="pre">cloud</span></code> has no native i386 metapackages and is rejected. These restrictions are declared by
+<code class="docutils literal notranslate"><span class="pre">image.bootable_suites</span></code> and <code class="docutils literal notranslate"><span class="pre">image.kernel_flavors</span></code> in
+<code class="docutils literal notranslate"><span class="pre">configs/architectures/i386.json</span></code>, alongside <code class="docutils literal notranslate"><span class="pre">image.non_pae_kernel_suffix</span></code> and
+<code class="docutils literal notranslate"><span class="pre">image.non_pae_kernel_flavors</span></code>. Custom native sources can override the runtime
+architecture policy explicitly; compatibility packages alone are insufficient.</p>
+<p>Start with XFCE and a BIOS VM. Hybrid media also include the IA32 UEFI loader
+<code class="docutils literal notranslate"><span class="pre">BOOTIA32.EFI</span></code>; testing that path requires 32-bit UEFI firmware.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>i686<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-debian-installer<span class="w"> </span>--validate
+sudo<span class="w"> </span>python3<span class="w"> </span>cli.py<span class="w"> </span>i686<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bootloader<span class="w"> </span>grub2-hybrid<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--mode<span class="w"> </span>real<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-debian-installer<span class="w"> </span>--recreate-seed<span class="w"> </span>--with-zram<span class="w"> </span>--tmpfs<span class="w"> </span>--clean
+</pre></div>
+</div>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--no-pae</span></code> to build the non-PAE edition, or <code class="docutils literal notranslate"><span class="pre">--pae</span></code> to select PAE explicitly.</p>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">debian-12</span></code> with <code class="docutils literal notranslate"><span class="pre">devuan-5</span></code> for Daedalus, or add <code class="docutils literal notranslate"><span class="pre">--with-calamares</span></code> to
+include Calamares alongside d-i. On 2026-11-12, the configured XFCE package sets
+and offline bootloader packages were present in both official i386 archives,
+and the installer manifests’ <code class="docutils literal notranslate"><span class="pre">6.1.0-50-686</span></code> / <code class="docutils literal notranslate"><span class="pre">6.1.0-50-686-pae</span></code> kernels had
+matching module udebs. Mock ISO pipeline checks passed. Subsequent VM results
+and the pending graphics workaround are recorded below.</p>
+<p>On 2026-11-12, Debian 12 i386 installation through d-i, UEFI boot, encrypted
+LVM, XFCE, networking and audio were confirmed in VirtualBox. A subsequent BIOS
+installation completed after resolving the copied EFI package conflict described
+in the <a class="reference internal" href="installers.html#bios-installation-of-a-copied-live-system"><span class="std std-ref">installer guide</span></a>,
+but the invisible Plymouth/unlock prompt was also reported in BIOS mode. The VMSVGA
+<code class="docutils literal notranslate"><span class="pre">vmwgfx</span></code> takeover left the early unlock screen invisible; blacklisting it for
+the whole boot restored Plymouth but prevented XFCE from starting.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">customization.plymouth.early_graphics</span></code> policy now installs an initramfs
+startup script on Bookworm/Daedalus i386 builds. At boot it activates only when
+VirtualBox and an existing firmware framebuffer are detected, in BIOS or UEFI.
+The script defers
+<code class="docutils literal notranslate"><span class="pre">vmwgfx</span></code> through an initramfs-only modprobe rule, retaining the firmware framebuffer
+for the password prompt. The real root has no such rule, so its normal udev/Xorg
+startup can load the driver. No permanent kernel blacklist is added. Startup
+ordering and rule isolation are tested; the complete graphical transition with
+the rebuilt ISO still requires VM validation. Set the policy’s <code class="docutils literal notranslate"><span class="pre">enabled</span></code> field
+to false to disable the workaround.</p>
+<p>Package and service profiles may be repeated or supplied comma-separated. Live
+user profiles are selected separately:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--package-profile<span class="w"> </span>development,network-tools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--service-profile<span class="w"> </span>base,network<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--live-profile<span class="w"> </span>admin<span class="w"> </span>--validate
+</pre></div>
+</div>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">guest</span></code> live profile for a user without administrative (<code class="docutils literal notranslate"><span class="pre">sudo</span></code>) group
+membership. Device profiles other than <code class="docutils literal notranslate"><span class="pre">generic-uefi</span></code> are currently marked
+experimental and print a warning before validation or build.</p>
+<p>Live account passwords come from the <code class="docutils literal notranslate"><span class="pre">live_user.password</span></code> field of the selected
+JSON configuration. The builder never prompts for a password. For
+<code class="docutils literal notranslate"><span class="pre">--live-profile</span> <span class="pre">admin</span></code>, configure <code class="docutils literal notranslate"><span class="pre">configs/live-users/admin.json</span></code>; for
+<code class="docutils literal notranslate"><span class="pre">--live-profile</span> <span class="pre">guest</span></code>, configure <code class="docutils literal notranslate"><span class="pre">configs/live-users/guest.json</span></code>. Without a
+named profile, the <code class="docutils literal notranslate"><span class="pre">liveuser</span></code> defaults come from
+<code class="docutils literal notranslate"><span class="pre">configs/live-users/liveuser.json</span></code> and can be overridden in the global build
+configuration. The bundled passwords match the account names: <code class="docutils literal notranslate"><span class="pre">liveuser</span></code>,
+<code class="docutils literal notranslate"><span class="pre">admin</span></code> and <code class="docutils literal notranslate"><span class="pre">guest</span></code>. See the profile format in <code class="docutils literal notranslate"><span class="pre">configs/live-users/README.md</span></code>.</p>
+<p>A configured password is required for real desktop builds so manual LightDM
+login and screen unlocking work even with autologin enabled. If it is missing,
+the build fails before changing the workdirs and identifies the configuration
+to edit. The password is sent to <code class="docutils literal notranslate"><span class="pre">chpasswd</span></code> on standard input and is not printed
+in build logs or passed as a command-line argument. Root remains locked;
+headless images without a configured live password retain a locked live account.</p>
+<p>If an existing live session has a locked account, run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">passwd</span> <span class="pre">liveuser</span></code>
+(substitute the selected account name) before locking the screen. This fixes
+only that running session unless persistence is enabled; rebuild with a live
+password to fix the ISO. The builder preserves the packaged display-manager
+PAM rules and the system’s shadow/password-helper permissions. The XFCE
+light-locker uses <a class="reference external" href="https://github.com/the-cavalry/light-locker">LightDM authentication</a>
+for screen unlocking.</p>
+<p>Guest profiles receive no passwordless sudo rule. Normal display-manager PAM
+authentication is preserved; passwordless PAM configuration is confined to
+autologin services. Calamares privileges are restricted to active local sudo
+users and its removal module follows the selected live-user name.
+The generated live-config settings preserve that username and group selection
+at first boot and disable its account-creation and sudo components, since the
+builder has already configured them. See the
+<a class="reference external" href="https://manpages.debian.org/trixie/live-config-doc/live-config.7.en.html">live-config reference</a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">--with-flathub</span></code> imports the official Flathub repository descriptor and signing
+key during construction, so it requires network access at that stage.</p>
+<p>Use a VM profile to select its native disk format and guest utilities:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--vm-profile<span class="w"> </span>qemu<span class="w"> </span>--validate
+python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--vm-profile<span class="w"> </span>hyperv<span class="w"> </span>--validate
+</pre></div>
+</div>
+</section>
+</section>
+<section id="real-builds">
+<h2>Real builds<a class="headerlink" href="#real-builds" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--mode<span class="w"> </span>real<span class="w"> </span>--format<span class="w"> </span>iso
+sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>devuan-5<span class="w"> </span>--init-system<span class="w"> </span>openrc<span class="w"> </span>--mode<span class="w"> </span>real<span class="w"> </span>--format<span class="w"> </span>qcow2
+sudo<span class="w"> </span>python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--di-mode<span class="w"> </span>netinstall<span class="w"> </span>--preseed<span class="w"> </span>server<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>Bare output prefixes go to <code class="docutils literal notranslate"><span class="pre">output/</span></code>. Absolute paths and relative paths containing
+a directory are respected. <code class="docutils literal notranslate"><span class="pre">--output</span></code> supplies a prefix, with any existing artifact
+suffix removed. Every build appends its distro, image type, architecture, installer,
+desktop, variant, init system, kernel, bootloader, filesystem, execution mode and a
+unique UTC timestamp/random build ID. The format extension and optional compression
+suffix follow this name. This also applies to custom output prefixes, so repeated
+builds preserve previous artifacts.</p>
+<p>For example, an XFCE live ISO can be named
+<code class="docutils literal notranslate"><span class="pre">deb-dev-debian-13-live-iso-amd64-calamares-xfce-live-systemd-generic-grub2-hybrid-ext4-real-20261031T130000Z-a1b2c3d4.iso</span></code>.
+Naming templates, labels and defaults live in <code class="docutils literal notranslate"><span class="pre">configs/build/artifact-naming.json</span></code>.
+Checksums and manifests use the resulting artifact name.</p>
+<p>The CLI saves terminal output and Python diagnostics in a separate
+<code class="docutils literal notranslate"><span class="pre">output/logs/build-*.log</span></code> file for each build. Entries include a UTC timestamp,
+severity, and the original output stream. The terminal highlights build phases
+in cyan, warnings in yellow, errors in red, and success messages in green.
+Set <code class="docutils literal notranslate"><span class="pre">NO_COLOR=1</span></code> to disable ANSI colors. The final summary shows the log path
+and the number of warning and error lines.</p>
+<p>ISO builds write to a temporary file beside the destination and replace the
+published ISO only after xorriso succeeds. Failed builds preserve the previous
+ISO, and existing open readers keep the previous file contents. To test a rebuilt
+ISO in VirtualBox, fully power off the VM and start it again with the new image;
+resuming a saved live session can retain cached data from the previous image.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#host-setup">Host setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#arm64-installation-testing-with-qemu">ARM64 installation testing with QEMU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#validate-first">Validate first</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#real-builds">Real builds</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="previous chapter">Deb-Dev-Builder</a></li>
+      <li>Next: <a href="configuration.html" title="next chapter">Configuration profiles</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/getting-started.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

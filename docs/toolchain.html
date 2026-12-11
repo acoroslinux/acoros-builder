@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Portable build toolchain &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Troubleshooting" href="troubleshooting.html" />
+    <link rel="prev" title="AçorOS Software Center" href="software-center.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="portable-build-toolchain">
+<h1>Portable build toolchain<a class="headerlink" href="#portable-build-toolchain" title="Link to this heading">¶</a></h1>
+<p>Real builds always use a separate <code class="docutils literal notranslate"><span class="pre">build_host</span></code> rootfs and never execute build
+tools directly from the host. The active build host lives under <code class="docutils literal notranslate"><span class="pre">workdir/</span></code> and
+the reusable archive lives under <code class="docutils literal notranslate"><span class="pre">cache/toolchains/</span></code>. APT archives and
+verified rootfs seeds live under <code class="docutils literal notranslate"><span class="pre">cache/&lt;architecture&gt;/</span></code>.</p>
+<p>When no verified build-host archive is cached, the default <code class="docutils literal notranslate"><span class="pre">isolated-oci</span></code>
+backend downloads the official Debian OCI base image to <code class="docutils literal notranslate"><span class="pre">cache/oci/</span></code>,
+verifies every manifest and layer digest, and installs build dependencies only
+inside the isolated rootfs. It then caches the prepared build host for reuse.</p>
+<p>Restored archives are checked against the current JSON package list and the
+tools required by the selected output format. Missing dependencies are installed
+inside the isolated build host and its verified cache is refreshed before target
+bootstrap begins. For example, an older cache without <code class="docutils literal notranslate"><span class="pre">apt-utils</span></code> is upgraded
+automatically when live Debian Installer media requires <code class="docutils literal notranslate"><span class="pre">apt-ftparchive</span></code>.
+If dependencies remain unavailable, the build fails during toolchain setup.</p>
+<p>The same Debian Trixie build host is used for Debian and Devuan targets. Before
+a Devuan bootstrap, the builder installs a pinned and SHA-256-verified
+<code class="docutils literal notranslate"><span class="pre">devuan-keyring</span></code> package inside that build host; it never enables unauthenticated
+APT repositories. The pinned package and its checksum are versioned in
+<code class="docutils literal notranslate"><span class="pre">tools/keyrings/</span></code> and are preferred over a network download. Cross-architecture target customization requires an available
+QEMU/binfmt handler for the target architecture.</p>
+<p>Debian’s debootstrap includes the generic <code class="docutils literal notranslate"><span class="pre">ceres</span></code> Devuan script. The builder
+creates local <code class="docutils literal notranslate"><span class="pre">daedalus</span></code>, <code class="docutils literal notranslate"><span class="pre">excalibur</span></code>, and <code class="docutils literal notranslate"><span class="pre">freia</span></code> aliases to it when required,
+so maintained Devuan profiles work even when Debian does not ship their aliases.</p>
+<p>Generate a portable tarball on a Debian Trixie staging machine with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>tools/create-build-host-tarball.sh<span class="w"> </span>cache/toolchains/build-host-amd64.tar.zst
+</pre></div>
+</div>
+<p>Default backend, OCI identity, dependency packages and keyring pins are owned
+by <code class="docutils literal notranslate"><span class="pre">configs/toolchain/defaults.json</span></code>. Build-specific overrides remain in
+<code class="docutils literal notranslate"><span class="pre">configs/global_build.json</span></code> under <code class="docutils literal notranslate"><span class="pre">toolchain</span></code>.</p>
+<p>Configure a tarball path and checksum in <code class="docutils literal notranslate"><span class="pre">configs/global_build.json</span></code> under
+<code class="docutils literal notranslate"><span class="pre">toolchain.tarball_path</span></code> and <code class="docutils literal notranslate"><span class="pre">toolchain.tarball_sha256</span></code>, or use the equivalent
+<code class="docutils literal notranslate"><span class="pre">DEB_DEV_BUILDER_TOOLCHAIN_TARBALL</span></code> and
+<code class="docutils literal notranslate"><span class="pre">DEB_DEV_BUILDER_TOOLCHAIN_SHA256</span></code> environment variables. The builder verifies
+the checksum before extraction and never installs the toolchain into the host.
+The SHA-256 digest is mandatory for every local, cached, or downloaded tarball.
+After a bootstrap-built host is prepared, the builder writes an updated,
+verified <code class="docutils literal notranslate"><span class="pre">.tar.xz</span></code> archive and checksum to its workspace cache for later runs.
+Cache compression uses <code class="docutils literal notranslate"><span class="pre">xz</span> <span class="pre">--threads=0</span></code>, automatically consuming the available
+CPU cores while retaining the XZ integrity check.
+The default OCI reference is Debian stable (<code class="docutils literal notranslate"><span class="pre">trixie</span></code>); pin a digest in local
+configuration when a fully immutable bootstrap source is required.</p>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="software-center.html" title="previous chapter">AçorOS Software Center</a></li>
+      <li>Next: <a href="troubleshooting.html" title="next chapter">Troubleshooting</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/toolchain.md.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Deb-Dev-Builder &#8212; Deb-Dev-Builder Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
+    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Getting started" href="getting-started.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="deb-dev-builder">
+<h1>Deb-Dev-Builder<a class="headerlink" href="#deb-dev-builder" title="Link to this heading">¶</a></h1>
+<p>Deb-Dev-Builder creates Debian and Devuan live media, virtual-machine disks,
+root filesystem archives, and OCI image-layout archives from composable JSON
+profiles. Paths are resolved independently of the shell’s current directory.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#host-setup">Host setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#arm64-installation-testing-with-qemu">ARM64 installation testing with QEMU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#validate-first">Validate first</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started.html#real-builds">Real builds</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#toolchain-selection">Toolchain selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#additional-repositories">Additional repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configuration.html#audio-sessions-without-systemd">Audio sessions without systemd</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installers.html#calamares-live-installer">Calamares live installer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installers.html#debian-installer">Debian Installer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installers.html#calamares-completion-and-restart">Calamares completion and restart</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#outputs-available-now">Outputs available now</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#existing-device-profiles">Existing device profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#concrete-gaps-in-the-current-disk-engine">Concrete gaps in the current disk engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#native-upstream-inputs-and-practical-priorities">Native upstream inputs and practical priorities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#raspberry-pi-family-assessment">Raspberry Pi family assessment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#native-raspberry-pi-integration-implemented-on-2026-11-29">Native Raspberry Pi integration implemented on 2026-11-29</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arm-devices.html#validation-needed-for-each-device">Validation needed for each device</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#examined-references">Examined references</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-stages-and-isolation">Observed: stages and isolation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-four-different-file-destinations">Observed: four different file destinations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-obtaining-and-building-d-i">Observed: obtaining and building d-i</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-unpacking-overlaying-and-repacking">Observed: unpacking, overlaying and repacking</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-preseed-scripts-and-execution-order">Observed: preseed, scripts and execution order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-gtk-installer-appearance">Observed: GTK installer appearance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-boot-menu-and-d-i-are-separate-layers">Observed: boot menu and d-i are separate layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#observed-udebs-repository-and-kernel">Observed: udebs, repository and kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#builder-status-recorded-during-investigation">Builder status recorded during investigation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#proposed-declarative-editor-interface">Proposed declarative editor interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-reference.html#validation-proposed-for-the-editor">Validation proposed for the editor</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#reuse-map">Reuse map</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#installed-system-and-live-only-packages">Installed-system and live-only packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#build-and-runtime-repositories">Build and runtime repositories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#cache-resume-and-mutual-exclusion">Cache, resume and mutual exclusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#chroot-overlays-and-failure-recovery">Chroot, overlays and failure recovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#firmware-kernel-and-initramfs-backends">Firmware, kernel and initramfs backends</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#hybrid-boot-uefi-and-secure-boot">Hybrid boot, UEFI and Secure Boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#rootfs-integrity-and-inventories">Rootfs integrity and inventories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#reproducibility-and-unique-development-names">Reproducibility and unique development names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#network-disks-publishing-and-sources">Network, disks, publishing and sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-project-reference.html#validation-and-suggested-sequence">Validation and suggested sequence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#configuration-and-compatibility">Configuration and compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#debian-installer-initrd-editor">Debian Installer initrd editor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#installed-system-and-live-only-packages">Installed-system and live-only packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#local-debs-multiarch-and-build-only-sources">Local DEBs, multiarch and build-only sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#iso-secure-boot-and-reports">ISO, Secure Boot and reports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#compression-and-content-timestamps">Compression and content timestamps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="live-build-applied.html#remaining-reference-work">Remaining reference work</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#resulting-flows">Resulting flows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#confirmed-issues-and-corrections">Confirmed issues and corrections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#automatic-audit-and-diagnostics">Automatic audit and diagnostics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#debian-installer-autologin">Debian Installer autologin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#validation-limits-and-encrypted-boot">Validation limits and encrypted boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#d-i-language-and-locale">d-i language and locale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#grub-and-plymouth">GRUB and Plymouth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#live-reboot-medium-removal-prompt">Live reboot medium-removal prompt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installer-flow-audit.html#single-prompt-encrypted-calamares-layouts">Single-prompt encrypted Calamares layouts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="desktop-validation.html#current-runtime-evidence">Current runtime evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-validation.html#distribution-coverage">Distribution coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-validation.html#configuration-checks">Configuration checks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-validation.html#test-each-live-and-installed-desktop">Test each live and installed desktop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-validation.html#functional-baseline-audit-2026-11-09">Functional baseline audit, 2026-11-09</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="desktop-catalog.html#desktop-environments-and-shell-sessions">Desktop environments and shell sessions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-catalog.html#standalone-x11-window-managers">Standalone X11 window managers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-catalog.html#additional-wayland-compositors">Additional Wayland compositors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-catalog.html#minimum-session-integration">Minimum session integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-catalog.html#automated-verification">Automated verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="desktop-catalog.html#suite-availability">Suite availability</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="theme-sources.html#yaru">Yaru</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theme-sources.html#palette">Palette</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="wallpaper-collection.html#base-landscapes">Base landscapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wallpaper-collection.html#fauna-and-ocean">Fauna and ocean</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wallpaper-collection.html#flora-and-island-life">Flora and island life</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wallpaper-collection.html#volcanic-places">Volcanic places</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#read-only-filesystem">Read-only filesystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#apt-or-bootstrap-failure">APT or bootstrap failure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#stale-mounts">Stale mounts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cleanup-and-retained-workdirs">Cleanup and retained workdirs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cross-architecture">Cross architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+</div>
+<section id="safety-model">
+<h2>Safety model<a class="headerlink" href="#safety-model" title="Link to this heading">¶</a></h2>
+<p>Real builds require root for bootstrap, mounts, and bootable disk assembly.
+Use <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">mock</span></code> to validate profile composition and output routing without
+changing the host. Real builds always unmount chroot and isolated-toolchain
+filesystems in a cleanup block, including after failures. Destructive workdir
+cleanup is constrained to the project workdir and never follows symlinks.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">Deb-Dev-Builder</a></h1>
+
+
+
+
+
+
+
+
+<h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+      <li>Next: <a href="getting-started.html" title="next chapter">Getting started</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
