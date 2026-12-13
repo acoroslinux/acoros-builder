@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "org.acoros.red.dark",
+        "Name": "AçorOS Red Dark",
+        "Description": "Atlantic landscapes, charcoal surfaces and red accents",
+        "Version": "1.0",
+        "Authors": [
+            {
+                "Name": "AçorOS"
+            }
+        ]
+    }
+}

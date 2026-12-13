@@ -1,0 +1,128 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Write APT source files and dedicated keyrings after authentication."""
+
+import base64
+import fcntl
+import gettext
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+
+
+APT_ROOT = Path("/etc/apt")
+MAX_BYTES = 256 * 1024
+SOURCE_NAME = re.compile(r"sources\.list\.d/[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:list|sources)")
+
+
+_ = str
+
+
+def atomic_write(path, data, mode, *, validate=None):
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".acoros-", suffix=path.suffix, delete=False) as pending:
+        temporary = Path(pending.name)
+        try:
+            pending.write(data)
+            pending.flush()
+            os.fchmod(pending.fileno(), mode)
+            os.fsync(pending.fileno())
+            if validate is not None:
+                validate(temporary)
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def validate_source(source, candidate):
+    with tempfile.TemporaryDirectory(prefix="acoros-apt-check-") as directory:
+        parts = Path(directory)
+        main = APT_ROOT / "sources.list"
+        for path in (APT_ROOT / "sources.list.d").iterdir():
+            if SOURCE_NAME.fullmatch(f"sources.list.d/{path.name}") and path.is_file():
+                (parts / path.name).symlink_to(path)
+        if source == main:
+            main = candidate
+        else:
+            replacement = parts / source.name
+            replacement.unlink(missing_ok=True)
+            replacement.symlink_to(candidate)
+        result = subprocess.run(
+            ["/usr/bin/apt-get", "-o", f"Dir::Etc::sourcelist={main}",
+             "-o", f"Dir::Etc::sourceparts={parts}", "indextargets"],
+            capture_output=True, timeout=15, env={"PATH": "/usr/bin:/usr/sbin", "LC_ALL": "C"},
+        )
+    if result.returncode:
+        raise ValueError(_('APT rejected the source file. Check its syntax and required fields.'))
+
+
+def save_source(data):
+    name = data["name"]
+    if name != "sources.list" and not SOURCE_NAME.fullmatch(name):
+        raise ValueError(_('Invalid APT source file name.'))
+    path = APT_ROOT / name
+    content = data["text"].encode("utf-8")
+    if len(content) > MAX_BYTES or b"\x00" in content:
+        raise ValueError(_('The APT source file is too large or contains invalid text.'))
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        current_digest, mode = None, 0o644
+    else:
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES:
+            raise ValueError(_('Only regular APT source files can be edited.'))
+        current_digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        mode = stat.S_IMODE(info.st_mode) & 0o644
+    if current_digest != data["previous_digest"]:
+        raise ValueError(_('This source file has changed. Reopen it before saving.'))
+    atomic_write(path, content, mode, validate=lambda candidate: validate_source(path, candidate))
+
+
+def save_key(data):
+    key = base64.b64decode(data["key"], validate=True)
+    if not key or len(key) > MAX_BYTES:
+        raise ValueError(_('Invalid public key size.'))
+    directory = APT_ROOT / "keyrings"
+    directory.mkdir(mode=0o755, exist_ok=True)
+    path = directory / f"acoros-{hashlib.sha256(key).hexdigest()}.gpg"
+    atomic_write(path, key, 0o644)
+    print(path)
+
+
+def main():
+    global _
+    if len(sys.argv) == 2 and sys.argv[1].startswith("--language="):
+        language = sys.argv[1].split("=", 1)[1]
+        if re.fullmatch(r"[a-z]{2}(?:_[A-Z]{2})?", language):
+            _ = gettext.translation(
+                "acoros_store", "/usr/lib/acoros-software-center/acoros_store/locale",
+                languages=[language], fallback=True,
+            ).gettext
+    if os.geteuid() != 0:
+        raise ValueError(_('Administrator authentication is required.'))
+    request = sys.stdin.buffer.read(8 * MAX_BYTES + 1)
+    if len(request) > 8 * MAX_BYTES:
+        raise ValueError(_('The request is too large.'))
+    data = json.loads(request)
+    if not isinstance(data, dict):
+        raise ValueError(_('Invalid request.'))
+    with open("/run/lock/acoros-apt-sources.lock", "a", encoding="utf-8") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if data.get("operation") == "save-source":
+            save_source(data)
+        elif data.get("operation") == "save-key":
+            save_key(data)
+        else:
+            raise ValueError(_('Unknown APT source operation.'))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError) as error:
+        sys.exit(str(error))

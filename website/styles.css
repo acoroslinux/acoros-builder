@@ -1,0 +1,229 @@
+:root {
+  color-scheme: dark;
+  --background: #101b20;
+  --surface: #18272e;
+  --border: #32454e;
+  --text: #f5f4f0;
+  --muted: #becbd0;
+  --accent: #ff9aab;
+  --accent-ink: #271319;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: #ffc0ca; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+p { margin: 0; }
+
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: .5rem auto auto .5rem;
+  padding: .6rem 1rem;
+  color: var(--accent-ink);
+  background: var(--accent);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header { border-bottom: 1px solid var(--border); }
+.header-inner, .footer-inner {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 720;
+  letter-spacing: -.025em;
+  text-decoration: none;
+}
+
+nav, .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem clamp(1rem, 3vw, 2.25rem);
+}
+
+nav a, .footer-links a {
+  color: var(--muted);
+  padding-block: .4rem;
+  text-decoration: none;
+  font-size: .95rem;
+  font-weight: 560;
+}
+
+nav a[aria-current="page"] {
+  color: var(--text);
+  box-shadow: inset 0 -2px var(--accent);
+}
+
+.hero {
+  background:
+    linear-gradient(90deg, #101b20 0%, #101b20 20%, #101b20e8 36%, #101b2060 61%, #101b2010 100%),
+    url("assets/atlantic-coast.webp") right 47% / auto 125% no-repeat;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+  min-height: 510px;
+  display: flex;
+  align-items: center;
+  padding-block: 4.5rem;
+}
+
+.hero-content { width: min(100%, 43rem); }
+
+.hero h1, .page-intro h1 {
+  font-size: clamp(3.2rem, 7.7vw, 6.7rem);
+  font-weight: 740;
+  line-height: .96;
+  letter-spacing: -.07em;
+}
+
+.hero p, .page-intro p {
+  max-width: 36ch;
+  margin-top: 1.45rem;
+  color: var(--muted);
+  font-size: 1.13rem;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-height: 46px;
+  padding: .6em 1em;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  font-weight: 680;
+  text-decoration: none;
+}
+
+.button-primary { color: var(--accent-ink); background: var(--accent); }
+.button-primary:hover { color: var(--accent-ink); background: #ffc0ca; }
+.button-secondary { color: var(--text); border-color: #667780; background: #111b20bb; }
+.button-secondary:hover { color: var(--text); background: #263a44; }
+
+.home-editions, .inner-page { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.section-heading { margin-bottom: 1.5rem; }
+.section-heading h2, .page-intro h1 {
+  font-size: clamp(2.05rem, 4.6vw, 4rem);
+  letter-spacing: -.055em;
+}
+
+.section-heading p, .guide-callout p { color: var(--muted); margin-top: .55rem; }
+.page-intro { margin-bottom: 2rem; }
+.page-intro h1 { font-size: clamp(2.75rem, 7vw, 5rem); }
+.page-intro p { max-width: 56ch; margin-top: 1rem; }
+
+.edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+
+.card:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.edition-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-body { padding: clamp(1rem, 3vw, 1.65rem); }
+.card-body h2, .card-body h3, .guide h2 { font-size: 1.5rem; letter-spacing: -.025em; }
+.card-body p { margin-top: .6rem; color: var(--muted); }
+
+.text-link {
+  display: inline-flex;
+  gap: .55em;
+  margin-top: 1rem;
+  font-weight: 660;
+}
+
+.card-body .availability { margin-top: 1rem; }
+.release-download { margin-top: 1rem; }
+.release-details { margin-bottom: 0; }
+.release-details dt { font-weight: 650; }
+.release-details dd { margin: 0 0 .45rem; color: var(--muted); }
+.release-details code { overflow-wrap: anywhere; }
+
+.guide-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+}
+
+.guide, .release-note { max-width: 760px; }
+.guide { padding-inline-start: 1.65rem; margin-bottom: 0; }
+.guide > li { padding: .85rem 0 1.5rem .55rem; }
+.guide > li::marker { color: var(--accent); font-size: 1.25rem; font-weight: 700; }
+.guide p { margin-top: .65rem; color: var(--muted); }
+.commands { background: var(--surface); padding: 1rem; border-radius: .6rem; }
+.commands dt { color: var(--muted); }
+.commands dd { margin: 0 0 .55rem; overflow-wrap: anywhere; }
+.commands dd:last-child { margin-bottom: 0; }
+.release-note h3 { margin-top: 1.5rem; font-size: 1.18rem; }
+.release-note li { margin-bottom: .35rem; }
+.release-note ul { color: var(--muted); padding-inline-start: 1.35rem; }
+
+.site-footer { border-top: 1px solid var(--border); }
+.footer-inner { min-height: 88px; }
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .header-inner { align-items: flex-start; flex-direction: column; padding-block: .8rem; gap: .25rem; }
+  .hero {
+    background:
+      linear-gradient(0deg, #101b20 0%, #101b20ea 31%, #101b2060 65%, #101b2022 100%),
+      url("assets/atlantic-coast.webp") 61% top / auto 100% no-repeat;
+  }
+  .hero-inner { min-height: 490px; align-items: flex-end; padding-block: 3rem 2.2rem; }
+}
+
+@media (max-width: 560px) {
+  nav { column-gap: .65rem; }
+  nav a { font-size: .85rem; }
+  .edition-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-inner, .guide-callout { align-items: flex-start; flex-direction: column; }
+  .footer-inner { padding-block: .95rem; gap: .4rem; }
+}

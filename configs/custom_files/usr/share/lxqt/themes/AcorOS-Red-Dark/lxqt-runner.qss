@@ -1,0 +1,8 @@
+QLineEdit {
+    background: #222222;
+    color: #f5f5f5;
+    border: 1px solid #e44a66;
+    border-radius: 6px;
+    padding: 6px;
+}
+QAbstractItemView { selection-background-color: #ca2c49; selection-color: white; }

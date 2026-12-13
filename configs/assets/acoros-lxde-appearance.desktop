@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=LXDE Appearance Sync
+Exec=/usr/bin/python3 /usr/libexec/acoros-lxde-appearance.py
+OnlyShowIn=LXDE;
+NoDisplay=true

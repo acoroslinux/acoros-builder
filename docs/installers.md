@@ -308,8 +308,8 @@ must still confirm the automatic recovery in a VM.
 
 ### Appearance and advanced startup options
 
-The graphical installer uses the compact DebDevModern GTK2 theme, with a navy
-header, blue accents, visible keyboard focus and matching installer artwork.
+The graphical installer uses the compact AçorOS Atlantic GTK2 theme, with a
+navy header, teal accents, visible keyboard focus and matching installer artwork.
 The banner fits 640-pixel-wide displays and leaves room on the right for native
 installer status text. The theme uses the Clearlooks engine already supplied
 by d-i; it does not require desktop packages or systemd. Native translations,

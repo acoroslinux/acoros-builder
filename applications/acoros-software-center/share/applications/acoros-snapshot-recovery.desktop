@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AçorOS Snapshot Recovery
+NoDisplay=true
+TryExec=/usr/bin/acoros-software-center
+Exec=/usr/bin/acoros-software-center --live-recovery
+Icon=acoros-snapshot-recovery
+StartupWMClass=acoros-snapshot-recovery
+Terminal=false

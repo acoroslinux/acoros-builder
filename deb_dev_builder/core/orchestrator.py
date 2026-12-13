@@ -20,7 +20,7 @@ from deb_dev_builder.core.chroot_cleaner import ChrootCleaner
 from deb_dev_builder.core.hook_manager import HookManager
 import logging
 from deb_dev_builder.core.runtime_config import load_runtime, architecture_settings, merge_settings, installer_storage_packages
-from deb_dev_builder.core.package_policy import installed_packages, live_removals
+from deb_dev_builder.core.package_policy import installed_packages, live_removals, resolve_live_removals
 from deb_dev_builder.core.build_report import write_build_report
 from .desktop_sessions import detect_session
 from .installer_audit import audit_installer_root
@@ -94,7 +94,9 @@ class BuildOrchestrator:
         self.fs_type = fs_type or self.runtime["cli"]["filesystem"]
         self.variant = variant
         self.package_profiles = list(package_profiles or [])
-        self.service_profiles = service_profiles or []
+        self.service_profiles = list(service_profiles or [])
+        if self.desktop and self.init_system != "systemd" and "base" not in self.service_profiles:
+            self.service_profiles.insert(0, "base")
         self.repo_profiles = repo_profiles or []
         self.live_profile = live_profile
         self.output_format = (output_format or self.runtime["cli"]["format"]).lower()
@@ -279,6 +281,10 @@ class BuildOrchestrator:
         for source in self.runtime["build"]["packages"]["local_debs"]:
             if not resolve_from_project(source).is_file():
                 errors.append(f"Local DEB not found: {source}")
+        artwork = self.runtime["customization"]["artwork"]
+        if self.desktop == "xfce" and (artwork["desktop_background_priority"] or artwork["xfce_fallback"]):
+            if not resolve_from_project(artwork["source"]).is_file():
+                errors.append(f"Desktop wallpaper not found: {artwork['source']}")
         customization = self.runtime["installer"]["customization"]
         sources = [entry["source"] for entry in customization["overlays"]] if customization["enabled"] else []
         sources.extend(entry["source"] for entry in self.runtime["artifacts"]["iso"]["binary_overlays"])
@@ -594,7 +600,9 @@ class BuildOrchestrator:
                         + '. Rebuild with --clean and check package dependencies.'
                     )
             apt.install_packages(list(dict.fromkeys(live_packages)))
-            self.config["live_remove_packages"] = live_removals(system_inventory, installed_packages(self.target_root), package_policy["keep_installed"])
+            live_removal_candidates = live_removals(
+                system_inventory, installed_packages(self.target_root), package_policy["keep_installed"],
+            )
             self.config["package_inventory_system"] = system_inventory
 
             # Prepare offline package repository if requested
@@ -663,6 +671,13 @@ class BuildOrchestrator:
             # DiskEngine builds removable boot files after hooks, without
             # probing the host filesystem or writing firmware NVRAM.
             hooks.run_stage("chroot")
+            final_inventory = installed_packages(self.target_root)
+            final_names = {entry["Package"] for entry in final_inventory.values()}
+            self.config["live_remove_packages"] = resolve_live_removals(
+                chroot, final_names.intersection(live_removal_candidates),
+                {name_of(package) for package in live_packages},
+            )
+            customizer.configure_calamares_packages()
             if self.mode != "mock" and self.desktop and self.output_format in self.runtime["build"]["bootable_formats"]:
                 detect_session(self.target_root, self.config, self.runtime, require_installed=True)
             if self.mode != 'mock' and pi_policy(self.config):

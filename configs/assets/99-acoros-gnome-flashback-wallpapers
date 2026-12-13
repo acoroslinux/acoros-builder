@@ -1,0 +1,3 @@
+# Keep the Atlantic collection in the GNOME-format system wallpaper catalog.
+path-exclude=/usr/share/gnome-background-properties/*.xml
+path-include=/usr/share/gnome-background-properties/atlantic.xml

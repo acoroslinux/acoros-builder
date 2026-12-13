@@ -27,6 +27,15 @@ def test_desktop_baseline_is_available_outside_the_live_variant(desktop):
         assert {'xwayland', 'console-setup', 'kbd', 'xkb-data'} <= packages
 
 
+@pytest.mark.parametrize('distro', ['debian-12', 'debian-13', 'devuan-5', 'devuan-6'])
+def test_cinnamon_installs_the_desktop_and_explicit_additions(distro):
+    build = BuildOrchestrator(distro=distro, desktop='cinnamon', variant='live', mode='mock')
+    packages = set(build.config['software'])
+    assert {'cinnamon', 'cinnamon-l10n', 'nemo', 'lightdm', 'lightdm-gtk-greeter', 'gnome-terminal'} <= packages
+    assert not {'cinnamon-core', 'cinnamon-desktop-environment'} & packages
+    assert ('xdg-desktop-portal-xapp' in packages) == (distro in {'debian-13', 'devuan-6'})
+
+
 @pytest.mark.parametrize('distro', ['debian-14', 'debian-sid', 'devuan-testing', 'devuan-ceres'])
 def test_current_suite_packages_replace_removed_names(distro):
     build = BuildOrchestrator(distro=distro, desktop='xfce', variant='live', mode='mock')
@@ -78,7 +87,9 @@ def test_gnome_rejects_suites_with_incompatible_gdm_elogind_dependencies(distro)
 def test_gnome_includes_the_native_classic_session(distro, classic_package):
     build = BuildOrchestrator(distro=distro, desktop='gnome', mode='mock')
     assert build.validate()['valid']
-    assert {'gnome-core', classic_package} <= set(build.config['software'])
+    packages = set(build.config['software'])
+    assert {'gdm3', 'gnome-session', 'gnome-shell', 'nautilus', classic_package} <= packages
+    assert not {'gnome', 'gnome-core', 'gnome-software'} & packages
 
 
 @pytest.mark.parametrize('distro,available', [
@@ -95,13 +106,6 @@ def test_flashback_uses_native_locking_and_respects_its_supported_suites(distro,
 def test_desktop_build_rejects_releases_without_riscv64_archives(distro):
     build = BuildOrchestrator(arch='riscv64', distro=distro, desktop='xfce', mode='mock')
     assert any('native riscv64 archive' in error for error in build.validate()['errors'])
-
-
-def test_xmonad_native_session_does_not_require_haskell_development_packages():
-    build = BuildOrchestrator(arch='riscv64', distro='debian-sid', desktop='xmonad', mode='mock')
-    packages = set(build.config['software'])
-    assert 'xmonad' in packages
-    assert not {'libghc-xmonad-dev', 'libghc-xmonad-contrib-dev'} & packages
 
 
 @pytest.mark.parametrize('distro,arch,excluded', [

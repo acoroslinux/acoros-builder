@@ -15,7 +15,7 @@ runtime=${XDG_RUNTIME_DIR-}
 exec 9>"$runtime/deb-dev-minimal-session.lock"
 flock --nonblock 9 || exit 0
 session=${1-}
-case "$session" in i3|sway|Hyprland|labwc|Wayfire|weston) ;; *) exit 1 ;; esac
+case "$session" in i3|sway|Hyprland|labwc|Wayfire) ;; *) exit 1 ;; esac
 export XDG_CURRENT_DESKTOP="$session"
 dbus-update-activation-environment''' + systemd_option + ''' DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 9>&- || true
 if [ "$session" != i3 ]; then
@@ -32,16 +32,12 @@ trap 'exit 0' INT TERM
 ''' + shlex.quote('/' + policy['polkit_agent']) + ''' 9>&- &
 agent=$!
 children="$agent"
-if [ "$session" != i3 ] && [ "$session" != weston ] && [ "$session" != Wayfire ]; then
+if [ "$session" != i3 ] && [ "$session" != Wayfire ]; then
     swayidle -w before-sleep 'swaylock -f' 9>&- &
     children="$children $!"
 fi
 if [ "$session" = labwc ]; then
     mako 9>&- &
-    children="$children $!"
-fi
-if [ "$session" = weston ]; then
-    env -u WAYLAND_DISPLAY dunst 9>&- &
     children="$children $!"
 fi
 wait "$agent"
@@ -110,11 +106,6 @@ def configure_desktop_integration(root, config, runtime):
             if '[autostart]' not in content:
                 raise ValueError('Wayfire native example must include its autostart plugin')
             write(relative, content.replace('[autostart]', '[autostart]\ndeb_dev_session = ' + launcher + ' Wayfire', 1))
-    elif desktop == 'weston':
-        write('usr/local/libexec/deb-dev-weston-services', '#!/bin/sh\nexec ' + launcher + ' weston\n', 0o755)
-        relative = 'etc/skel/.config/weston.ini'
-        if not rootfs_destination(root, relative).exists():
-            write(relative, '[core]\nxwayland=true\n\n[autolaunch]\npath=/usr/local/libexec/deb-dev-weston-services\n')
     else:
         example = next((root / name for name in policy['hyprland_examples'] if (root / name).is_file()), None)
         if example is None:

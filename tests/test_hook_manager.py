@@ -131,7 +131,10 @@ def test_repository_uses_three_existing_config_hook_directories(tmp_path):
     assert runner.hooks_base == resolve_from_project("configs/hooks")
     assert {p.name for p in runner.hooks_base.iterdir() if p.is_dir()} == set(runner.STAGES)
     assert [p.name for p in runner.scripts_for("chroot")] == [
-        "10-cleanup-rootfs.sh", "20-rebuild-desktop-caches.sh", "30-sanitize-live-system.sh"]
+        "05-install-acoros-software-center.sh", "09-remove-build-exclusions.sh",
+        "10-cleanup-rootfs.sh", "15-merge-desktop-skel.sh", "18-register-gnome-vendor-logos.sh",
+        "19-configure-acoros-sddm.sh", "20-rebuild-desktop-caches.sh",
+        "25-register-xfce-wallpapers.sh", "30-sanitize-live-system.sh"]
 
 
 def test_configured_hook_root_and_cli_override(tmp_path):
@@ -196,3 +199,28 @@ def test_bundled_post_hook_rejects_missing_or_empty_current_artifact(tmp_path, e
         artifact.touch()
     with pytest.raises(HookError, match="post-chroot"):
         runner.run_stage("post-chroot", artifact=artifact)
+
+
+@pytest.mark.parametrize("extra", ["", "Inst mplayer", "Remv lxqt", "Conf vlc"])
+def test_build_exclusions_on_reused_root(tmp_path, extra):
+    runner = manager(tmp_path)
+    runner.config["build_exclude_packages"] = ["mpv", "smplayer"]
+    env = runner._environment("chroot", None)
+    env.update(PATH=str(tmp_path), EXTRA=extra)
+    write_hook(tmp_path / "dpkg-query", 'printf "mpv amd64 installed\\nvlc amd64 installed\\n"')
+    write_hook(tmp_path / "apt-get", """
+if [[ $1 == --simulate ]]; then
+    echo "Remv mpv [1.0]"
+    echo "$EXTRA"
+else
+    echo "$@" > applied
+fi
+""")
+    hook = resolve_from_project("configs/hooks/chroot/09-remove-build-exclusions.sh")
+    result = subprocess.run(["/bin/bash", hook], cwd=tmp_path, env=env)
+    applied = tmp_path / "applied"
+    if extra:
+        assert result.returncode != 0 and not applied.exists()
+    else:
+        assert result.returncode == 0
+        assert applied.read_text().strip().endswith("remove -- mpv:amd64")

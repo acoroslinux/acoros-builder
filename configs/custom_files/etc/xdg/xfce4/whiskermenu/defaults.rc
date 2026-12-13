@@ -1,0 +1,13 @@
+button-title=AçorOS
+button-icon=acoros
+show-button-title=true
+show-button-icon=true
+position-categories-horizontal=false
+position-categories-alternate=true
+position-profile-alternate=false
+position-search-alternate=true
+position-commands-alternate=true
+profile-shape=0
+favorites=xfce4-web-browser.desktop,xfce4-mail-reader.desktop,xfce4-file-manager.desktop,xfce4-terminal-emulator.desktop
+command-switchuser=dm-tool switch-to-greeter
+show-command-switchuser=false

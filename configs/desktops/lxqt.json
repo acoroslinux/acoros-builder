@@ -2,11 +2,48 @@
   "desktop": "lxqt",
   "display_manager": "sddm",
   "session_type": "x11",
+  "exclude_packages": [
+    "systemsettings",
+    "xfwm4"
+  ],
+  "build_exclude_packages": [
+    "hexchat",
+    "hexchat-common",
+    "hexchat-lua",
+    "hexchat-perl",
+    "hexchat-plugins",
+    "hexchat-python3",
+    "irssi",
+    "weechat",
+    "qmmp",
+    "audacious",
+    "clementine",
+    "smplayer",
+    "smplayer-l10n",
+    "smplayer-themes",
+    "mpv",
+    "mplayer"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/atlantic-sddm",
+      "destination": "usr/share/sddm/themes/acoros"
+    }
+  ],
   "packages": [
+    "gvfs",
     "lxqt",
     "sddm",
+    "sddm-theme-debian-maui",
     "openbox",
     "lxqt-powermanagement",
-    "xscreensaver"
+    "xscreensaver",
+    "fonts-cantarell",
+    "breeze-icon-theme",
+    "qterminal",
+    "lxqt-notificationd",
+    "lxqt-themes",
+    "lxqt-qtplugin",
+    "pcmanfm-qt"
   ]
 }

@@ -4,6 +4,7 @@
   "session_type": "x11",
   "packages": [
     "budgie-desktop",
+    "budgie-desktop-view",
     "lightdm",
     "lightdm-gtk-greeter",
     "gnome-terminal",
@@ -21,6 +22,16 @@
     "freia",
     "ceres",
     "testing"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/99_acoros-budgie.gschema.override",
+      "destination": "usr/share/glib-2.0/schemas/99_acoros-budgie.gschema.override"
+    },
+    {
+      "source": "configs/assets/99-acoros-budgie-wallpapers",
+      "destination": "etc/dpkg/dpkg.cfg.d/99-acoros-budgie-wallpapers"
+    }
   ],
   "distribution_overrides": {
     "debian-14": {

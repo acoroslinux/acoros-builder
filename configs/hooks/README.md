@@ -31,8 +31,11 @@ Common environment variables:
 - `HOOK_PHASE`: `pre-chroot`, `chroot` or `post-chroot`.
 - `DEB_DEV_ARTIFACT`: current artifact's absolute path in `post-chroot`.
 
-The bundled scripts check the host environment, clean/rebuild caches, sanitize
-machine identity and SSH host keys, and verify the current artifact. Resource
+The bundled scripts check the host environment, merge marked defaults for the
+selected desktop into `/etc/skel` and existing live user homes, remove unused
+desktop profile directories, register the AçorOS wallpaper collection in
+XFCE's shared backdrop directory, clean/rebuild caches, sanitize machine
+identity and SSH host keys, and verify the current artifact. Resource
 unmounting and build-directory cleanup are handled by the builder even on failure.
 
 Settings live under `hooks` in `../global_build.json`. `--hooks-dir PATH` selects

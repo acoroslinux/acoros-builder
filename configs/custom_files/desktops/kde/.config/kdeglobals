@@ -1,0 +1,12 @@
+[General]
+ColorScheme=AcorOSRedDark
+font=Cantarell,10,-1,5,50,0,0,0,0,0
+menuFont=Cantarell,10,-1,5,50,0,0,0,0,0
+toolBarFont=Cantarell,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=Yaru-red-dark
+
+[KDE]
+LookAndFeelPackage=org.acoros.red.dark
+widgetStyle=Breeze

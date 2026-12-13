@@ -1,7 +1,7 @@
 [Icon Theme]
 Name=Palette
 Comment=Palette icon theme
-Inherits=Papirus,breeze,hicolor
+Inherits=Yaru-red,Yaru,breeze,hicolor
 
 Example=folder
 

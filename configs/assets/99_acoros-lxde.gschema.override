@@ -1,0 +1,4 @@
+[org.gnome.desktop.interface]
+gtk-theme='Yaru-red-dark'
+icon-theme='Yaru-red-dark'
+color-scheme='prefer-dark'

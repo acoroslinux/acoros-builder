@@ -1,0 +1,844 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Prepare a GRUB boot entry or replace a named Btrfs system root."""
+
+import ctypes
+from contextlib import ExitStack, contextmanager
+import csv
+import fcntl
+import gettext
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import uuid
+from xml.etree import ElementTree
+
+
+SAFE_COMPONENT = re.compile(r"[A-Za-z0-9@._+-]+", re.ASCII)
+FS_UUID = re.compile(r"[0-9a-fA-F-]{36}")
+GRUB_DIR = Path("/boot/grub")
+RECOVERY_CFG = "acoros-recovery.cfg"
+RESTORE_PENDING = Path("/run/acoros-restore-pending")
+BOOT_LIMIT = 6
+MENU_START = "# BEGIN ACOROS AUTOMATIC SNAPSHOTS"
+MENU_END = "# END ACOROS AUTOMATIC SNAPSHOTS"
+RECOVERY_SOURCE = ('if [ -f "${prefix}/acoros-recovery.cfg" ]; then\n'
+                   '    source "${prefix}/acoros-recovery.cfg"\nfi\n')
+LIBC = ctypes.CDLL(None, use_errno=True)
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"}
+
+
+_ = str
+
+
+def command(*args):
+    result = subprocess.run(args, env=ENV, text=True, capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or _('{command} exited with status {status}.').format(command=args[0], status=result.returncode))
+    return result.stdout.strip()
+
+
+def mount_at(path):
+    data = command("findmnt", "--json", "--target", str(path),
+                   "--output", "TARGET,SOURCE,FSTYPE,FSROOT,UUID")
+    mount = json.loads(data)["filesystems"][0]
+    if mount["fstype"] == "btrfs" and not mount["uuid"]:
+        mount["uuid"] = command("blkid", "-s", "UUID", "-o", "value", mount["source"].split("[", 1)[0])
+    return mount
+
+
+def safe_component(value):
+    return SAFE_COMPONENT.fullmatch(value) and value not in {".", ".."}
+
+
+def is_live():
+    return Path("/run/live/medium").exists() or "boot=live" in Path("/proc/cmdline").read_text().split()
+
+
+def check_layout(*, register_grub=False):
+    if is_live():
+        raise RuntimeError(_('System recovery requires an installed Btrfs system.'))
+    root = mount_at("/")
+    name = (root["fsroot"] or "").removeprefix("/")
+    if (root["fstype"] != "btrfs" or not safe_component(name)
+            or name.startswith("acoros-recovery-") or not FS_UUID.fullmatch(root["uuid"] or "")):
+        raise RuntimeError(_('Recovery requires an installed system with a named Btrfs root subvolume.'))
+    for path in ("/boot", "/etc", "/usr", "/var/lib/dpkg"):
+        if mount_at(path)["target"] != "/":
+            raise RuntimeError(_('Recovery requires {path} on the root subvolume.').format(path=path))
+    if mount_at("/home")["target"] != "/home":
+        raise RuntimeError(_('Recovery requires a separately mounted /home so personal files stay in place.'))
+    for line in command("btrfs", "subvolume", "list", "-o", "/").splitlines():
+        path = line.partition(" path ")[2].removeprefix("<FS_TREE>/")
+        stores = (".snapshots", f"{name}/.snapshots")
+        if not path or not any(path == store or path.startswith(store + "/") for store in stores):
+            raise RuntimeError(_('Recovery cannot move a root that contains additional nested subvolumes.'))
+    if not os.access("/etc/grub.d/42_acoros_recovery", os.X_OK):
+        raise RuntimeError(_('The installed GRUB recovery hook was not found.'))
+    if (command("grub-probe", "--target=fs_uuid", str(GRUB_DIR)) != root["uuid"]
+            or command("grub-mkrelpath", str(GRUB_DIR)) != f"/{name}/boot/grub"):
+        raise RuntimeError(_('GRUB must use the installed root subvolume for its boot files.'))
+    cfg = GRUB_DIR / "grub.cfg"
+    if not cfg.is_file() or RECOVERY_CFG not in cfg.read_text():
+        if not register_grub:
+            raise RuntimeError(_('Refresh the GRUB boot menu before using this feature.'))
+        command("update-grub")
+        if RECOVERY_CFG not in cfg.read_text():
+            raise RuntimeError(_('GRUB did not register the installed recovery hook.'))
+    return root["uuid"], name
+
+
+def root_fstab(original, destination, fs_uuid, snapshot_store=None, root=Path("/")):
+    lines = (root / "etc/fstab").read_text().splitlines()
+    root_entries = 0
+    home_entry = False
+    for index, line in enumerate(lines):
+        fields = line.split()
+        if len(fields) < 4 or fields[0].startswith("#"):
+            continue
+        if fields[1] == "/home":
+            home_entry = "noauto" not in fields[3].split(",")
+        if fields[1] != "/":
+            continue
+        options = fields[3].split(",")
+        variants = [item for item in options if item.startswith(("subvol=", "subvolid="))]
+        if fields[2] != "btrfs" or variants not in ([f"subvol={original}"], [f"subvol=/{original}"]):
+            raise RuntimeError(_('The Btrfs root entry in /etc/fstab must name the active subvolume.'))
+        fields[3] = ",".join(f"subvol=/{destination}" if item in variants else item for item in options)
+        lines[index] = "\t".join(fields)
+        root_entries += 1
+    if root_entries != 1 or not home_entry:
+        raise RuntimeError(_('Recovery requires one root entry and a separate /home entry in /etc/fstab.'))
+    if snapshot_store:
+        entry = f"UUID={fs_uuid}\t/.snapshots\tbtrfs\tdefaults,subvolid={snapshot_store}\t0\t0"
+        for index, line in enumerate(lines):
+            fields = line.split()
+            if len(fields) >= 4 and not fields[0].startswith("#") and fields[1] == "/.snapshots":
+                options = [opt for opt in fields[3].split(",") if not opt.startswith(("subvol=", "subvolid="))]
+                fields[3] = ",".join([*options, f"subvolid={snapshot_store}"])
+                lines[index] = "\t".join(fields)
+                break
+        else:
+            lines.append(entry)
+    return "\n".join(lines) + "\n"
+
+
+def boot_kernel(root, preferred=None):
+    for relative in ("boot", "usr", "usr/lib", "usr/lib/modules"):
+        directory = root / relative
+        if directory.is_symlink() or not directory.is_dir():
+            raise RuntimeError(_('Recovery requires a regular {relative} directory.').format(relative=relative))
+    versions = []
+    for file in (root / "boot").glob("vmlinuz-*"):
+        version = file.name.removeprefix("vmlinuz-")
+        initrd = root / "boot" / f"initrd.img-{version}"
+        modules = root / "usr/lib/modules" / version
+        if (safe_component(version) and not file.is_symlink() and file.is_file()
+                and not initrd.is_symlink() and initrd.is_file() and modules.is_dir() and not modules.is_symlink()):
+            versions.append(version)
+    if preferred:
+        if preferred in versions:
+            return preferred
+    elif versions:
+        return max(
+            versions, key=lambda version: tuple(
+                (1, int(part)) if part.isdigit() else (0, part)
+                for part in re.findall(r"\d+|\D+", version)
+            )
+        )
+    raise RuntimeError(_('The selected system has no matching kernel, initramfs, and kernel modules.'))
+
+
+def grub_entry(title, entry_id, fs_uuid, subvolume, kernel, args=None):
+    if args is None:
+        args = shlex.split(Path("/proc/cmdline").read_text())
+    if not any(arg.startswith("root=") for arg in args):
+        raise RuntimeError(_('The current kernel command line does not identify a root device.'))
+    rootflags = []
+    options = []
+    for arg in args:
+        if arg.startswith("rootflags="):
+            rootflags.extend(flag for flag in arg[10:].split(",")
+                             if flag and not flag.startswith(("subvol=", "subvolid=")))
+        elif not arg.startswith(("BOOT_IMAGE=", "initrd=", "acoros.recovery=")):
+            options.append(arg)
+    options.append("rootflags=" + ",".join([*rootflags, f"subvol=/{subvolume}"]))
+    if subvolume.startswith("acoros-recovery-"):
+        options.append("acoros.recovery=1")
+    if any("'" in arg or "\n" in arg for arg in options):
+        raise RuntimeError(_('The kernel command line contains arguments that cannot be copied safely.'))
+    kernel_args = " ".join(f"'{arg}'" for arg in options)
+    return (
+        f"menuentry '{title}' --id '{entry_id}' {{\n"
+        f"    search --no-floppy --fs-uuid --set=root '{fs_uuid}'\n"
+        f"    linux '/{subvolume}/boot/vmlinuz-{kernel}' {kernel_args}\n"
+        f"    initrd '/{subvolume}/boot/initrd.img-{kernel}'\n"
+        "}\n"
+    )
+
+
+def atomic_write(path, text, *, grub=False):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as handle:
+        pending = Path(handle.name)
+        try:
+            handle.write(text)
+            handle.flush()
+            os.fchmod(handle.fileno(), 0o644)
+            os.fsync(handle.fileno())
+            if grub:
+                command("grub-script-check", str(pending))
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def write_fstab(root, content):
+    etc = root / "etc"
+    if etc.is_symlink() or not etc.is_dir():
+        raise RuntimeError(_('The selected snapshot has no regular /etc directory.'))
+    atomic_write(etc / "fstab", content)
+
+
+def exchange(first, second):
+    # renameat2 with RENAME_EXCHANGE keeps the boot subvolume name in place.
+    if LIBC.renameat2(-100, os.fsencode(first), -100, os.fsencode(second), 2):
+        errno = ctypes.get_errno()
+        raise OSError(errno, os.strerror(errno))
+
+
+@contextmanager
+def mounted_top(fs_uuid, *, readonly=False):
+    with tempfile.TemporaryDirectory(prefix="acoros-recovery-", dir="/run") as temp:
+        top = Path(temp)
+        options = "ro,nologreplay,subvolid=5" if readonly else "subvolid=5"
+        command("mount", "-t", "btrfs", "-o", options, f"UUID={fs_uuid}", str(top))
+        try:
+            yield top
+        finally:
+            command("umount", str(top))
+
+
+def snapshot_source(store, number):
+    entry = store / str(number)
+    source = entry / "snapshot"
+    if entry.is_symlink() or source.is_symlink() or not source.is_dir():
+        raise RuntimeError(_('The selected snapshot could not be found.'))
+    if command("btrfs", "property", "get", "-ts", str(source), "ro") != "ro=true":
+        raise RuntimeError(_('The selected snapshot must be a read-only Btrfs subvolume.'))
+    return source
+
+
+def snapshot_records(store):
+    rows = []
+    if store.is_symlink() or not store.is_dir():
+        return rows
+    for entry in store.iterdir():
+        if not re.fullmatch(r"[1-9][0-9]{0,9}", entry.name) or entry.is_symlink():
+            continue
+        try:
+            snapshot_source(store, int(entry.name))
+        except RuntimeError:
+            continue
+        rows.append(int(entry.name))
+    return sorted(rows, reverse=True)
+
+
+def snapshot_details(source):
+    info = source.parent / "info.xml"
+    if info.is_symlink() or not info.is_file():
+        return "", ""
+    try:
+        with info.open("rb") as file:
+            root = ElementTree.fromstring(file.read(65536))
+    except (OSError, ElementTree.ParseError):
+        return "", ""
+    return root.findtext("date", ""), root.findtext("description", "")
+
+
+def managed_config(volume):
+    import hashlib
+
+    return "acoros-" + hashlib.sha256(os.fsencode(volume)).hexdigest()[:20]
+
+
+def prune_automatic(volume):
+    config = managed_config(volume)
+    if not (Path("/etc/snapper/configs") / config).is_file():
+        return 0
+    args = ("snapper", "--no-dbus", "--config", config)
+    data = command(*args, "--csvout", "--no-headers", "list",
+                   "--disable-used-space", "--columns", "number,cleanup,userdata")
+    numbers = []
+    for row in csv.reader(data.splitlines()):
+        if len(row) != 3:
+            continue
+        number, cleanup, userdata = row
+        if re.fullmatch(r"[1-9][0-9]{0,9}", number.strip()) and cleanup == "number" and "important=yes" not in userdata:
+            numbers.append(int(number))
+    expired = sorted(numbers, reverse=True)[BOOT_LIMIT:]
+    if expired:
+        command(*args, "delete", *(str(number) for number in expired))
+    return len(expired)
+
+
+def menu_config(previous, entries):
+    retained = re.sub(rf"(?ms)^{MENU_START}\n.*?^{MENU_END}\n?", "", previous).rstrip()
+    if not entries:
+        return retained + "\n" if retained else ""
+    submenu = "submenu 'AcorOS snapshots (trial boot)' --id 'acoros-snapshots' {\n"
+    return (retained + "\n\n" if retained else "") + MENU_START + "\n" + submenu + "".join(entries) + "}\n" + MENU_END + "\n"
+
+
+def sync_menu(fs_uuid, active, top, root, store, args=None):
+    cfg = root / "boot/grub" / RECOVERY_CFG
+    store_id = command("btrfs", "inspect-internal", "rootid", str(store))
+    if not store_id.isascii() or not store_id.isdigit():
+        raise RuntimeError(_('The Btrfs snapshot store could not be identified.'))
+    prefix = f"acoros-recovery-auto-{store_id}-"
+    entries, retained, created = [], set(), []
+    try:
+        for number in snapshot_records(store):
+            source = snapshot_source(store, number)
+            try:
+                kernel = boot_kernel(source)
+            except RuntimeError:
+                continue
+            source_id = command("btrfs", "inspect-internal", "rootid", str(source))
+            if not source_id.isascii() or not source_id.isdigit():
+                continue
+            slot = top / f"{prefix}{number}-{source_id}"
+            if slot.is_symlink():
+                raise RuntimeError(_('A trial boot path is a symbolic link.'))
+            if not slot.exists():
+                content = root_fstab(active, slot.name, fs_uuid, root=root)
+                command("btrfs", "subvolume", "snapshot", str(source), str(slot))
+                created.append(slot)
+                write_fstab(slot, content)
+            else:
+                # Only keep copies made from this exact Btrfs snapshot.
+                command("btrfs", "subvolume", "show", str(slot))
+            try:
+                slot_kernel = boot_kernel(slot, kernel)
+            except RuntimeError:
+                continue
+            entries.append(grub_entry(f"AcorOS snapshot {number}", slot.name, fs_uuid, slot.name, slot_kernel, args))
+            retained.add(slot)
+            if len(entries) == BOOT_LIMIT:
+                break
+        command("btrfs", "filesystem", "sync", str(top))
+        previous = cfg.read_text() if cfg.exists() else ""
+        atomic_write(cfg, menu_config(previous, entries), grub=True)
+    except Exception:
+        for slot in reversed(created):
+            command("btrfs", "subvolume", "delete", str(slot))
+        raise
+    for slot in top.glob(f"{prefix}*"):
+        if slot not in retained and not slot.is_symlink() and re.fullmatch(r"[0-9]+-[0-9]+", slot.name[len(prefix):]):
+            command("btrfs", "subvolume", "delete", str(slot))
+    return len(entries)
+
+
+def recover(action, number, fs_uuid, active, top, root, store, args=None):
+    source = snapshot_source(store, number)
+    kernel = boot_kernel(source)
+    token = uuid.uuid4().hex[:12]
+    slot = f"acoros-recovery-{token}"
+    fallback = f"acoros-recovery-{token}-previous"
+    snapshot_store = command("btrfs", "inspect-internal", "rootid", str(store))
+    if (mount_at(store)["uuid"] != fs_uuid
+            or not snapshot_store.isascii() or not snapshot_store.isdigit()):
+        raise RuntimeError(_('The Btrfs snapshot store could not be identified.'))
+    fstab = root_fstab(active, slot if action == "boot" else active, fs_uuid,
+                       snapshot_store if action == "restore" else None, root)
+    grub_dir = root / "boot/grub"
+    if grub_dir.parent.is_symlink() or grub_dir.is_symlink():
+        raise RuntimeError(_('GRUB must use a regular boot directory.'))
+    created = []
+    committed = False
+    try:
+        if command("btrfs", "inspect-internal", "rootid", str(top / active)) != command(
+            "btrfs", "inspect-internal", "rootid", str(root)
+        ):
+            raise RuntimeError(_('The running root no longer matches the boot subvolume.'))
+        command("btrfs", "subvolume", "snapshot", str(source), str(top / slot))
+        created.append(top / slot)
+        write_fstab(top / slot, fstab)
+        if action == "boot":
+            cfg = grub_dir / RECOVERY_CFG
+            previous = cfg.read_text() if cfg.exists() else ""
+            entry = grub_entry(f"AcorOS snapshot {number} (trial)", slot, fs_uuid, slot, kernel, args)
+            command("btrfs", "filesystem", "sync", str(top))
+            atomic_write(cfg, previous + "\n" + entry, grub=True)
+            committed = True
+            return _('GRUB entry prepared: AcorOS snapshot {number} (trial).').format(number=number)
+
+        try:
+            old_kernel = boot_kernel(root, os.uname().release if root == Path("/") else None)
+        except RuntimeError:
+            old_kernel = None
+        if old_kernel:
+            command("btrfs", "subvolume", "snapshot", str(root), str(top / fallback))
+            created.append(top / fallback)
+            write_fstab(top / fallback, root_fstab(active, fallback, fs_uuid, root=root))
+        boot = top / slot / "boot"
+        existing = boot / "grub"
+        if existing.is_symlink():
+            raise RuntimeError(_('The snapshot contains a symbolic link at /boot/grub.'))
+        if existing.exists():
+            existing.rename(boot / f"grub-from-snapshot-{token}")
+        if grub_dir.is_dir():
+            shutil.copytree(grub_dir, existing, symlinks=True)
+        else:
+            existing.mkdir()
+        hook_directory = top / slot / "etc/grub.d"
+        if hook_directory.is_symlink() or not hook_directory.is_dir():
+            raise RuntimeError(_('The snapshot has no regular /etc/grub.d directory.'))
+        hook = hook_directory / "42_acoros_recovery"
+        atomic_write(hook, Path("/etc/grub.d/42_acoros_recovery").read_text())
+        hook.chmod(0o755)
+        snapshot_mount = top / slot / ".snapshots"
+        if snapshot_mount.is_symlink():
+            raise RuntimeError(_('The snapshot contains a symbolic link at /.snapshots.'))
+        snapshot_mount.mkdir(exist_ok=True)
+        primary = grub_entry("AcorOS (restored system)", "acoros-restored", fs_uuid, active, kernel, args)
+        backup = grub_entry("AcorOS (before restore)", fallback, fs_uuid, fallback, old_kernel, args) if old_kernel else ""
+        previous_cfg = grub_dir / RECOVERY_CFG
+        previous = previous_cfg.read_text() if previous_cfg.is_file() else ""
+        atomic_write(existing / RECOVERY_CFG, backup + previous, grub=True)
+        atomic_write(existing / "grub.cfg",
+                     "set default=0\nset timeout_style=menu\nset timeout=10\n" + primary + RECOVERY_SOURCE, grub=True)
+        command("btrfs", "filesystem", "sync", str(top))
+        if root == Path("/"):
+            RESTORE_PENDING.touch(mode=0o644, exist_ok=False)
+        try:
+            exchange(top / active, top / slot)
+        except OSError:
+            if root == Path("/"):
+                RESTORE_PENDING.unlink()
+            raise
+        committed = True
+        os.sync()
+        return (_('System restore prepared for the next boot. GRUB includes a before-restore entry.')
+                if backup else _('System restore prepared for the next boot. The previous root was retained.'))
+    finally:
+        if not committed:
+            for path in reversed(created):
+                command("btrfs", "subvolume", "delete", str(path))
+
+
+def fstab_rows(root):
+    etc = root / "etc"
+    fstab = etc / "fstab"
+    if etc.is_symlink() or fstab.is_symlink() or not fstab.is_file():
+        raise RuntimeError(_('The target has no regular /etc/fstab.'))
+    rows = [line.split() for line in fstab.read_text().splitlines() if not line.lstrip().startswith("#")]
+    return [fields for fields in rows if len(fields) >= 4]
+
+
+def block_device(path):
+    device = Path(path).resolve(strict=True)
+    if not device.is_relative_to("/dev") or not stat.S_ISBLK(device.stat().st_mode):
+        raise RuntimeError(_('The selected target is not a block device.'))
+    return str(device)
+
+
+def resolve_source(spec):
+    if re.fullmatch(r"(?:UUID|PARTUUID|LABEL|PARTLABEL)=[A-Za-z0-9_.:+-]+", spec):
+        matches = {
+            block_device(path) for path in command("blkid", "-c", "/dev/null", "-t", spec, "-o", "device").splitlines()
+        }
+        if len(matches) != 1:
+            raise RuntimeError(_('The filesystem identifier {spec} does not identify a unique device.').format(spec=spec))
+        return matches.pop()
+    if spec.startswith("/dev/"):
+        return block_device(spec)
+    raise RuntimeError(_('The filesystem source in /etc/fstab is unsupported.'))
+
+
+def offline_device(fs_uuid):
+    if not is_live() or not FS_UUID.fullmatch(fs_uuid):
+        raise RuntimeError(_('Select an installed system from a live session.'))
+    device = resolve_source(f"UUID={fs_uuid}")
+    if command("lsblk", "--noheadings", "--nodeps", "--output", "RO", device) != "0":
+        raise RuntimeError(_('The selected system device is read-only.'))
+    data = json.loads(command("lsblk", "--json", "--nodeps", "--output", "MOUNTPOINTS", device))
+    if any(any(row["mountpoints"] or ()) for row in data["blockdevices"]):
+        raise RuntimeError(_('Unmount the selected system in the live session before continuing.'))
+    return device, command("blkid", "-s", "TYPE", "-o", "value", device)
+
+
+def installed_identity(root):
+    release = root / "etc/os-release"
+    if release.parent.is_symlink() or release.is_symlink() or not release.is_file():
+        return False
+    return bool(re.search(r'^ID=(?:"acoros"|acoros)$', release.read_text(), re.MULTILINE))
+
+
+def find_btrfs_root(top, device):
+    roots = []
+    for candidate in (top, *top.iterdir()):
+        if candidate != top and (candidate.is_symlink() or not safe_component(candidate.name)
+                                 or candidate.name.startswith("acoros-recovery-")):
+            continue
+        if not candidate.is_dir() or candidate.stat().st_ino != 256 or not installed_identity(candidate):
+            continue
+        root_rows = [row for row in fstab_rows(candidate) if row[1] == "/"]
+        if len(root_rows) != 1 or resolve_source(root_rows[0][0]) != device:
+            continue
+        options = root_rows[0][3].split(",")
+        name = "" if candidate == top else candidate.name
+        if (name and ({f"subvol={name}", f"subvol=/{name}"} & set(options))) or (
+            not name and not any(option.startswith(("subvol=", "subvolid=")) for option in options)
+        ):
+            roots.append(name)
+    if len(roots) != 1:
+        raise RuntimeError(_('Could not identify one AçorOS root on the selected filesystem.'))
+    return roots[0]
+
+
+@contextmanager
+def temporary_mount(source, filesystem, options):
+    with tempfile.TemporaryDirectory(prefix="acoros-repair-", dir="/run") as temp:
+        root = Path(temp)
+        command("mount", "-t", filesystem, "-o", options, source, str(root))
+        try:
+            yield root
+        finally:
+            command("umount", "-R", str(root))
+
+
+@contextmanager
+def offline_targets(fs_uuid, *, readonly):
+    device, filesystem = offline_device(fs_uuid)
+    if filesystem == "btrfs":
+        with mounted_top(fs_uuid, readonly=True) as top:
+            active = find_btrfs_root(top, device)
+            if readonly:
+                yield device, filesystem, top, active
+                return
+        with mounted_top(fs_uuid) as top:
+            if active != find_btrfs_root(top, device):
+                raise RuntimeError(_('The target root changed after inspection.'))
+            yield device, filesystem, top, active
+        return
+    recovery_options = {"ext2": "ro", "ext3": "ro,noload", "ext4": "ro,noload", "xfs": "ro,norecovery"}
+    if filesystem not in recovery_options:
+        raise RuntimeError(_('The selected root filesystem is unsupported.'))
+    with temporary_mount(device, filesystem, recovery_options[filesystem]) as top:
+        if not installed_identity(top):
+            raise RuntimeError(_('The selected filesystem does not contain an AçorOS installation.'))
+        if readonly:
+            yield device, filesystem, top, ""
+            return
+    with temporary_mount(device, filesystem, "rw") as top:
+        if not installed_identity(top):
+            raise RuntimeError(_('The selected filesystem does not contain an AçorOS installation.'))
+        yield device, filesystem, top, ""
+
+
+@contextmanager
+def offline_snapshot_store(root, fs_uuid, readonly):
+    for source, target, filesystem, options, *rest in fstab_rows(root):
+        if target != "/.snapshots":
+            continue
+        subvolume = [flag for flag in options.split(",") if re.fullmatch(r"subvolid=[0-9]+", flag)]
+        if filesystem != "btrfs" or resolve_source(source) != resolve_source(f"UUID={fs_uuid}") or len(subvolume) != 1:
+            raise RuntimeError(_('The snapshot store in /etc/fstab has an unsupported layout.'))
+        flags = ("ro,nologreplay," if readonly else "") + subvolume[0]
+        with temporary_mount(f"UUID={fs_uuid}", "btrfs", flags) as store:
+            yield store
+        return
+    yield root / ".snapshots"
+
+
+def installed_kernel_args(root, fs_uuid):
+    args = [f"root=UUID={fs_uuid}", "ro"]
+    defaults = root / "etc/default/grub"
+    if defaults.parent.is_symlink() or defaults.is_symlink():
+        raise RuntimeError(_('The GRUB defaults are not a regular file.'))
+    if defaults.is_file():
+        for line in defaults.read_text().splitlines():
+            name, separator, value = line.strip().partition("=")
+            if separator and name in {"GRUB_CMDLINE_LINUX", "GRUB_CMDLINE_LINUX_DEFAULT"}:
+                options = shlex.split(value, comments=True)
+                if len(options) == 1:
+                    options = shlex.split(options[0])
+                args.extend(option for option in options if not option.startswith(("root=", "rootflags=", "boot=")))
+    return args
+
+
+def live_recovery(action, fs_uuid, number=None):
+    readonly = action == "inspect-live"
+    with offline_targets(fs_uuid, readonly=readonly) as (device, filesystem, top, active):
+        if filesystem != "btrfs" or not active:
+            raise RuntimeError(_('Snapshot recovery requires a named Btrfs system root.'))
+        root = top / active
+        if any(row[1] in {"/boot", "/etc", "/usr", "/var/lib/dpkg"} for row in fstab_rows(root)):
+            raise RuntimeError(_('Snapshot recovery requires the boot files and package database on the root subvolume.'))
+        root_fstab(active, active, fs_uuid, root=root)
+        for line in command("btrfs", "subvolume", "list", "-o", str(root)).splitlines():
+            path = line.partition(" path ")[2].removeprefix("<FS_TREE>/")
+            stores = (".snapshots", f"{active}/.snapshots")
+            if not any(path == candidate or path.startswith(candidate + "/") for candidate in stores):
+                raise RuntimeError(_('The selected root contains unrelated nested subvolumes.'))
+        with offline_snapshot_store(root, fs_uuid, readonly) as store:
+            if store.is_symlink():
+                raise RuntimeError(_('The snapshot store is a symbolic link.'))
+            if readonly:
+                saved = []
+                for snapshot in snapshot_records(store):
+                    source = snapshot_source(store, snapshot)
+                    try:
+                        kernel = boot_kernel(source)
+                    except RuntimeError:
+                        continue
+                    date, description = snapshot_details(source)
+                    saved.append({"number": snapshot, "kernel": kernel, "date": date, "description": description})
+                return json.dumps(saved)
+            return recover("restore", number, fs_uuid, active, top, root, store, installed_kernel_args(root, fs_uuid))
+
+
+def disk_ancestors(device):
+    output = command("lsblk", "--inverse", "--noheadings", "--list", "--paths", "--output", "PATH,TYPE", device)
+    return sorted({line.split()[0] for line in output.splitlines() if line.endswith(" disk")})
+
+
+def boot_filesystems(root):
+    rows = fstab_rows(root)
+    boot = next((row for row in rows if row[1] == "/boot"), None)
+    esp = next((row for row in rows if row[1] in {"/boot/efi", "/efi"}), None)
+    if esp and esp[2] not in {"vfat", "fat", "msdos"}:
+        raise RuntimeError(_('The EFI System Partition in /etc/fstab is not a FAT filesystem.'))
+    return boot, esp
+
+
+def target_dir(root, relative):
+    path = root
+    for component in Path(relative).parts[1:]:
+        path /= component
+        if path.is_symlink() or not path.is_dir():
+            raise RuntimeError(_('The target requires a regular {relative} directory.').format(relative=relative))
+    return path
+
+
+def mount_boot_filesystem(root, row):
+    source, target, filesystem, options, *rest = row
+    if filesystem not in {"ext2", "ext3", "ext4", "vfat", "fat", "msdos", "btrfs", "xfs"}:
+        raise RuntimeError(_('The filesystem at {target} is unsupported.').format(target=target))
+    device = resolve_source(source)
+    detected = command("blkid", "-s", "TYPE", "-o", "value", device)
+    expected = "vfat" if filesystem in {"vfat", "fat", "msdos"} else filesystem
+    if detected != expected:
+        raise RuntimeError(_('The filesystem at {target} does not match /etc/fstab.').format(target=target))
+    flags = [option for option in options.split(",") if option.startswith(("subvol=", "subvolid="))]
+    command("mount", "-t", expected, "-o", ",".join(["rw", *flags]), device, str(target_dir(root, target)))
+
+
+def secure_boot_enabled():
+    variables = Path("/sys/firmware/efi/efivars")
+    return any(path.read_bytes()[4:5] == b"\x01" for path in variables.glob("SecureBoot-*"))
+
+
+def firmware_target():
+    targets = {"x86_64": "x86_64-efi", "i686": "i386-efi", "aarch64": "arm64-efi",
+               "armv7l": "arm-efi", "riscv64": "riscv64-efi"}
+    machine = os.uname().machine
+    size = Path("/sys/firmware/efi/fw_platform_size")
+    if machine == "x86_64" and size.is_file() and size.read_text().strip() == "32":
+        return "i386-efi"
+    if machine not in targets:
+        raise RuntimeError(_("This machine's EFI GRUB target is unsupported."))
+    return targets[machine]
+
+
+def rebuild_grub(root, execute):
+    path = target_dir(root, "/boot")
+    grub = path / "grub"
+    if grub.is_symlink():
+        raise RuntimeError(_('The target has a symbolic link at /boot/grub.'))
+    grub.mkdir(exist_ok=True)
+    descriptor, filename = tempfile.mkstemp(prefix=".acoros-grub-", dir=grub)
+    os.close(descriptor)
+    pending = Path(filename)
+    try:
+        name = f"/boot/grub/{pending.name}"
+        print(_('Rebuilding the GRUB menu…'), flush=True)
+        execute("grub-mkconfig", "-o", name)
+        execute("grub-script-check", name)
+        pending.chmod(0o600)
+        pending.replace(grub / "grub.cfg")
+    finally:
+        pending.unlink(missing_ok=True)
+        pending.with_name(pending.name + ".new").unlink(missing_ok=True)
+
+
+def grub_operation(action, root, root_device, disk=None, expected_mode=None):
+    boot, esp = boot_filesystems(root)
+    if root == Path("/") and not esp and Path("/sys/firmware/efi").is_dir():
+        raise RuntimeError(_('EFI GRUB requires an EFI System Partition in /etc/fstab.'))
+    boot_device = resolve_source(boot[0]) if boot else root_device
+    mode = "uefi" if esp else "bios"
+    disks = disk_ancestors(boot_device) if mode == "bios" else []
+    if action == "inspect-grub":
+        return json.dumps({"mode": mode, "disks": disks, "efi": esp[1] if esp else None})
+    if expected_mode != mode:
+        raise RuntimeError(_('The boot mode changed. Inspect the target again.'))
+    if mode == "bios" and action == "repair-grub":
+        if disk not in disks or block_device(disk) != disk:
+            raise RuntimeError(_('Select the whole disk containing the target boot filesystem.'))
+    if root != Path("/"):
+        for path in ("/dev", "/proc", "/sys"):
+            target = str(target_dir(root, path))
+            command("mount", "--rbind", path, target)
+            command("mount", "--make-rslave", target)
+        if boot:
+            mount_boot_filesystem(root, boot)
+        if esp and action == "repair-grub":
+            mount_boot_filesystem(root, esp)
+    else:
+        for row in filter(None, (boot, esp if action == "repair-grub" else None)):
+            path = target_dir(root, row[1])
+            mounted = mount_at(path)
+            source = mounted["source"].split("[", 1)[0]
+            if mounted["target"] != str(path) or resolve_source(source) != resolve_source(row[0]):
+                raise RuntimeError(_('Mount the configured {path} filesystem before proceeding.').format(path=row[1]))
+
+    def execute(program, *arguments):
+        executable = next((path for directory in ("/usr/sbin", "/usr/bin", "/sbin", "/bin")
+                           if (root / (path := f"{directory}/{program}").lstrip("/")).is_file()), None)
+        if executable is None:
+            raise RuntimeError(_('{program} is missing from the installed system.').format(program=program))
+        if root == Path("/"):
+            return command(executable, *arguments)
+        return command("chroot", str(root), executable, *arguments)
+
+    install = []
+    if action == "repair-grub":
+        if mode == "uefi":
+            if not Path("/sys/firmware/efi/efivars").is_dir():
+                raise RuntimeError(_('Start this session in UEFI mode to reinstall EFI GRUB.'))
+            if command("findmnt", "-n", "-o", "FSTYPE", "--target", "/sys/firmware/efi/efivars") != "efivarfs":
+                raise RuntimeError(_('EFI variables are not available in this session.'))
+            target = firmware_target()
+            install = [f"--target={target}", f"--efi-directory={esp[1]}", "--bootloader-id=debian"]
+            signed = root / "usr/lib/grub" / f"{target}-signed"
+            if secure_boot_enabled() and not (
+                signed.is_dir() and any((root / "usr/lib/shim").glob("shim*.efi.signed"))
+            ):
+                raise RuntimeError(_('Install the signed GRUB and shim packages required by Secure Boot.'))
+            if signed.is_dir():
+                install.append("--uefi-secure-boot")
+        else:
+            target = "i386-pc"
+            install = [f"--target={target}", disk]
+        if not (root / "usr/lib/grub" / target / "modinfo.sh").is_file():
+            raise RuntimeError(_('The GRUB files for {target} are missing from the installed system.').format(target=target))
+    rebuild_grub(root, execute)
+    if install:
+        print(_('Reinstalling GRUB…'), flush=True)
+        execute("grub-install", *install)
+        os.sync()
+        return _('GRUB was reinstalled and the boot menu was rebuilt.')
+    os.sync()
+    return _('The GRUB boot menu was rebuilt.')
+
+
+def manage_grub(action, selection, disk=None, mode=None):
+    if selection == "current":
+        if is_live():
+            raise RuntimeError(_('Select an installed system to repair from the live session.'))
+        root = Path("/")
+        device = block_device(mount_at(root)["source"].split("[", 1)[0])
+        return grub_operation(action, root, device, disk, mode)
+    readonly = action == "inspect-grub"
+    with offline_targets(selection, readonly=readonly) as (device, filesystem, top, active):
+        if filesystem == "btrfs" and not readonly:
+            options = f"subvol=/{active}" if active else "subvolid=5"
+            with temporary_mount(device, filesystem, options) as root:
+                return grub_operation(action, root, device, disk, mode)
+        return grub_operation(action, top / active, device, disk, mode)
+
+
+def lock_packages(stack):
+    for path in ("/var/lib/dpkg/lock-frontend", "/var/lib/dpkg/lock"):
+        lock = stack.enter_context(open(path, "a+"))
+        try:
+            fcntl.lockf(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise RuntimeError(_('Wait for the current package operation to finish.')) from error
+
+
+def main():
+    global _
+    arguments = sys.argv[1:]
+    if arguments and arguments[0].startswith("--language="):
+        language = arguments.pop(0).split("=", 1)[1]
+        if re.fullmatch(r"[a-z]{2}(?:_[A-Z]{2})?", language):
+            _ = gettext.translation(
+                "acoros_store", "/usr/lib/acoros-software-center/acoros_store/locale",
+                languages=[language], fallback=True,
+            ).gettext
+    if os.geteuid() != 0:
+        raise RuntimeError(_('Recovery requires administrator access.'))
+    action, *arguments = arguments or [""]
+    if LIBC.unshare(0x00020000):
+        errno = ctypes.get_errno()
+        raise OSError(errno, os.strerror(errno))
+    command("mount", "--make-rprivate", "/")
+    with ExitStack() as stack:
+        lock = stack.enter_context(open("/run/acoros-snapshot-recovery.lock", "a"))
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if RESTORE_PENDING.exists():
+            raise RuntimeError(_('Restart to finish the pending restore.'))
+        if "acoros.recovery=1" in Path("/proc/cmdline").read_text().split():
+            raise RuntimeError(_('Restart into the main system to prepare another recovery.'))
+        if action in {"inspect-live", "restore-live"}:
+            if len(arguments) == 1 and action == "inspect-live":
+                print(live_recovery(action, arguments[0]))
+                return
+            if len(arguments) == 2 and action == "restore-live" and re.fullmatch(r"[1-9][0-9]{0,9}", arguments[1]):
+                print(live_recovery(action, arguments[0], int(arguments[1])))
+                return
+        if action in {"inspect-grub", "repair-grub", "rebuild-grub"}:
+            expected = 1 if action == "inspect-grub" else 3
+            if len(arguments) == expected:
+                if arguments[0] == "current" and action != "inspect-grub":
+                    lock_packages(stack)
+                print(manage_grub(action, *arguments))
+                return
+        if action == "maintain" and len(arguments) == 1:
+            volume = Path(arguments[0])
+            if is_live() or not volume.is_absolute() or volume.resolve() != volume:
+                raise RuntimeError(_('Select a configured Btrfs subvolume on the installed system.'))
+            lock_packages(stack)
+            count = prune_automatic(volume)
+            if volume == Path("/"):
+                fs_uuid, active = check_layout(register_grub=True)
+                with mounted_top(fs_uuid) as top:
+                    entries = sync_menu(fs_uuid, active, top, volume, Path("/.snapshots"))
+                print(_('GRUB offers {entries} snapshot entries. Removed {count} old automatic snapshots.').format(entries=entries, count=count))
+            else:
+                print(_('Removed {count} old automatic snapshots.').format(count=count))
+            return
+        if action in {"boot", "restore"} and len(arguments) == 1 and re.fullmatch(r"[1-9][0-9]{0,9}", arguments[0]):
+            fs_uuid, active = check_layout()
+            lock_packages(stack)
+            with mounted_top(fs_uuid) as top:
+                print(recover(action, int(arguments[0]), fs_uuid, active, top, Path("/"), Path("/.snapshots")))
+            return
+        raise RuntimeError(_('Invalid system recovery request.'))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, ValueError) as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1)

@@ -41,7 +41,8 @@ def test_theme_mapping_targets_the_real_chroot_attribute(tmp_path):
     root = tmp_path / "chroot"
     chroot = ChrootManager(target_root=root, mode="real")
     SystemCustomizer(chroot=chroot, config={}).apply_theme_assets(chroot)
-    assert (root / "usr" / "share" / "backgrounds" / "default-wallpaper.png").is_file()
+    for image in ("background.png", "splash.png"):
+        assert (root / "usr/share/plymouth/themes/atlantic" / image).is_file()
 
 def test_theme_mapping_rejects_jpeg_disguised_as_png(tmp_path):
     import json
@@ -106,7 +107,7 @@ def test_offline_repository_is_opt_in(tmp_path, monkeypatch):
 
 def test_grub_theme_is_persisted_for_installed_system(tmp_path):
     root = tmp_path / "chroot"
-    theme = root / "boot/grub/themes/deb-dev-modern/theme.txt"
+    theme = root / "boot/grub/themes/atlantic/theme.txt"
     theme.parent.mkdir(parents=True)
     theme.write_text("theme")
     defaults = root / "etc/default/grub"
@@ -115,7 +116,7 @@ def test_grub_theme_is_persisted_for_installed_system(tmp_path):
     customizer = SystemCustomizer(ChrootManager(root, mode="real"), {})
     customizer.configure_grub_theme()
     content = defaults.read_text()
-    assert 'GRUB_THEME="/boot/grub/themes/deb-dev-modern/theme.txt"' in content
+    assert 'GRUB_THEME="/boot/grub/themes/atlantic/theme.txt"' in content
     assert 'GRUB_GFXMODE="auto"' in content
     assert 'GRUB_TERMINAL_OUTPUT="gfxterm"' in content
 
@@ -135,7 +136,7 @@ def test_calamares_replacement_grub_defaults_retain_bundled_theme(tmp_path, dist
     from deb_dev_builder.core.path_utils import resolve_from_project
 
     root = tmp_path / "chroot"
-    theme = root / "boot/grub/themes/deb-dev-modern/theme.txt"
+    theme = root / "boot/grub/themes/atlantic/theme.txt"
     theme.parent.mkdir(parents=True)
     theme.write_text("theme")
     customizer = SystemCustomizer(ChrootManager(root, mode="real"), {
@@ -144,14 +145,14 @@ def test_calamares_replacement_grub_defaults_retain_bundled_theme(tmp_path, dist
     customizer.configure_calamares()
     config = json.loads((root / "etc/calamares/modules/grubcfg.conf").read_text())
     assert config["overwrite"] is True
-    assert config["defaults"]["GRUB_THEME"] == "/boot/grub/themes/deb-dev-modern/theme.txt"
+    assert config["defaults"]["GRUB_THEME"] == "/boot/grub/themes/atlantic/theme.txt"
     assert config["defaults"]["GRUB_TERMINAL_OUTPUT"] == "gfxterm"
     # Native grubcfg sets these from the actual partitions, not static defaults.
     assert "GRUB_CMDLINE_LINUX" not in config["defaults"]
     assert "GRUB_CMDLINE_LINUX_DEFAULT" not in config["defaults"]
     assert "GRUB_ENABLE_CRYPTODISK" not in config["defaults"]
     branding = yaml.safe_load(resolve_from_project(
-        "configs/custom_files/calamares/branding/deb-dev-modern/branding.desc"
+        "configs/custom_files/calamares/branding/Atlantic/branding.desc"
     ).read_text())
     # Native grubcfg replaces GRUB_DISTRIBUTOR with this branding field.
     assert branding["strings"]["bootloaderEntryName"] == config["defaults"]["GRUB_DISTRIBUTOR"]
@@ -215,7 +216,7 @@ def test_custom_files_use_semantic_system_destinations(tmp_path, monkeypatch):
     monkeypatch.setattr("deb_dev_builder.core.path_utils.resolve_from_project", lambda relative: tmp_path / relative)
     customizer = SystemCustomizer(ChrootManager(target_root=root, mode="real"), {})
     customizer.copy_custom_files()
-    assert (root / "usr/share/backgrounds/wallpaper.png").is_file()
+    assert (root / "usr/share/backgrounds/atlantic/wallpaper.png").is_file()
     assert (root / "etc/plymouth/plymouthd.conf").is_file()
     assert (root / "usr/share/plymouth/themes/demo/demo.plymouth").is_file()
     assert (root / "etc/example.conf").is_file()
@@ -225,8 +226,8 @@ def test_custom_files_use_semantic_system_destinations(tmp_path, monkeypatch):
 def test_calamares_files_target_etc_and_follow_init_system(tmp_path, monkeypatch):
     root = tmp_path / "chroot"
     source = tmp_path / "configs" / "custom_files"
-    (source / "calamares" / "branding" / "deb-dev-modern").mkdir(parents=True)
-    (source / "calamares" / "branding" / "deb-dev-modern" / "branding.desc").write_text("common")
+    (source / "calamares" / "branding" / "Atlantic").mkdir(parents=True)
+    (source / "calamares" / "branding" / "Atlantic" / "branding.desc").write_text("common")
     (source / "calamares" / "systemd").mkdir(parents=True)
     (source / "calamares" / "systemd" / "module.conf").write_text("systemd")
     (source / "calamares" / "non-systemd").mkdir(parents=True)
@@ -234,7 +235,7 @@ def test_calamares_files_target_etc_and_follow_init_system(tmp_path, monkeypatch
     monkeypatch.setattr("deb_dev_builder.core.path_utils.resolve_from_project", lambda relative: tmp_path / relative)
     customizer = SystemCustomizer(ChrootManager(root, mode="real"), {"init_system": "sysvinit"})
     customizer.copy_custom_files()
-    assert (root / "etc/calamares/branding/deb-dev-modern/branding.desc").is_file()
+    assert (root / "etc/calamares/branding/Atlantic/branding.desc").is_file()
     assert (root / "etc/calamares/module.conf").read_text() == "sysv"
 
 
@@ -251,7 +252,7 @@ def test_project_calamares_configuration_is_distro_neutral(tmp_path):
     ).read_text()
     assert "services-systemd" in (calamares / "systemd" / "settings.conf").read_text()
     assert "services-systemd" not in (calamares / "non-systemd" / "settings.conf").read_text()
-    assert (calamares / "branding" / "deb-dev-modern" / "branding.desc").is_file()
+    assert (calamares / "branding" / "Atlantic" / "branding.desc").is_file()
     assert "file" in (calamares / "modules" / "partition.conf").read_text()
     packages = (calamares / "modules" / "packages.conf").read_text()
     assert "calamares-settings-debian" not in packages

@@ -489,11 +489,28 @@ class APTManager:
         source.write_text(f"deb [trusted=yes] file:/{policy['local_repository']} ./\n")
         return names
 
+    def _write_exclusions(self, *, include_build):
+        packages = list(self.config.get("exclude_packages", []))
+        if include_build:
+            packages.extend(self.config.get("build_exclude_packages", []))
+        excluded = [p for p in packages if isinstance(p, str) and p]
+        preferences = self.target_root / "etc/apt/preferences.d/99deb-dev-builder-excludes"
+        if excluded:
+            preferences.parent.mkdir(parents=True, exist_ok=True)
+            preferences.write_text("".join(
+                f"Package: {package}\nPin: version *\nPin-Priority: -1\n\n"
+                for package in dict.fromkeys(excluded)
+            ))
+        else:
+            preferences.unlink(missing_ok=True)
+
     def remove_package_inputs(self):
-        """Do not publish the temporary local-repository source in the live OS."""
+        """Remove build-only package pins and repository sources from the image."""
         if self.chroot.mode == "mock":
             return
         policy = self.runtime["build"]["packages"]
+        if self.config.get("build_exclude_packages"):
+            self._write_exclusions(include_build=False)
         (self.target_root / policy["local_source"]).unlink(missing_ok=True)
         (self.target_root / policy["build_sources_path"]).unlink(missing_ok=True)
         destination = self.target_root / policy["local_repository"]
@@ -512,13 +529,7 @@ class APTManager:
                 'Acquire::Languages "none";\n'
                 'APT::Install-Recommends "true";\n'
             )
-            excluded = [p for p in self.config.get("exclude_packages", []) if isinstance(p, str) and p]
-            preferences = self.chroot.target_root / "etc" / "apt" / "preferences.d" / "99deb-dev-builder-excludes"
-            if excluded:
-                preferences.parent.mkdir(parents=True, exist_ok=True)
-                preferences.write_text("".join(f"Package: {package}\nPin: version *\nPin-Priority: -1\n\n" for package in excluded))
-            else:
-                preferences.unlink(missing_ok=True)
+            self._write_exclusions(include_build=True)
 
         if not packages or self.chroot.mode == "mock":
             return

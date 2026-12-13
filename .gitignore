@@ -1,3 +1,15 @@
+# Local credentials and tool settings
+/.aws/
+/.agents/
+/.codex/
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+
 # Byte-compiled / optimized files
 __pycache__/
 *.py[cod]
@@ -15,6 +27,14 @@ tmp_efi/
 iso_root/
 /chroot/
 build_host/
+/build/
+/dist/
+/.cache/
+node_modules/
+*.whl
+*.deb
+!tools/keyrings/devuan-keyring_*.deb
+!configs/custom_files/usr/local/share/acoros/software-center/aurora-ui-studio.deb
 
 # ISOs, Disk Images, Tarballs, and Checksums
 *.iso
@@ -30,6 +50,8 @@ build_host/
 *.tar.xz
 *.tar.bz2
 *.tar.zst
+# Ship the Aurora source archive alongside its installer.
+!configs/custom_files/usr/share/doc/acoros-software-center/source/aurora_ui_prototype-*.tar.gz
 *.img.zst
 *.img.xz
 *.img.gz
@@ -82,6 +104,9 @@ ENV/
 *.log
 *.tmp
 *.swp
+*.bak
+*.orig
+*.rej
 *~
 .DS_Store
 Thumbs.db

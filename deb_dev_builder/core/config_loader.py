@@ -39,7 +39,31 @@ class ConfigLoader:
             raise ConfigLoaderError(f"Configuration document is not a selectable {category} profile: {profile_name}")
         if not path.exists() and not required:
             return {}
-        return self.load_json(path)
+        profile = self.load_json(path)
+        if category == "desktops" or (category == "system" and "distro" in profile):
+            self._validate_custom_files(profile, path)
+        return profile
+
+    def _validate_custom_files(self, profile: Dict[str, Any], path: Path) -> None:
+        files = profile.get("custom_files", [])
+        if not isinstance(files, list):
+            raise ConfigLoaderError(f"{path}: custom_files must be a list")
+        project = self.config_root.parent.resolve()
+        for entry in files:
+            if not isinstance(entry, dict):
+                raise ConfigLoaderError(f"{path}: custom_files entries must be objects")
+            for key in ("source", "destination"):
+                value = entry.get(key)
+                if not isinstance(value, str) or not value.strip():
+                    raise ConfigLoaderError(f"{path}: custom_files.{key} must name a relative path")
+                relative = Path(value)
+                if not relative.parts or relative.is_absolute() or ".." in relative.parts:
+                    raise ConfigLoaderError(f"{path}: invalid custom_files.{key}: {value!r}")
+            source = (project / entry["source"]).resolve()
+            if not source.is_relative_to(project) or not source.exists():
+                raise ConfigLoaderError(
+                    f"{path}: custom_files source is missing or outside the project: {entry['source']!r}"
+                )
 
     @staticmethod
     def _normalize_profile(profile: Dict[str, Any]) -> Dict[str, Any]:
@@ -232,6 +256,11 @@ class ConfigLoader:
             desktop_profile = self.load_profile("desktops", desktop)
             desktop_profile = self._desktop_distribution_profile(desktop_profile, config.get('base_distro'), distro)
             config = self._merge_dicts(config, self._normalize_profile(desktop_profile))
+            manager = runtime["desktop"]["display_managers"].get(config.get("display_manager"), {})
+            if "greeter" in manager:
+                greeter = manager["greeter"]
+                self._validate_custom_files(greeter, runtime_path)
+                config = self._merge_dicts(config, self._normalize_profile(greeter))
             session_type = desktop_profile.get("session_type", "x11")
             if session_type in {"x11", "both"}:
                 config = self._merge_dicts(config, self._normalize_profile(self.load_profile("software", "xorg")))
@@ -303,7 +332,7 @@ class ConfigLoader:
         for package in self._architecture_kernel_packages(kernel, config["dpkg_arch"], config["runtime"], pae=config.get("pae")):
             if package not in software:
                 software.append(package)
-        excluded = set(config.get("exclude_packages", []))
+        excluded = set(config.get("exclude_packages", [])) | set(config.get("build_exclude_packages", []))
         config["software"] = [package for package in software if package not in excluded]
 
         return config
@@ -319,7 +348,8 @@ class ConfigLoader:
         allowed = {
             "architectures": {"arch", "dpkg_arch", "aliases", "image", "kernel_suffix"},
             "boot": {"packages", "bootloader"},
-            "desktops": {"desktop", "display_manager", "session_type", "supported_suites", "packages", "exclude_packages", "distribution_overrides"},
+            "desktops": {"desktop", "display_manager", "session_type", "supported_suites", "packages", "exclude_packages",
+                         "build_exclude_packages", "distribution_overrides", "custom_files"},
             "hardware": {
                 "name", "architecture", "bootloader", "output_format", "status", "notes",
                 "packages", "partition_start_mib", "firmware_tree", "boot_artifacts",
@@ -331,11 +361,11 @@ class ConfigLoader:
             "vm": {"name", "output_format", "firmware", "supported_architectures", "packages"},
             "software": {"packages", "exclude_packages", "offline_repo_packages", "supported_suites"},
             "system": {
-                "distro", "distro_name", "base_distro", "system", "suite", "mirror",
+                "distro", "distro_name", "base_distro", "system", "suite", "version_id", "mirror",
                 "security_mirror", "security_suite", "updates_mirror", "updates_suite",
                 "backports_mirror", "backports_suite", "components", "init_system",
                 "kernel", "variant", "packages", "exclude_packages", "supported_suites",
-                "package_templates", "live_config_package", "zram_package",
+                "package_templates", "live_config_package", "zram_package", "runtime", "custom_files",
             },
         }
         identity_keys = {
@@ -357,6 +387,7 @@ class ConfigLoader:
                 if category == 'desktops':
                     try:
                         self._desktop_distribution_profile(data, None, None)
+                        self._validate_custom_files(data, path)
                     except ConfigLoaderError as exc:
                         errors.append(f'{path}: {exc}')
                 identity = identity_keys.get(category)
@@ -375,11 +406,22 @@ class ConfigLoader:
                             errors.append(f"{path}: missing distro keys: {', '.join(missing)}")
                         if data.get("base_distro") not in {"debian", "devuan"}:
                             errors.append(f"{path}: base_distro must be 'debian' or 'devuan'")
+                        if "version_id" in data and (not isinstance(data["version_id"], str) or not data["version_id"]):
+                            errors.append(f"{path}: version_id must be a non-empty string")
                         distro_system = data.get("system")
                         if not isinstance(distro_system, dict) or set(distro_system) - {"hostname", "timezone", "locale", "iso_label", "apt_cache"}:
                             errors.append(f"{path}: invalid distro system settings")
                         elif any(not isinstance(distro_system.get(key), str) or not distro_system.get(key) for key in ("hostname", "iso_label")):
                             errors.append(f"{path}: system.hostname and system.iso_label are required")
+                        try:
+                            self._validate_custom_files(data, path)
+                        except ConfigLoaderError as exc:
+                            errors.append(str(exc))
+                        if "runtime" in data:
+                            try:
+                                load_runtime(data, path=catalog_path if catalog_path.is_file() else None)
+                            except RuntimeConfigError as exc:
+                                errors.append(f"{path}: {exc}")
                     elif role_keys[0] == "init_system":
                         if data["init_system"] not in {"systemd", "sysvinit", "openrc", "runit"}:
                             errors.append(f"{path}: unsupported init system")
@@ -389,7 +431,7 @@ class ConfigLoader:
                         errors.append(f"{path}: unsupported kernel flavor")
                     elif role_keys[0] == "variant" and not (data.get("packages") or data.get("exclude_packages")):
                         errors.append(f"{path}: variant has no package effect")
-                for list_key in ("packages", "exclude_packages", "offline_repo_packages", "components", "supported_suites"):
+                for list_key in ("packages", "exclude_packages", "build_exclude_packages", "offline_repo_packages", "components", "supported_suites"):
                     values = data.get(list_key)
                     if values is not None:
                         if not isinstance(values, list) or not all(isinstance(value, str) and value for value in values):
@@ -538,12 +580,14 @@ class ConfigLoader:
         except ConfigLoaderError as exc:
             errors.append(str(exc))
 
-        mapping_path = self.config_root / "assets" / "theme_mapping.json"
         try:
+            overlay = self.load_json(self.config_root / "customization" / "overlay.json")
+            mapping_path = self.config_root.parent / overlay["asset_mapping"]
+            assets_dir = self.config_root.parent / overlay["assets_directory"]
             mapping = self.load_json(mapping_path)
             all_destinations = []
             for source, destinations in mapping.items():
-                if not (self.config_root / "assets" / source).is_file():
+                if not (assets_dir / source).is_file():
                     errors.append(f"{mapping_path}: missing source asset {source!r}")
                 if not isinstance(destinations, list) or not destinations or not all(
                     isinstance(destination, str) and destination.startswith("/") for destination in destinations

@@ -2,8 +2,9 @@
   "distro": "debian-testing",
   "distro_name": "Debian GNU/Linux (Testing)",
   "base_distro": "debian",
-  "system": {"hostname": "debian-testing", "iso_label": "DEBIAN_TESTING"},
+  "system": {"hostname": "acoros-live", "iso_label": "ACOROS_LIVE"},
   "suite": "testing",
+  "version_id": "testing",
   "mirror": "http://deb.debian.org/debian",
   "components": ["main", "contrib", "non-free", "non-free-firmware"]
 }

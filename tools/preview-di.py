@@ -22,8 +22,9 @@ def main():
     width, height = map(int, args.size.split("x"))
     if width < 640 or height < 480:
         parser.error("Use at least 640x480")
-    overlay = Path(__file__).resolve().parents[1] / "configs/debian-installer/includes/gtk"
-    theme = overlay / "usr/share/themes/DebDevModern/gtk-2.0/gtkrc"
+    project = Path(__file__).resolve().parents[1]
+    overlay = project / "configs/debian-installer/includes/gtk"
+    theme = project / "configs/custom_files/debian-installer/gtk/usr/share/themes/AcorOS-Atlantic/gtk-2.0/gtkrc"
     if args.gtk_path:
         os.environ["GTK_PATH"] = args.gtk_path
     gtk = C.CDLL(ctypes.util.find_library("gtk-x11-2.0"))

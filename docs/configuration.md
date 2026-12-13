@@ -29,11 +29,29 @@ in the catalog are excluded from selectable profile lists and from profile-role
 validation. The architecture and kernel lookup maps are built from the actual
 profiles, so changing a suffix or EFI target has a single source of truth.
 
-`custom_files/` remains the target filesystem overlay. Native GTK, GRUB,
-Plymouth, Calamares, preseed and shell files keep the formats required by their
-consumers. They are not duplicated into JSON. `assets/theme_mapping.json`
-continues to map shared artwork to its installed locations. Installer settings
-are independent of live-image account and disk-image defaults.
+`custom_files/` is the shared AçorOS target filesystem overlay. Native GTK,
+GRUB, Plymouth, Calamares, preseed and shell files keep the formats required by
+their consumers. Conventional source paths map into their matching system
+locations; explicit `custom_files` entries handle exceptional destinations.
+The branding is applied to every selected Debian or Devuan release profile.
+
+Desktop-specific user defaults belong in
+`custom_files/desktops/<desktop>/`, using paths such as
+`<desktop>/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml`. The builder
+copies these trees through the generic overlay. Add a `.acoros-desktop-profile`
+marker file inside each desktop directory that contains defaults. The chroot
+hook merges only the selected desktop's files into `/etc/skel` and the live
+user's home, then removes marked directories for other desktops. For example,
+the XFCE file lands at
+`/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml` and in the
+live user's matching `.config` path. Empty desktop scaffolds need no marker.
+The directory scaffolds mirror the selectable desktop profiles in
+`configs/desktops/`.
+
+Use `customization.overlay.profile_only` for build-time files that must not be
+copied into the live root filesystem. Paths are relative to the overlay
+source. Debian Installer overlays use this setting because their assets are
+copied into the installer initrd by the installer pipeline.
 
 Override a subset in the `runtime` object of the global JSON selected by
 `--config`. Objects merge recursively; lists inside `runtime` **replace** the
@@ -110,7 +128,7 @@ Live and d-i login share the desktop session candidates declared in
 SDDM's autologin session includes the `.desktop` extension in both environments.
 See [desktop validation](desktop-validation.md) for the test matrix and the
 difference between configuration checks and confirmed VM behavior.
-The [desktop catalog](desktop-catalog.md) lists all 66 profile names and their
+The [desktop catalog](desktop-catalog.md) lists the available profiles and their
 suite limits, including native shell sessions and standalone window managers.
 
 Desktop profiles can also declare `distribution_overrides`, keyed by distribution

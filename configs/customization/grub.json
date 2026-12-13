@@ -1,11 +1,11 @@
 {
-  "theme_file": "boot/grub/themes/deb-dev-modern/theme.txt",
+  "theme_file": "boot/grub/themes/atlantic/theme.txt",
   "defaults_file": "etc/default/grub",
   "settings": {
     "GRUB_DEFAULT": "0",
     "GRUB_TIMEOUT_STYLE": "menu",
     "GRUB_TIMEOUT": 5,
-    "GRUB_DISTRIBUTOR": "Deb-Dev Modern",
+    "GRUB_DISTRIBUTOR": "AçorOS",
     "GRUB_CMDLINE_LINUX": "",
     "GRUB_GFXMODE": "auto",
     "GRUB_GFXPAYLOAD_LINUX": "keep",
@@ -15,7 +15,7 @@
     "GRUB_DISABLE_OS_PROBER": false,
     "GRUB_SAVEDEFAULT": false
   },
-  "iso_source": "configs/custom_files/boot/grub/themes/deb-dev-modern",
+  "iso_source": "configs/custom_files/boot/grub/themes/atlantic",
   "iso_activation": "insmod gfxterm\ninsmod png\nset gfxmode=auto\nterminal_output gfxterm\nset theme=/{theme_file}\n\n",
   "kernel_parameters_key": "GRUB_CMDLINE_LINUX_DEFAULT",
   "kernel_parameters": [
@@ -26,7 +26,7 @@
   ],
   "theme_key": "GRUB_THEME",
   "header": [
-    "GRUB configuration managed by Deb-Dev Builder.",
+    "GRUB configuration managed by AcorOS Builder.",
     "Defaults: configs/customization/grub.json.",
     "Installer storage options and additional kernel arguments are preserved.",
     "After manual changes run update-grub."

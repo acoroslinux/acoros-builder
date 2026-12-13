@@ -1,0 +1,1276 @@
+# Translation file for PeppermintOS Software Center
+# Copyright (C) 2025 PeppermintOS Team
+# This file is distributed under the same license as the pep-void-store package.
+# Translation to Japanese, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pep-void-store 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-16 18:08+0000\n"
+"PO-Revision-Date: 2025-12-06 15:50\n"
+"Last-Translator: PeppermintOS Team <peppermintosteam@proton.me>\n"
+"Language-Team: Japanese <peppermintosteam@proton.me>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:49
+msgid "Activity Log"
+msgstr "Activity Log"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:79
+msgid "Recent Package Operations"
+msgstr "Recent Package Operations"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:128
+msgid "Refresh"
+msgstr "Refresh"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:138
+msgid "Reset Filters"
+msgstr "Reset Filters"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:148
+msgid "Export"
+msgstr "Export"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:158
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:501
+msgid "Retry Last Failed"
+msgstr "Retry Last Failed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:168
+msgid "Loading activity..."
+msgstr "読み込み中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:187
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:182
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:520
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:162
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:183
+msgid "Close"
+msgstr "閉じる"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:205
+msgid "All Status"
+msgstr "ステータス"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:206
+msgid "Success Only"
+msgstr "成功"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:207
+msgid "Failed Only"
+msgstr "失敗:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:208
+msgid "Cancelled Only"
+msgstr "Cancelled Only"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:211
+msgid "All Backends"
+msgstr "All Backends"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:216
+msgid "All Actions"
+msgstr "All Actions"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:224
+msgid "Any Cancel Phase"
+msgstr "Any Cancel Phase"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:225
+msgid "Queued Cancelled"
+msgstr "Queued Cancelled"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:226
+msgid "Running Cancelled"
+msgstr "Running Cancelled"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:313
+msgid "No operations recorded yet."
+msgstr "No operations recorded yet."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:314
+msgid "No activity found"
+msgstr "No activity found"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:335
+msgid "operations loaded"
+msgstr "operations loaded"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:400
+msgid "Cancelled while queued"
+msgstr "Cancelled while queued"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:402
+msgid "Cancelled during execution"
+msgstr "Cancelled during execution"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:404
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:407
+msgid "Error"
+msgstr "エラー"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:410
+msgid "Duration"
+msgstr "説明"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:417
+msgid "Nothing to export"
+msgstr "Nothing to export"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:422
+msgid "Export Activity Log"
+msgstr "Export Activity Log"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:433
+msgid "Activity exported successfully"
+msgstr "Activity exported successfully"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:435
+msgid "Export failed"
+msgstr "Export failed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:459
+msgid "No retriable failed operation found"
+msgstr "No retriable failed operation found"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:465
+msgid "Backend unavailable for retry"
+msgstr "Backend unavailable for retry"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:475
+msgid "Retrying..."
+msgstr "処理中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:476
+msgid "Retrying"
+msgstr "再試行"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:479
+msgid "Retry from activity log"
+msgstr "Retry from activity log"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:503
+msgid "Retry succeeded"
+msgstr "Retry succeeded"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:505
+msgid "Retry failed"
+msgstr "検索に失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:69
+msgid "Install Package"
+msgstr "パッケージをインストール"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:70
+msgid "Remove Package"
+msgstr "パッケージを削除"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:71
+msgid "Update Package"
+msgstr "パッケージを更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:72
+msgid "Package Operation"
+msgstr "パッケージ操作"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:97
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:342
+msgid "Installing"
+msgstr "インストール中"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:98
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:341
+msgid "Removing"
+msgstr "削除中"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:99
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:340
+msgid "Updating"
+msgstr "更新中"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:100
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:312
+msgid "Running"
+msgstr "実行中"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:112
+msgid "Backend"
+msgstr "Backend"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:120
+msgid "Preparing operation..."
+msgstr "操作を準備しています..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:133
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:294
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:299
+msgid "Elapsed"
+msgstr "経過"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:142
+msgid "Operation Log:"
+msgstr "操作ログ:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:160
+msgid "Queue (pending operations):"
+msgstr "キュー（保留中の操作）:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:194
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:107
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:105
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:363
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:223
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1385
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:453
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:505
+msgid "Install"
+msgstr "インストール"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:224
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1379
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:456
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:460
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:503
+msgid "Remove"
+msgstr "削除"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:225
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1373
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:501
+msgid "Update"
+msgstr "更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:226
+msgid "Operation"
+msgstr "操作"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:228
+msgid "Starting package operation..."
+msgstr "パッケージ操作を開始しています..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:229
+msgid "Action: {}"
+msgstr "操作: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:230
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:284
+msgid "Backend: {} ({})"
+msgstr "バックエンド: {} ({})"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:231
+msgid "Package ID: {}"
+msgstr "パッケージID: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:232
+msgid "Display name: {}"
+msgstr "表示名: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:234
+msgid "Estimated duration"
+msgstr "推定所要時間"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:275
+msgid "Operation is running..."
+msgstr "操作を実行中です..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:278
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:313
+msgid "Waiting in operation queue..."
+msgstr "操作キューで待機中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:295
+msgid "Estimated"
+msgstr "推定"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:296
+msgid "Remaining"
+msgstr "残り"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:315
+msgid "Queued"
+msgstr "待機中"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:322
+msgid "Queue is empty."
+msgstr "キューは空です。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:374
+msgid "Submitting operation to queue..."
+msgstr "操作をキューに投入しています..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:390
+msgid "Error:"
+msgstr "エラー"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:393
+msgid "Refreshing package index..."
+msgstr "パッケージインデックスを更新しています..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:405
+msgid "Operation cancelled"
+msgstr "操作はキャンセルされました"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:407
+msgid "Operation cancelled (while queued)"
+msgstr "操作はキャンセルされました（待機中）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:409
+msgid "Operation cancelled (during execution)"
+msgstr "操作はキャンセルされました（実行中）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:413
+msgid "Operation completed successfully"
+msgstr "操作が正常に完了しました"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:414
+msgid "Done."
+msgstr "完了しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:416
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2014
+msgid "Operation failed"
+msgstr "操作に失敗しました"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:417
+msgid "Failed. Check backend output/logs."
+msgstr "失敗しました。backend の出力/ログを確認してください。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:418
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:481
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:490
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:508
+msgid "Elapsed time: {}"
+msgstr "経過時間: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:434
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:527
+msgid "Cancellation requested..."
+msgstr "キャンセルを要求しました..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:435
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:542
+msgid "Cancelling..."
+msgstr "キャンセル中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:60
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1854
+msgid "All"
+msgstr "すべて"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:61
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1375
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1381
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:225
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:227
+msgid "Installed"
+msgstr "インストール済み"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:62
+msgid "Internet"
+msgstr "インターネット"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:63
+msgid "Office"
+msgstr "オフィス"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:64
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:65
+msgid "Multimedia"
+msgstr "マルチメディア"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:66
+msgid "Games"
+msgstr "ゲーム"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:67
+msgid "Development"
+msgstr "開発"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:68
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:568
+msgid "System"
+msgstr "システム"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:69
+msgid "Utilities"
+msgstr "ユーティリティ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:70
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:71
+msgid "AppImage"
+msgstr "AppImage"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:72
+msgid "Updates"
+msgstr "更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:143
+msgid "Custom (unsaved)"
+msgstr "Custom (unsaved)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:218
+msgid "All Packages"
+msgstr "パッケージ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:223
+msgid "Verified Installed"
+msgstr "インストール済み"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:228
+msgid "Flathub Apps"
+msgstr "Flathub Apps"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:233
+msgid "Native Repo"
+msgstr "Native Repo"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:325
+msgid "PeppermintOS Software Center"
+msgstr "PeppermintOS ソフトウェアセンター"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:371
+msgid ""
+"Software\n"
+"Center"
+msgstr ""
+"ソフトウェア\n"
+"センター"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:397
+msgid "🧾  Activity"
+msgstr "🧾  Activity"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:405
+msgid "🔄  Check Updates"
+msgstr "🔄  アップデートを確認"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:433
+msgid "Preset:"
+msgstr "Preset:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:446
+msgid "Save Preset"
+msgstr "Save Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:457
+msgid "Rename"
+msgstr "Rename"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:468
+msgid "Delete"
+msgstr "Delete"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:479
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:835
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:843
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:857
+msgid "Export Presets"
+msgstr "Export Presets"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:490
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:866
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:925
+msgid "Import Presets"
+msgstr "Import Presets"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:501
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:942
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1006
+msgid "Restore Backup"
+msgstr "Restore Backup"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:511
+msgid "Source:"
+msgstr "Source:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:516
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:633
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:635
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1066
+msgid "All Sources"
+msgstr "すべてのソフトウェア"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:526
+msgid "Repo:"
+msgstr "Repo:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:529
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:594
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:672
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1060
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1067
+msgid "All Repositories"
+msgstr "リポジトリ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:539
+msgid "Installed Only"
+msgstr "インストール済み"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:549
+msgid "Verified Sources Only"
+msgstr "Verified Sources Only"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:559
+msgid "Applications Only"
+msgstr "Applications Only"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:567
+msgid "Auto (System then User)"
+msgstr "Auto (System then User)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:569
+msgid "User"
+msgstr "User"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:572
+msgid "Flatpak Scope:"
+msgstr "Flatpak Scope:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:623
+msgid "Flatpak scope set to"
+msgstr "Flatpak scope set to"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:685
+msgid "Save Filter Preset"
+msgstr "Save Filter Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:686
+msgid "Preset name:"
+msgstr "Preset name:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:760
+msgid "Rename Filter Preset"
+msgstr "Rename Filter Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:761
+msgid "New preset name:"
+msgstr "New preset name:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:799
+msgid "Delete Filter Preset"
+msgstr "Delete Filter Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:800
+msgid "Delete preset"
+msgstr "Delete preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:836
+msgid "No custom presets to export."
+msgstr "No custom presets to export."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:858
+msgid "Failed to export presets"
+msgstr "パッケージの読み込みに失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:926
+msgid "Failed to import presets"
+msgstr "パッケージの読み込みに失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:943
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:268
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:274
+msgid "No backups available."
+msgstr "利用可能なパッケージがありません。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1007
+msgid "Failed to restore backup"
+msgstr "パッケージの読み込みに失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1120
+msgid "All Software"
+msgstr "すべてのソフトウェア"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1123
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1778
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1864
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:153
+msgid "Loading..."
+msgstr "読み込み中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1129
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:117
+msgid "Update All"
+msgstr "すべて更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1140
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/components.py:96
+msgid "Search packages..."
+msgstr "パッケージを検索..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1148
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1470
+msgid "Compact"
+msgstr "Compact"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1157
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1160
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1491
+msgid "Style: Soft"
+msgstr "Style: Soft"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1158
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1492
+msgid "Style: Contrast"
+msgstr "Style: Contrast"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1159
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1493
+msgid "Style: Minimal"
+msgstr "Style: Minimal"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1342
+msgid "latest"
+msgstr "更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1347
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:114
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:213
+msgid "Version"
+msgstr "バージョン"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1387
+msgid "Available"
+msgstr "アップデート利用可能"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1470
+msgid "Normal"
+msgstr "Normal"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1677
+msgid ""
+"Initializing package database...\n"
+"\n"
+"This may take a moment on first launch."
+msgstr ""
+"パッケージデータベースを初期化中...\n"
+"\n"
+"最初の起動時には時間がかかる場合があります。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1678
+msgid "Building cache..."
+msgstr "キャッシュを構築中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1693
+msgid "No package manager available. Please install APT or XBPS."
+msgstr "No package manager available. Please install APT or XBPS."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1694
+msgid "Error: No package manager"
+msgstr "パッケージの読み込みエラー"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1734
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1741
+msgid "{} package"
+msgid_plural "{} packages"
+msgstr[0] "{} パッケージ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1737
+msgid "showing first"
+msgstr "showing first"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1792
+msgid "An error occurred."
+msgstr "エラーが発生しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1863
+msgid "Loading packages..."
+msgstr "パッケージを読み込み中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1879
+msgid "Your system is up to date."
+msgstr "システムは最新です。利用可能なアップデートはありません。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1886
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1902
+msgid "No installed packages found."
+msgstr "パッケージが見つかりません"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1900
+msgid "No packages found."
+msgstr "パッケージが見つかりません"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1913
+msgid "Failed to load category."
+msgstr "パッケージの読み込みに失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1930
+msgid "Searching for"
+msgstr "検索中:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1949
+msgid "No results found for"
+msgstr "結果が見つかりません:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1958
+msgid "Search failed."
+msgstr "検索に失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1996
+msgid "Backend not available for this package."
+msgstr "Backend not available for this package."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2008
+msgid "Operation started"
+msgstr "Operation started"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2012
+msgid "Operation completed"
+msgstr "Operation completed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2040
+msgid "No package manager available."
+msgstr "利用可能なパッケージがありません。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:30
+msgid "Authentication Required"
+msgstr "認証が必要"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:68
+msgid ""
+"Administrator privileges are required.\n"
+"Enter root password:"
+msgstr ""
+"管理者権限が必要です。\n"
+"rootのパスワードを入力してください:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:76
+msgid "⚠️ Caps Lock is ON"
+msgstr "⚠️ Caps Lock is ON"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:99
+msgid "Hide"
+msgstr "非表示"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:99
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:101
+msgid "Show"
+msgstr "表示"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:110
+msgid "Authenticate"
+msgstr "認証"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:64
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:145
+msgid "System Update"
+msgstr "システム更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:154
+msgid "{} package to update"
+msgid_plural "{} packages to update"
+msgstr[0] "{} 件の更新対象パッケージ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:168
+msgid "The following packages will be updated to their latest versions:"
+msgstr "以下のパッケージを最新バージョンに更新します:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:213
+msgid "Ready to update"
+msgstr "更新準備完了"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:232
+msgid "Output:"
+msgstr "出力:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:282
+msgid "Starting system update..."
+msgstr "システム更新を開始しています..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:287
+msgid "Requested package updates: {}"
+msgstr "要求されたパッケージ更新: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:290
+msgid "Mode: update_all (single backend transaction)"
+msgstr "モード: update_all（バックエンド単一トランザクション）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:292
+msgid "Mode: individual updates (backend has no update_all)"
+msgstr "モード: 個別更新（backend に update_all がありません）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:300
+msgid "... and {} more packages"
+msgstr "... 他 {} パッケージ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:315
+msgid "Queued operation '{}' (items ahead: {})"
+msgstr "操作 '{}' をキューに追加しました（前に {} 件）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:318
+msgid "Running update operation..."
+msgstr "更新処理を実行中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:319
+msgid "Running operation '{}'..."
+msgstr "操作 '{}' を実行中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:362
+msgid "Updating..."
+msgstr "更新中"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:390
+msgid "⚠️  Backend does not support update_all. Updating individually..."
+msgstr "⚠️  backend が update_all をサポートしていないため、個別更新します..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:402
+msgid "Preparing update operation..."
+msgstr "更新処理を準備中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:429
+msgid "Updating {}..."
+msgstr "{} を更新中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:431
+msgid "[{}/{}] Updating {} ({})"
+msgstr "[{}/{}] {} を更新中 ({})"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:451
+msgid "✗ Failed to update {}"
+msgstr "✗ {} の更新に失敗しました"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:454
+msgid "✓ Updated {}"
+msgstr "✓ {} を更新しました"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:458
+msgid "✗ Failed to update {}: {}"
+msgstr "✗ {} の更新に失敗しました: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:470
+msgid "Update cancelled"
+msgstr "更新がキャンセルされました"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:472
+msgid "Update cancelled (while queued)"
+msgstr "更新をキャンセルしました（待機中）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:474
+msgid "Update cancelled (during execution)"
+msgstr "更新をキャンセルしました（実行中）"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:489
+msgid "Update completed successfully!"
+msgstr "更新が正常に完了しました！"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:493
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:511
+msgid "Summary: updated={}, failed={}, skipped={}"
+msgstr "概要: 更新成功={}, 失敗={}, スキップ={}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:500
+msgid "Done"
+msgstr "完了"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:503
+msgid "Update failed. Check output for details."
+msgstr "更新に失敗しました。詳細は出力を確認してください。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:507
+msgid "Update failed! Please check the output above."
+msgstr "更新に失敗しました！上の出力を確認してください。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:518
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:470
+msgid "Retry"
+msgstr "再試行"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:534
+msgid "Cancellation requested for running operation..."
+msgstr "実行中の操作のキャンセルを要求しました..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:537
+msgid "Cancellation requested while queued..."
+msgstr "キュー待機中のキャンセルを要求しました..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/components.py:147
+msgid "Search"
+msgstr "検索"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:49
+msgid "Preset Backups"
+msgstr "Preset Backups"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:73
+msgid "Preset Backup History"
+msgstr "Preset Backup History"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:81
+msgid "Select a backup to preview"
+msgstr "Select a backup to preview"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:102
+msgid "Search backups..."
+msgstr "Search backups..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:111
+msgid "Select All"
+msgstr "Select All"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:120
+msgid "Select None"
+msgstr "Select None"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:133
+msgid "Presets in selected backup"
+msgstr "Presets in selected backup"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:171
+msgid "Restore Selected"
+msgstr "選択をインストール"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:237
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:243
+msgid "Added"
+msgstr "Added"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:238
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:244
+msgid "Removed"
+msgstr "削除"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:239
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:245
+msgid "Changed"
+msgstr "Changed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:242
+msgid "Diff vs current"
+msgstr "Diff vs current"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:248
+msgid "Added labels"
+msgstr "Added labels"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:252
+msgid "Removed labels"
+msgstr "削除"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:256
+msgid "Changed labels"
+msgstr "Changed labels"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:267
+msgid "No backup directory found"
+msgstr "No backup directory found"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:273
+msgid "No backups available"
+msgstr "利用可能なパッケージがありません。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:295
+msgid "backups found"
+msgstr "パッケージが見つかりません"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:330
+msgid "Warning: Backup schema mismatch"
+msgstr "Warning: Backup schema mismatch"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:332
+msgid "Selected"
+msgstr "選択をインストール"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:347
+msgid "Failed to read backup"
+msgstr "パッケージの読み込みに失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:348
+msgid "Invalid backup file"
+msgstr "Invalid backup file"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:360
+msgid "No presets in this backup"
+msgstr "No presets in this backup"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:389
+msgid "Warning: Applying all"
+msgstr "Warning: Applying all"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:389
+msgid "presets will overwrite current ones."
+msgstr "presets will overwrite current ones."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:398
+msgid "Select at least one preset"
+msgstr "Select at least one preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:401
+msgid "Confirm Restore"
+msgstr "Confirm Restore"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:402
+msgid "Restore selected presets from this backup?"
+msgstr "Restore selected presets from this backup?"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:403
+msgid "Selected presets"
+msgstr "Selected presets"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:412
+msgid "Restore failed"
+msgstr "検索に失敗しました。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:60
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:208
+msgid "Package"
+msgstr "パッケージ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:114
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:212
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:234
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:235
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:237
+msgid "Unknown"
+msgstr "不明"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:144
+msgid "Description"
+msgstr "説明"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:215
+msgid "No description available"
+msgstr "説明はありません"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:229
+msgid "Not Installed"
+msgstr "インストール未実施"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:232
+msgid "Source"
+msgstr "Source"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:233
+msgid "Architecture"
+msgstr "Architecture"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:233
+msgid "all"
+msgstr "すべて"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:234
+msgid "Repository"
+msgstr "リポジトリ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:235
+msgid "License"
+msgstr "ライセンス"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:236
+msgid "Homepage"
+msgstr "ホームページ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:237
+msgid "Maintainer"
+msgstr "メンテナー"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:238
+msgid "Status"
+msgstr "ステータス"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:243
+msgid "Installed Size"
+msgstr "インストール済みサイズ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:245
+msgid "Download Size"
+msgstr "ダウンロードサイズ"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:347
+msgid "Working..."
+msgstr "処理中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:440
+msgid "updated"
+msgstr "更新済み"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:441
+msgid "removed"
+msgstr "削除済み"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:442
+msgid "installed"
+msgstr "インストール済み"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:447
+msgid "Successfully"
+msgstr "成功"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:467
+msgid "Failed to"
+msgstr "失敗:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:467
+msgid "Check permissions."
+msgstr "アクセス権限を確認してください。"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:507
+msgid "Unavailable"
+msgstr "Unavailable"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:927
+msgid "Searching for AppImage..."
+msgstr "検索中:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:952
+msgid "Downloading AppImage..."
+msgstr "パッケージを読み込み中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1029
+msgid "Creating menu shortcut..."
+msgstr "Creating menu shortcut..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1035
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1024
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:857
+msgid "Installation complete"
+msgstr "選択をインストール"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1048
+msgid "Removing AppImage..."
+msgstr "パッケージを読み込み中..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1087
+msgid "Removed successfully"
+msgstr "成功"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:997
+msgid "Preparing Flatpak installation..."
+msgstr "Preparing Flatpak installation..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1039
+msgid "Removing Flatpak application..."
+msgstr "Removing Flatpak application..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1050
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:899
+msgid "Removal complete"
+msgstr "Removal complete"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1066
+msgid "Updating Flatpak application..."
+msgstr "Updating Flatpak application..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1077
+msgid "Update complete"
+msgstr "すべて更新"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1094
+msgid "Starting update of all Flatpak applications..."
+msgstr "Starting update of all Flatpak applications..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1106
+msgid "Successfully updated all Flatpak applications"
+msgstr "Successfully updated all Flatpak applications"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1112
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1119
+msgid "Failed to update all Flatpak applications"
+msgstr "Failed to update all Flatpak applications"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:827
+msgid "Preparing APT installation..."
+msgstr "Preparing APT installation..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:873
+msgid "Removing APT package..."
+msgstr "パッケージを読み込み中..."
+
+#~ msgid "Install Package Group"
+#~ msgstr "パッケージグループをインストール"
+
+#~ msgid "Install Group"
+#~ msgstr "グループをインストール"
+
+#~ msgid "Install a predefined package group"
+#~ msgstr "パッケージグループをインストール"
+
+#~ msgid "Select a group from the list"
+#~ msgstr "Select a group from the list"
+
+#~ msgid "Group"
+#~ msgstr "Group"
+
+#~ msgid "Select"
+#~ msgstr "Select"
+
+#~ msgid "Selected Group"
+#~ msgstr "Selected Group"
+
+#~ msgid "Running install operation..."
+#~ msgstr "Running install operation..."
+
+#~ msgid "Packages:"
+#~ msgstr "パッケージ"
+
+#~ msgid "Install Group ({})"
+#~ msgstr "グループをインストール"
+
+#~ msgid "Ready to install the selected group."
+#~ msgstr "Ready to install the selected group."
+
+#~ msgid "Installing..."
+#~ msgstr "インストール中..."
+
+#~ msgid "Preparing installation..."
+#~ msgstr "Preparing installation..."
+
+#~ msgid "Starting group installation..."
+#~ msgstr "Starting group installation..."
+
+#~ msgid "group"
+#~ msgstr "group"
+
+#~ msgid "Installation cancelled"
+#~ msgstr "選択をインストール"
+
+#~ msgid "Installation cancelled (while queued)"
+#~ msgstr "Installation cancelled (while queued)"
+
+#~ msgid "Installation cancelled (during execution)"
+#~ msgstr "Installation cancelled (during execution)"
+
+#~ msgid "✓ Group installed successfully"
+#~ msgstr "✓ Group installed successfully"
+
+#~ msgid "Install failed. Check output."
+#~ msgstr "インストール失敗。アクセス権限を確認してください。"
+
+#~ msgid "Update available"
+#~ msgstr "アップデート利用可能"
+
+#~ msgid "Failed to build package cache. Please check logs."
+#~ msgstr "パッケージキャッシュの作成に失敗しました。ログを確認してください。"
+
+#~ msgid "Software"
+#~ msgstr "ソフトウェア"
+
+#~ msgid "You have no packages installed."
+#~ msgstr "インストール済みのパッケージがありません。"
+
+#~ msgid "Install Selected ({})"
+#~ msgid_plural "Install Selected ({})"
+#~ msgstr[0] "選択をインストール ({})"
+
+#~ msgid "Installed {} package"
+#~ msgid_plural "Installed {} packages"
+#~ msgstr[0] "{} パッケージをインストール済み"
+
+#~ msgid "No package groups configured."
+#~ msgstr "パッケージグループが構成されていません。"

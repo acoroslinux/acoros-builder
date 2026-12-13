@@ -1,6 +1,7 @@
 {
   "packages": [
     "calamares",
+    "qml6-module-qtquick-window",
     "plymouth-label",
     "cryptsetup",
     "cryptsetup-bin",

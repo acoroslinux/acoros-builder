@@ -1,9 +1,9 @@
 {
   "system": {
-    "hostname": "debian-modern",
+    "hostname": "acoros-live",
     "timezone": "UTC",
     "locale": "en_US.UTF-8",
-    "iso_label": "DEBIAN-MODERN"
+    "iso_label": "ACOROS_LIVE"
   },
   "boot": {
     "kernel_params": "boot=live components union=overlay"

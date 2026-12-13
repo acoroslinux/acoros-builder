@@ -1,1 +1,83 @@
-{}
+{
+  "custom_files": [
+    {"source": "usr/share/pixmaps/acoros.png", "destination": "etc/skel/.face"},
+    {
+      "source": "applications/acoros-software-center/acoros_store",
+      "destination": "usr/lib/acoros-software-center/acoros_store"
+    },
+    {
+      "source": "applications/acoros-software-center/bin/acoros-software-center",
+      "destination": "usr/bin/acoros-software-center",
+      "permissions": "0755"
+    },
+    {
+      "source": "applications/acoros-software-center/bin/acoros-updates",
+      "destination": "usr/bin/acoros-updates",
+      "permissions": "0755"
+    },
+    {
+      "source": "applications/acoros-software-center/share/dbus-1/system-services/org.acoros.Updates1.service",
+      "destination": "usr/share/dbus-1/system-services/org.acoros.Updates1.service"
+    },
+    {
+      "source": "applications/acoros-software-center/share/dbus-1/system.d/org.acoros.Updates1.conf",
+      "destination": "usr/share/dbus-1/system.d/org.acoros.Updates1.conf"
+    },
+    {
+      "source": "applications/acoros-software-center/share/polkit-1/actions/org.acoros.updates.policy",
+      "destination": "usr/share/polkit-1/actions/org.acoros.updates.policy"
+    },
+    {
+      "source": "applications/acoros-software-center/bin/acoros-apt-sources",
+      "destination": "usr/libexec/acoros-apt-sources",
+      "permissions": "0755"
+    },
+    {
+      "source": "applications/acoros-software-center/bin/acoros-apt-remove-plan",
+      "destination": "usr/libexec/acoros-apt-remove-plan",
+      "permissions": "0755"
+    },
+    {
+      "source": "applications/acoros-software-center/bin/acoros-enable-weekly-trim",
+      "destination": "usr/libexec/acoros-enable-weekly-trim",
+      "permissions": "0755"
+    },
+    {
+      "source": "applications/acoros-software-center/bin/acoros-rebuild-icon-caches",
+      "destination": "usr/libexec/acoros-rebuild-icon-caches",
+      "permissions": "0755"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-software-center.desktop",
+      "destination": "usr/share/applications/acoros-software-center.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-snapshot-manager.desktop",
+      "destination": "usr/share/acoros/desktop/acoros-snapshot-manager.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-welcome.desktop",
+      "destination": "usr/share/applications/acoros-welcome.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-system-tools.desktop",
+      "destination": "usr/share/applications/acoros-system-tools.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-grub-repair.desktop",
+      "destination": "usr/share/applications/acoros-grub-repair.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-snapshot-recovery.desktop",
+      "destination": "usr/share/applications/acoros-snapshot-recovery.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/share/applications/acoros-link-viewer.desktop",
+      "destination": "usr/share/applications/acoros-link-viewer.desktop"
+    },
+    {
+      "source": "applications/acoros-software-center/debian/copyright",
+      "destination": "usr/share/doc/acoros-software-center/copyright"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+# A compact GTK2 theme for the native d-i frontend and its bundled engine.
+# Do not force fonts here: gtk-set-font manages language coverage and zoom.
+style "atlantic-base"
+{
+    xthickness = 2
+    ythickness = 2
+    GtkWidget::focus-line-width = 2
+    GtkWidget::focus-padding = 1
+    GtkButton::default-border = { 1, 1, 1, 1 }
+    GtkButton::inner-border = { 7, 7, 4, 4 }
+    GtkCheckButton::indicator-size = 16
+    GtkRange::slider-width = 16
+    GtkScrollbar::min-slider-length = 30
+    GtkTreeView::vertical-separator = 4
+    GtkTreeView::horizontal-separator = 6
+    GtkExpander::expander-size = 16
+
+    fg[NORMAL] = "#172b46"
+    fg[PRELIGHT] = "#10243d"
+    fg[ACTIVE] = "#172b46"
+    fg[SELECTED] = "#ffffff"
+    fg[INSENSITIVE] = "#778395"
+    bg[NORMAL] = "#f0f4f9"
+    bg[PRELIGHT] = "#f8e9eb"
+    bg[ACTIVE] = "#f0d9dc"
+    bg[SELECTED] = "#da4453"
+    bg[INSENSITIVE] = "#e9eef5"
+    base[NORMAL] = "#ffffff"
+    base[PRELIGHT] = "#edf5fc"
+    base[ACTIVE] = "#d9e7f4"
+    base[SELECTED] = "#da4453"
+    base[INSENSITIVE] = "#edf1f6"
+    text[NORMAL] = "#172b46"
+    text[PRELIGHT] = "#172b46"
+    text[ACTIVE] = "#172b46"
+    text[SELECTED] = "#ffffff"
+    text[INSENSITIVE] = "#778395"
+
+    engine "clearlooks"
+    {
+        animation = FALSE
+    }
+}
+
+style "atlantic-button" = "atlantic-base"
+{
+    xthickness = 3
+    ythickness = 3
+    bg[NORMAL] = "#e2eaf5"
+    bg[PRELIGHT] = "#cbdff3"
+    bg[ACTIVE] = "#b9d2eb"
+}
+
+style "atlantic-entry" = "atlantic-base"
+{
+    xthickness = 3
+    ythickness = 3
+}
+
+style "atlantic-progress" = "atlantic-base"
+{
+    bg[SELECTED] = "#da4453"
+    fg[PRELIGHT] = "#ffffff"
+}
+
+class "GtkWidget" style "atlantic-base"
+class "GtkButton" style "atlantic-button"
+class "GtkEntry" style "atlantic-entry"
+class "GtkProgressBar" style "atlantic-progress"

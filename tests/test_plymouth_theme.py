@@ -55,7 +55,7 @@ def engine(tmp_path, request):
     ply.ply_list_new.restype = ctypes.c_void_p
     state = native.script_state_new(None)
     callbacks = native.script_lib_plymouth_setup(state, getattr(request, 'param', 0), 50, None)
-    policy = resolve_from_project('configs/custom_files/plymouth/themes/deb-dev-modern')
+    policy = resolve_from_project('configs/custom_files/plymouth/themes/atlantic')
     native.script_lib_image_setup(state, str(policy).encode())
     native.script_lib_sprite_setup(state, ply.ply_list_new())
 
@@ -82,7 +82,7 @@ Window.GetWidth=fun(){ return test_width; };
 Window.GetHeight=fun(){ return test_height; };
 Window.GetX=fun(){ return 0; }; Window.GetY=fun(){ return 0; };
 ''')
-    result.source = render_theme_script((policy / 'deb-dev-modern.script').read_text(), load_runtime()['customization']['plymouth'])
+    result.source = render_theme_script((policy / 'atlantic.script').read_text(), load_runtime()['customization']['plymouth'])
     return result
 
 
@@ -173,7 +173,7 @@ def test_theme_progress_and_animation_are_active(engine):
 
 def test_render_theme_settings_is_idempotent():
     policy = load_runtime()['customization']['plymouth']
-    template = resolve_from_project('configs/custom_files/plymouth/themes/deb-dev-modern/deb-dev-modern.script').read_text()
+    template = resolve_from_project('configs/custom_files/plymouth/themes/atlantic/atlantic.script').read_text()
     rendered = render_theme_script(template, policy)
     assert render_theme_script(rendered, policy) == rendered
 
@@ -202,7 +202,7 @@ def test_media_removal_message_is_prominent_and_survives_other_events(engine):
 
 def test_media_removal_keeps_english_project_copy_with_other_locales():
     policy = load_runtime()['customization']['plymouth']
-    template = resolve_from_project('configs/custom_files/plymouth/themes/deb-dev-modern/deb-dev-modern.script').read_text()
+    template = resolve_from_project('configs/custom_files/plymouth/themes/atlantic/atlantic.script').read_text()
     script = render_theme_script(template, policy, locale='pt_PT.UTF-8')
     assert 'theme.media_title = "Remove the installation medium";' in script
     assert 'theme.media_hint = "Press ENTER to continue";' in script

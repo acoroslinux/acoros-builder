@@ -3,7 +3,7 @@
   "report": {
     "enabled": true,
     "suffix": ".build.json",
-    "configuration_fields": ["architecture", "dpkg_arch", "distro", "base_distro", "suite", "desktop", "init_system", "kernel", "pae", "kernel_suffix", "bootloader_type", "fs_type", "di_mode", "output_format", "compression", "with_calamares", "with_debian_installer", "software", "live_remove_packages", "installer_bundle"],
+    "configuration_fields": ["architecture", "dpkg_arch", "distro", "base_distro", "suite", "version_id", "desktop", "init_system", "kernel", "pae", "kernel_suffix", "bootloader_type", "fs_type", "di_mode", "output_format", "compression", "with_calamares", "with_debian_installer", "software", "live_remove_packages", "installer_bundle"],
     "tool_commands": [["xorriso", "-version"], ["mksquashfs", "-version"], ["grub-mkstandalone", "--version"]]
   },
   "packages": {

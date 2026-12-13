@@ -21,8 +21,13 @@ profiles. Paths are resolved independently of the shell's current directory.
    installer-flow-audit
    desktop-validation
    desktop-catalog
+   appearance
+   theme-sources
+   wallpaper-collection
    hooks
    chroot-cleanup
+   software-center
+   update-architecture
    toolchain
    troubleshooting
    development

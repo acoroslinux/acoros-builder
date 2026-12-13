@@ -2,8 +2,9 @@
   "distro": "devuan-testing",
   "distro_name": "Devuan GNU+Linux (Freia Testing)",
   "base_distro": "devuan",
-  "system": {"hostname": "devuan-testing", "iso_label": "DEVUAN_TESTING"},
+  "system": {"hostname": "acoros-live", "iso_label": "ACOROS_LIVE"},
   "suite": "freia",
+  "version_id": "testing",
   "mirror": "http://deb.devuan.org/merged",
   "components": ["main", "contrib", "non-free-firmware", "non-free"]
 }

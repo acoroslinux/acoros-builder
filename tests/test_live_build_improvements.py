@@ -11,7 +11,7 @@ import pytest
 from deb_dev_builder.core.initrd_editor import Entry, pack_initrd, unpack_initrd, customize_initrd
 from deb_dev_builder.core.installer_media import preseed_archive
 from deb_dev_builder.core.runtime_config import load_runtime, RuntimeConfigError
-from deb_dev_builder.core.package_policy import installed_packages, live_removals
+from deb_dev_builder.core.package_policy import installed_packages, live_removals, resolve_live_removals
 from deb_dev_builder.core.build_report import write_build_report
 from deb_dev_builder.core.iso_engine import ISOEngine, ISOEngineError
 
@@ -270,6 +270,42 @@ def test_calamares_consumes_the_shared_live_removal_inventory(tmp_path):
     policy = json.loads(destination.read_text())
     assert policy["operations"] == [{"remove": config["live_remove_packages"]}]
     assert policy["skip_if_no_internet"] is False and policy["update_db"] is False
+
+
+def test_live_removal_keeps_dependencies_shared_with_packages_added_by_hooks(tmp_path):
+    apt_get = shutil.which("apt-get")
+    if not apt_get:
+        pytest.skip("APT is required to simulate installer cleanup")
+    status = tmp_path / "status"
+    status.write_text("\n\n".join(
+        f"Package: {name}\nStatus: install ok installed\nArchitecture: all\nVersion: 1{depends}"
+        for name, depends in [
+            ("live-installer", "\nDepends: shared-qt, live-helper"),
+            ("live-helper", ""),
+            ("shared-qt", ""),
+            ("desktop-application", "\nDepends: shared-qt"),
+        ]
+    ) + "\n")
+    (tmp_path / "extended_states").write_text(
+        "Package: shared-qt\nAuto-Installed: 1\n\nPackage: live-helper\nAuto-Installed: 1\n"
+    )
+    (tmp_path / "lists").mkdir()
+    (tmp_path / "sources.list").touch()
+    (tmp_path / "sources.list.d").mkdir()
+
+    class TestChroot:
+        def run_in_chroot(self, command, **kwargs):
+            return subprocess.run([
+                apt_get, "-o", f"Dir::State={tmp_path}", "-o", f"Dir::State::status={status}",
+                "-o", f"Dir::Etc::sourcelist={tmp_path / 'sources.list'}",
+                "-o", f"Dir::Etc::sourceparts={tmp_path / 'sources.list.d'}",
+                "-o", "Dir::Cache::pkgcache=", "-o", "Dir::Cache::srcpkgcache=", *command[1:],
+            ], **kwargs)
+
+    candidates = ["live-installer", "live-helper", "shared-qt"]
+    assert resolve_live_removals(TestChroot(), candidates, ["live-installer"]) == [
+        "live-helper", "live-installer",
+    ]
 
 
 def test_binary_overlay_preserves_links_without_writing_through_external_parents(tmp_path):

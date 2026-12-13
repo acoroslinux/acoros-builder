@@ -1,0 +1,1284 @@
+# Translation file for PeppermintOS Software Center
+# Copyright (C) 2025 PeppermintOS Team
+# This file is distributed under the same license as the pep-void-store package.
+# Translation to German, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pep-void-store 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-16 18:08+0000\n"
+"PO-Revision-Date: 2025-12-06 15:50\n"
+"Last-Translator: PeppermintOS Team <peppermintosteam@proton.me>\n"
+"Language-Team: German <peppermintosteam@proton.me>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:49
+msgid "Activity Log"
+msgstr "Activity Log"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:79
+msgid "Recent Package Operations"
+msgstr "Recent Package Operations"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:128
+msgid "Refresh"
+msgstr "Refresh"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:138
+msgid "Reset Filters"
+msgstr "Reset Filters"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:148
+msgid "Export"
+msgstr "Export"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:158
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:501
+msgid "Retry Last Failed"
+msgstr "Retry Last Failed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:168
+msgid "Loading activity..."
+msgstr "Laden..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:187
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:182
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:520
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:162
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:183
+msgid "Close"
+msgstr "Schließen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:205
+msgid "All Status"
+msgstr "Status"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:206
+msgid "Success Only"
+msgstr "Erfolgreich"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:207
+msgid "Failed Only"
+msgstr "Fehler beim"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:208
+msgid "Cancelled Only"
+msgstr "Cancelled Only"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:211
+msgid "All Backends"
+msgstr "All Backends"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:216
+msgid "All Actions"
+msgstr "All Actions"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:224
+msgid "Any Cancel Phase"
+msgstr "Any Cancel Phase"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:225
+msgid "Queued Cancelled"
+msgstr "Queued Cancelled"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:226
+msgid "Running Cancelled"
+msgstr "Running Cancelled"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:313
+msgid "No operations recorded yet."
+msgstr "No operations recorded yet."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:314
+msgid "No activity found"
+msgstr "No activity found"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:335
+msgid "operations loaded"
+msgstr "operations loaded"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:400
+msgid "Cancelled while queued"
+msgstr "Cancelled while queued"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:402
+msgid "Cancelled during execution"
+msgstr "Cancelled during execution"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:404
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:407
+msgid "Error"
+msgstr "Fehler"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:410
+msgid "Duration"
+msgstr "Beschreibung"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:417
+msgid "Nothing to export"
+msgstr "Nothing to export"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:422
+msgid "Export Activity Log"
+msgstr "Export Activity Log"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:433
+msgid "Activity exported successfully"
+msgstr "Activity exported successfully"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:435
+msgid "Export failed"
+msgstr "Export failed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:459
+msgid "No retriable failed operation found"
+msgstr "No retriable failed operation found"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:465
+msgid "Backend unavailable for retry"
+msgstr "Backend unavailable for retry"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:475
+msgid "Retrying..."
+msgstr "Wird ausgeführt..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:476
+msgid "Retrying"
+msgstr "Erneut versuchen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:479
+msgid "Retry from activity log"
+msgstr "Retry from activity log"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:503
+msgid "Retry succeeded"
+msgstr "Retry succeeded"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/activity_dialog.py:505
+msgid "Retry failed"
+msgstr "Die Suche ist fehlgeschlagen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:69
+msgid "Install Package"
+msgstr "Paket installieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:70
+msgid "Remove Package"
+msgstr "Paket entfernen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:71
+msgid "Update Package"
+msgstr "Paket aktualisieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:72
+msgid "Package Operation"
+msgstr "Paketoperation"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:97
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:342
+msgid "Installing"
+msgstr "Wird installiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:98
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:341
+msgid "Removing"
+msgstr "Wird entfernt"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:99
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:340
+msgid "Updating"
+msgstr "Wird aktualisiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:100
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:312
+msgid "Running"
+msgstr "Läuft"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:112
+msgid "Backend"
+msgstr "Backend"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:120
+msgid "Preparing operation..."
+msgstr "Operation wird vorbereitet..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:133
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:294
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:299
+msgid "Elapsed"
+msgstr "Verstrichen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:142
+msgid "Operation Log:"
+msgstr "Operationsprotokoll:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:160
+msgid "Queue (pending operations):"
+msgstr "Warteschlange (ausstehende Operationen):"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:194
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:107
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:105
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:363
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:223
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1385
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:453
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:505
+msgid "Install"
+msgstr "Installieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:224
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1379
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:456
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:460
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:503
+msgid "Remove"
+msgstr "Entfernen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:225
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1373
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:501
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:226
+msgid "Operation"
+msgstr "Vorgang"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:228
+msgid "Starting package operation..."
+msgstr "Paketoperation wird gestartet..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:229
+msgid "Action: {}"
+msgstr "Aktion: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:230
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:284
+msgid "Backend: {} ({})"
+msgstr "Backend: {} ({})"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:231
+msgid "Package ID: {}"
+msgstr "Paket-ID: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:232
+msgid "Display name: {}"
+msgstr "Anzeigename: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:234
+msgid "Estimated duration"
+msgstr "Geschätzte Dauer"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:275
+msgid "Operation is running..."
+msgstr "Operation läuft..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:278
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:313
+msgid "Waiting in operation queue..."
+msgstr "Warte in der Operations-Warteschlange..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:295
+msgid "Estimated"
+msgstr "Geschätzt"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:296
+msgid "Remaining"
+msgstr "Verbleibend"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:315
+msgid "Queued"
+msgstr "In Warteschlange"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:322
+msgid "Queue is empty."
+msgstr "Die Warteschlange ist leer."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:374
+msgid "Submitting operation to queue..."
+msgstr "Operation wird in die Warteschlange eingereiht..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:390
+msgid "Error:"
+msgstr "Fehler"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:393
+msgid "Refreshing package index..."
+msgstr "Paketindex wird aktualisiert..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:405
+msgid "Operation cancelled"
+msgstr "Operation abgebrochen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:407
+msgid "Operation cancelled (while queued)"
+msgstr "Operation abgebrochen (in Warteschlange)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:409
+msgid "Operation cancelled (during execution)"
+msgstr "Operation abgebrochen (während der Ausführung)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:413
+msgid "Operation completed successfully"
+msgstr "Operation erfolgreich abgeschlossen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:414
+msgid "Done."
+msgstr "Fertig."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:416
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2014
+msgid "Operation failed"
+msgstr "Operation fehlgeschlagen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:417
+msgid "Failed. Check backend output/logs."
+msgstr "Fehlgeschlagen. Backend-Ausgabe/Logs prüfen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:418
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:481
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:490
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:508
+msgid "Elapsed time: {}"
+msgstr "Verstrichene Zeit: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:434
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:527
+msgid "Cancellation requested..."
+msgstr "Abbruch angefordert..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/operation_dialog.py:435
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:542
+msgid "Cancelling..."
+msgstr "Wird abgebrochen..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:60
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1854
+msgid "All"
+msgstr "Alle"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:61
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1375
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1381
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:225
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:227
+msgid "Installed"
+msgstr "Installiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:62
+msgid "Internet"
+msgstr "Internet"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:63
+msgid "Office"
+msgstr "Büro"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:64
+msgid "Graphics"
+msgstr "Grafiken"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:65
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:66
+msgid "Games"
+msgstr "Spiele"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:67
+msgid "Development"
+msgstr "Entwicklung"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:68
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:568
+msgid "System"
+msgstr "System"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:69
+msgid "Utilities"
+msgstr "Dienstprogramme"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:70
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:71
+msgid "AppImage"
+msgstr "AppImage"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:72
+msgid "Updates"
+msgstr "Aktualisierungen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:143
+msgid "Custom (unsaved)"
+msgstr "Custom (unsaved)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:218
+msgid "All Packages"
+msgstr "Paket"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:223
+msgid "Verified Installed"
+msgstr "Installiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:228
+msgid "Flathub Apps"
+msgstr "Flathub Apps"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:233
+msgid "Native Repo"
+msgstr "Native Repo"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:325
+msgid "PeppermintOS Software Center"
+msgstr "PeppermintOS Softwarezentrum"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:371
+msgid ""
+"Software\n"
+"Center"
+msgstr ""
+"Software-\n"
+"zentrum"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:397
+msgid "🧾  Activity"
+msgstr "🧾  Activity"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:405
+msgid "🔄  Check Updates"
+msgstr "🔄  Nach Aktualisierungen suchen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:433
+msgid "Preset:"
+msgstr "Preset:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:446
+msgid "Save Preset"
+msgstr "Save Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:457
+msgid "Rename"
+msgstr "Rename"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:468
+msgid "Delete"
+msgstr "Delete"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:479
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:835
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:843
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:857
+msgid "Export Presets"
+msgstr "Export Presets"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:490
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:866
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:925
+msgid "Import Presets"
+msgstr "Import Presets"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:501
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:942
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1006
+msgid "Restore Backup"
+msgstr "Restore Backup"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:511
+msgid "Source:"
+msgstr "Source:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:516
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:633
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:635
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1066
+msgid "All Sources"
+msgstr "Alle Software"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:526
+msgid "Repo:"
+msgstr "Repo:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:529
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:594
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:672
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1060
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1067
+msgid "All Repositories"
+msgstr "Repository"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:539
+msgid "Installed Only"
+msgstr "Installiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:549
+msgid "Verified Sources Only"
+msgstr "Verified Sources Only"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:559
+msgid "Applications Only"
+msgstr "Applications Only"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:567
+msgid "Auto (System then User)"
+msgstr "Auto (System then User)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:569
+msgid "User"
+msgstr "User"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:572
+msgid "Flatpak Scope:"
+msgstr "Flatpak Scope:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:623
+msgid "Flatpak scope set to"
+msgstr "Flatpak scope set to"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:685
+msgid "Save Filter Preset"
+msgstr "Save Filter Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:686
+msgid "Preset name:"
+msgstr "Preset name:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:760
+msgid "Rename Filter Preset"
+msgstr "Rename Filter Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:761
+msgid "New preset name:"
+msgstr "New preset name:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:799
+msgid "Delete Filter Preset"
+msgstr "Delete Filter Preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:800
+msgid "Delete preset"
+msgstr "Delete preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:836
+msgid "No custom presets to export."
+msgstr "No custom presets to export."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:858
+msgid "Failed to export presets"
+msgstr "Fehler beim Laden von Paketen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:926
+msgid "Failed to import presets"
+msgstr "Fehler beim Laden von Paketen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:943
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:268
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:274
+msgid "No backups available."
+msgstr "Keine Pakete verfügbar."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1007
+msgid "Failed to restore backup"
+msgstr "Fehler beim Laden von Paketen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1120
+msgid "All Software"
+msgstr "Alle Software"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1123
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1778
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1864
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:153
+msgid "Loading..."
+msgstr "Laden..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1129
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:117
+msgid "Update All"
+msgstr "Alle aktualisieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1140
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/components.py:96
+msgid "Search packages..."
+msgstr "Pakete durchsuchen..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1148
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1470
+msgid "Compact"
+msgstr "Compact"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1157
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1160
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1491
+msgid "Style: Soft"
+msgstr "Style: Soft"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1158
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1492
+msgid "Style: Contrast"
+msgstr "Style: Contrast"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1159
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1493
+msgid "Style: Minimal"
+msgstr "Style: Minimal"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1342
+msgid "latest"
+msgstr "Aktualisierungen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1347
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:114
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:213
+msgid "Version"
+msgstr "Version"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1387
+msgid "Available"
+msgstr "Aktualisierung verfügbar"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1470
+msgid "Normal"
+msgstr "Normal"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1677
+msgid ""
+"Initializing package database...\n"
+"\n"
+"This may take a moment on first launch."
+msgstr ""
+"Paketdatenbank wird initialisiert...\n"
+"\n"
+"Dies kann beim ersten Start ein Moment dauern."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1678
+msgid "Building cache..."
+msgstr "Cache wird erstellt..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1693
+msgid "No package manager available. Please install APT or XBPS."
+msgstr "No package manager available. Please install APT or XBPS."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1694
+msgid "Error: No package manager"
+msgstr "Fehler beim Laden von Paketen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1734
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1741
+msgid "{} package"
+msgid_plural "{} packages"
+msgstr[0] "{} Paket"
+msgstr[1] "{} Paket"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1737
+msgid "showing first"
+msgstr "showing first"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1792
+msgid "An error occurred."
+msgstr "Ein Fehler ist aufgetreten."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1863
+msgid "Loading packages..."
+msgstr "Pakete laden..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1879
+msgid "Your system is up to date."
+msgstr ""
+"Ihr System ist auf dem neuesten Stand. Keine Aktualisierungen verfügbar."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1886
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1902
+msgid "No installed packages found."
+msgstr "Keine Pakete gefunden in"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1900
+msgid "No packages found."
+msgstr "Keine Pakete gefunden in"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1913
+msgid "Failed to load category."
+msgstr "Fehler beim Laden von Paketen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1930
+msgid "Searching for"
+msgstr "Suche nach"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1949
+msgid "No results found for"
+msgstr "Keine Ergebnisse gefunden für"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1958
+msgid "Search failed."
+msgstr "Die Suche ist fehlgeschlagen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:1996
+msgid "Backend not available for this package."
+msgstr "Backend not available for this package."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2008
+msgid "Operation started"
+msgstr "Operation started"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2012
+msgid "Operation completed"
+msgstr "Operation completed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/main_window.py:2040
+msgid "No package manager available."
+msgstr "Keine Pakete verfügbar."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:30
+msgid "Authentication Required"
+msgstr "Authentifizierung erforderlich"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:68
+msgid ""
+"Administrator privileges are required.\n"
+"Enter root password:"
+msgstr ""
+"Administratorrechte sind erforderlich.\n"
+"Geben Sie das Root-Passwort ein:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:76
+msgid "⚠️ Caps Lock is ON"
+msgstr "⚠️ Caps Lock is ON"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:99
+msgid "Hide"
+msgstr "Verbergen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:99
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:101
+msgid "Show"
+msgstr "Anzeigen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/root_password_dialog.py:110
+msgid "Authenticate"
+msgstr "Authentifizieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:64
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:145
+msgid "System Update"
+msgstr "Systemaktualisierung"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:154
+msgid "{} package to update"
+msgid_plural "{} packages to update"
+msgstr[0] "{} Paket zu aktualisieren"
+msgstr[1] "{} Pakete zu aktualisieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:168
+msgid "The following packages will be updated to their latest versions:"
+msgstr "Die folgenden Pakete werden auf ihre neuesten Versionen aktualisiert:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:213
+msgid "Ready to update"
+msgstr "Bereit zum Aktualisieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:232
+msgid "Output:"
+msgstr "Ausgabe:"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:282
+msgid "Starting system update..."
+msgstr "Systemaktualisierung wird gestartet..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:287
+msgid "Requested package updates: {}"
+msgstr "Angeforderte Paketaktualisierungen: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:290
+msgid "Mode: update_all (single backend transaction)"
+msgstr "Modus: update_all (einzelne Backend-Transaktion)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:292
+msgid "Mode: individual updates (backend has no update_all)"
+msgstr "Modus: einzelne Updates (Backend hat kein update_all)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:300
+msgid "... and {} more packages"
+msgstr "... und {} weitere Pakete"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:315
+msgid "Queued operation '{}' (items ahead: {})"
+msgstr "Operation '{}' in Warteschlange (Elemente davor: {})"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:318
+msgid "Running update operation..."
+msgstr "Aktualisierungsvorgang wird ausgeführt..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:319
+msgid "Running operation '{}'..."
+msgstr "Operation '{}' wird ausgeführt..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:362
+msgid "Updating..."
+msgstr "Wird aktualisiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:390
+msgid "⚠️  Backend does not support update_all. Updating individually..."
+msgstr ""
+"⚠️  Das Backend unterstützt update_all nicht. Es wird einzeln "
+"aktualisiert..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:402
+msgid "Preparing update operation..."
+msgstr "Aktualisierungsvorgang wird vorbereitet..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:429
+msgid "Updating {}..."
+msgstr "Aktualisiere {}..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:431
+msgid "[{}/{}] Updating {} ({})"
+msgstr "[{}/{}] {} wird aktualisiert ({})"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:451
+msgid "✗ Failed to update {}"
+msgstr "✗ Aktualisierung von {} fehlgeschlagen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:454
+msgid "✓ Updated {}"
+msgstr "✓ {} aktualisiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:458
+msgid "✗ Failed to update {}: {}"
+msgstr "✗ Aktualisierung von {} fehlgeschlagen: {}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:470
+msgid "Update cancelled"
+msgstr "Aktualisierung abgebrochen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:472
+msgid "Update cancelled (while queued)"
+msgstr "Aktualisierung abgebrochen (in Warteschlange)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:474
+msgid "Update cancelled (during execution)"
+msgstr "Aktualisierung abgebrochen (während der Ausführung)"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:489
+msgid "Update completed successfully!"
+msgstr "Aktualisierung erfolgreich abgeschlossen!"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:493
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:511
+msgid "Summary: updated={}, failed={}, skipped={}"
+msgstr "Zusammenfassung: aktualisiert={}, fehlgeschlagen={}, übersprungen={}"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:500
+msgid "Done"
+msgstr "Fertig"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:503
+msgid "Update failed. Check output for details."
+msgstr "Aktualisierung fehlgeschlagen. Details in der Ausgabe prüfen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:507
+msgid "Update failed! Please check the output above."
+msgstr "Aktualisierung fehlgeschlagen! Bitte die obige Ausgabe prüfen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:518
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:470
+msgid "Retry"
+msgstr "Erneut versuchen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:534
+msgid "Cancellation requested for running operation..."
+msgstr "Abbruch der laufenden Operation angefordert..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/update_dialog.py:537
+msgid "Cancellation requested while queued..."
+msgstr ""
+"Abbruch angefordert, während die Operation in der Warteschlange ist..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/components.py:147
+msgid "Search"
+msgstr "Suchen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:49
+msgid "Preset Backups"
+msgstr "Preset Backups"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:73
+msgid "Preset Backup History"
+msgstr "Preset Backup History"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:81
+msgid "Select a backup to preview"
+msgstr "Select a backup to preview"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:102
+msgid "Search backups..."
+msgstr "Backups durchsuchen..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:111
+msgid "Select All"
+msgstr "Select All"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:120
+msgid "Select None"
+msgstr "Select None"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:133
+msgid "Presets in selected backup"
+msgstr "Presets in selected backup"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:171
+msgid "Restore Selected"
+msgstr "Auswahl installieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:237
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:243
+msgid "Added"
+msgstr "Added"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:238
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:244
+msgid "Removed"
+msgstr "Entfernen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:239
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:245
+msgid "Changed"
+msgstr "Changed"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:242
+msgid "Diff vs current"
+msgstr "Diff vs current"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:248
+msgid "Added labels"
+msgstr "Added labels"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:252
+msgid "Removed labels"
+msgstr "Entfernen"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:256
+msgid "Changed labels"
+msgstr "Changed labels"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:267
+msgid "No backup directory found"
+msgstr "No backup directory found"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:273
+msgid "No backups available"
+msgstr "Keine Pakete verfügbar."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:295
+msgid "backups found"
+msgstr "Keine Pakete gefunden in"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:330
+msgid "Warning: Backup schema mismatch"
+msgstr "Warning: Backup schema mismatch"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:332
+msgid "Selected"
+msgstr "Auswahl installieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:347
+msgid "Failed to read backup"
+msgstr "Fehler beim Laden von Paketen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:348
+msgid "Invalid backup file"
+msgstr "Invalid backup file"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:360
+msgid "No presets in this backup"
+msgstr "No presets in this backup"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:389
+msgid "Warning: Applying all"
+msgstr "Warning: Applying all"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:389
+msgid "presets will overwrite current ones."
+msgstr "presets will overwrite current ones."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:398
+msgid "Select at least one preset"
+msgstr "Select at least one preset"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:401
+msgid "Confirm Restore"
+msgstr "Confirm Restore"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:402
+msgid "Restore selected presets from this backup?"
+msgstr "Restore selected presets from this backup?"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:403
+msgid "Selected presets"
+msgstr "Selected presets"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/preset_backup_dialog.py:412
+msgid "Restore failed"
+msgstr "Die Suche ist fehlgeschlagen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:60
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:208
+msgid "Package"
+msgstr "Paket"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:114
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:212
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:234
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:235
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:237
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:144
+msgid "Description"
+msgstr "Beschreibung"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:215
+msgid "No description available"
+msgstr "Keine Beschreibung verfügbar"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:229
+msgid "Not Installed"
+msgstr "Nicht installiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:232
+msgid "Source"
+msgstr "Source"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:233
+msgid "Architecture"
+msgstr "Architecture"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:233
+msgid "all"
+msgstr "Alle"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:234
+msgid "Repository"
+msgstr "Repository"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:235
+msgid "License"
+msgstr "Lizenz"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:236
+msgid "Homepage"
+msgstr "Startseite"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:237
+msgid "Maintainer"
+msgstr "Maintainer"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:238
+msgid "Status"
+msgstr "Status"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:243
+msgid "Installed Size"
+msgstr "Installierte Größe"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:245
+msgid "Download Size"
+msgstr "Download-Größe"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:347
+msgid "Working..."
+msgstr "Wird ausgeführt..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:440
+msgid "updated"
+msgstr "aktualisiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:441
+msgid "removed"
+msgstr "entfernt"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:442
+msgid "installed"
+msgstr "installiert"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:447
+msgid "Successfully"
+msgstr "Erfolgreich"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:467
+msgid "Failed to"
+msgstr "Fehler beim"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:467
+msgid "Check permissions."
+msgstr "Überprüfen Sie die Berechtigungen."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/ui/package_details.py:507
+msgid "Unavailable"
+msgstr "Nicht verfügbar"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:927
+msgid "Searching for AppImage..."
+msgstr "Suche nach"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:952
+msgid "Downloading AppImage..."
+msgstr "Pakete laden..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1029
+msgid "Creating menu shortcut..."
+msgstr "Creating menu shortcut..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1035
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1024
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:857
+msgid "Installation complete"
+msgstr "Auswahl installieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1048
+msgid "Removing AppImage..."
+msgstr "Pakete laden..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/appimage_backend.py:1087
+msgid "Removed successfully"
+msgstr "Erfolgreich"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:997
+msgid "Preparing Flatpak installation..."
+msgstr "Preparing Flatpak installation..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1039
+msgid "Removing Flatpak application..."
+msgstr "Removing Flatpak application..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1050
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:899
+msgid "Removal complete"
+msgstr "Removal complete"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1066
+msgid "Updating Flatpak application..."
+msgstr "Updating Flatpak application..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1077
+msgid "Update complete"
+msgstr "Alle aktualisieren"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1094
+msgid "Starting update of all Flatpak applications..."
+msgstr "Starting update of all Flatpak applications..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1106
+msgid "Successfully updated all Flatpak applications"
+msgstr "Successfully updated all Flatpak applications"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1112
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/flatpak_backend.py:1119
+msgid "Failed to update all Flatpak applications"
+msgstr "Failed to update all Flatpak applications"
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:827
+msgid "Preparing APT installation..."
+msgstr "Preparing APT installation..."
+
+#: /repos/frs/projects/pep-void/software-center/pep_store/core/apt_backend.py:873
+msgid "Removing APT package..."
+msgstr "Pakete laden..."
+
+#~ msgid "Install Package Group"
+#~ msgstr "Paketgruppe installieren"
+
+#~ msgid "Install Group"
+#~ msgstr "Gruppe installieren"
+
+#~ msgid "Install a predefined package group"
+#~ msgstr "Paketgruppe installieren"
+
+#~ msgid "Select a group from the list"
+#~ msgstr "Select a group from the list"
+
+#~ msgid "Group"
+#~ msgstr "Group"
+
+#~ msgid "Select"
+#~ msgstr "Select"
+
+#~ msgid "Selected Group"
+#~ msgstr "Selected Group"
+
+#~ msgid "Running install operation..."
+#~ msgstr "Running install operation..."
+
+#~ msgid "Packages:"
+#~ msgstr "Paket"
+
+#~ msgid "Install Group ({})"
+#~ msgstr "Gruppe installieren"
+
+#~ msgid "Ready to install the selected group."
+#~ msgstr "Ready to install the selected group."
+
+#~ msgid "Installing..."
+#~ msgstr "Installation läuft..."
+
+#~ msgid "Preparing installation..."
+#~ msgstr "Preparing installation..."
+
+#~ msgid "Starting group installation..."
+#~ msgstr "Starting group installation..."
+
+#~ msgid "group"
+#~ msgstr "group"
+
+#~ msgid "Installation cancelled"
+#~ msgstr "Auswahl installieren"
+
+#~ msgid "Installation cancelled (while queued)"
+#~ msgstr "Installation cancelled (while queued)"
+
+#~ msgid "Installation cancelled (during execution)"
+#~ msgstr "Installation cancelled (during execution)"
+
+#~ msgid "✓ Group installed successfully"
+#~ msgstr "✓ Group installed successfully"
+
+#~ msgid "Install failed. Check output."
+#~ msgstr "Installation fehlgeschlagen. Überprüfen Sie die Berechtigungen."
+
+#~ msgid "Update available"
+#~ msgstr "Aktualisierung verfügbar"
+
+#~ msgid "Failed to build package cache. Please check logs."
+#~ msgstr "Fehler beim Erstellen des Paket-Cache. Überprüfe die Protokolle."
+
+#~ msgid "Software"
+#~ msgstr "Software"
+
+#~ msgid "You have no packages installed."
+#~ msgstr "Sie haben keine Pakete installiert."
+
+#~ msgid "Install Selected ({})"
+#~ msgid_plural "Install Selected ({})"
+#~ msgstr[0] "Auswahl installieren ({})"
+#~ msgstr[1] "Auswahl installieren ({})"
+
+#~ msgid "Installed {} package"
+#~ msgid_plural "Installed {} packages"
+#~ msgstr[0] "{} Paket installiert"
+#~ msgstr[1] "{} Paket installiert"
+
+#~ msgid "No package groups configured."
+#~ msgstr "Keine Paketgruppen konfiguriert."

@@ -1,0 +1,45 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Verify the reviewed removal list while APT holds its transaction lock."""
+
+import gettext
+import re
+import sys
+
+
+INSTANCE = re.compile(r"[a-z0-9][a-z0-9+.-]+:[a-z0-9][a-z0-9-]*")
+
+
+def matches_plan(lines, approved):
+    if not approved or any(not INSTANCE.fullmatch(name) for name in approved):
+        return False
+    if next(lines, "").strip() != "VERSION 3":
+        return False
+    for line in lines:
+        if not line.strip():
+            break
+    else:
+        return False
+    actual = set()
+    for line in lines:
+        fields = line.split()
+        if len(fields) != 9 or fields[-1] != "**REMOVE**":
+            return False
+        name, arch = fields[0], fields[2]
+        actual.add(f"{name.split(':', 1)[0]}:{arch}")
+    return actual == approved
+
+
+if __name__ == "__main__":
+    arguments = sys.argv[1:]
+    _ = str
+    if arguments and arguments[0].startswith("--language="):
+        language = arguments.pop(0).split("=", 1)[1]
+        if re.fullmatch(r"[a-z]{2}(?:_[A-Z]{2})?", language):
+            _ = gettext.translation(
+                "acoros_store", "/usr/lib/acoros-software-center/acoros_store/locale",
+                languages=[language], fallback=True,
+            ).gettext
+    if not matches_plan(iter(sys.stdin), set(arguments)):
+        print(_("The APT removal plan changed. Review it again before removing packages."), file=sys.stderr)
+        raise SystemExit(1)

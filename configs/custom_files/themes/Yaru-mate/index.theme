@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Yaru-mate
+Type=X-GNOME-Metatheme
+Comment=Ubuntu Yaru-mate theme
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Yaru-mate
+MetacityTheme=Yaru
+IconTheme=Yaru-mate
+CursorTheme=Yaru
+CursorSize=24
+X-Yaru-Dark=false
+X-Yaru-Accent-Name=mate
+X-Yaru-Accent-Color=#87a556
+X-Yaru-Accent-Color-Optimized=#637c32

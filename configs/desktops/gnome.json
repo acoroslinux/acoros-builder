@@ -12,11 +12,41 @@
     "excalibur"
   ],
   "packages": [
-    "gnome-core",
     "gdm3",
+    "gnome-session",
+    "gnome-shell",
+    "gnome-shell-extension-appindicator",
+    "gnome-control-center",
+    "gnome-shell-extension-desktop-icons-ng",
+    "nautilus",
+    "gnome-terminal",
+    "gnome-text-editor",
+    "gnome-calculator",
+    "gnome-disk-utility",
+    "gnome-keyring",
+    "libpam-gnome-keyring",
+    "evince",
+    "gvfs-backends",
+    "gvfs-fuse",
+    "librsvg2-common",
+    "orca",
     "network-manager-gnome",
     "gnome-classic",
     "xwayland"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/gnome-vendor-logos",
+      "destination": "usr/share/desktop-base/acoros-logos"
+    },
+    {
+      "source": "configs/assets/99_acoros-gnome.gschema.override",
+      "destination": "usr/share/glib-2.0/schemas/99_acoros-gnome.gschema.override"
+    },
+    {
+      "source": "configs/assets/99-acoros-cinnamon-wallpapers",
+      "destination": "etc/dpkg/dpkg.cfg.d/99-acoros-gnome-wallpapers"
+    }
   ],
   "distribution_overrides": {
     "debian-12": {

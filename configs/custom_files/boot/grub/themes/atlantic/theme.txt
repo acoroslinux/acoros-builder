@@ -1,0 +1,62 @@
+# AcorOS GRUB theme
+title-text: ""
+desktop-color: "#17171c"
+desktop-image: "azores-blue-hour.png"
+terminal-font: "Unifont Regular 16"
+
++ image {
+  file = "acoros-mark.png"
+  left = 5%
+  top = 6%
+  width = 64
+  height = 64
+}
+
++ label {
+  left = 18%
+  top = 10%
+  text = "AçorOS"
+  color = "#f1fffb"
+  font = "Unifont Regular 16"
+}
+
++ label {
+  left = 18%
+  top = 15%
+  text = "ATLANTIC EDITION"
+  color = "#d8aab1"
+  font = "Unifont Regular 16"
+}
+
++ boot_menu {
+  left = 8%
+  top = 30%
+  width = 50%
+  height = 58%
+  item_font = "Unifont Regular 16"
+  selected_item_font = "Unifont Regular 16"
+  item_color = "#d2e4e6"
+  selected_item_color = "#ffffff"
+  menu_pixmap_style = "menu_*.png"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 48
+  item_padding = 12
+  item_spacing = 5
+}
+
++ label {
+  left = 9%
+  top = 88%
+  text = "@TIMEOUT_NOTIFICATION_SHORT@"
+  color = "#d8d0d2"
+  font = "Unifont Regular 16"
+  id = "__timeout__"
+}
+
++ label {
+  left = 9%
+  top = 93%
+  text = "UP / DOWN  SELECT      ENTER  BOOT      E  EDIT      C  CONSOLE"
+  color = "#d8aab1"
+  font = "Unifont Regular 16"
+}

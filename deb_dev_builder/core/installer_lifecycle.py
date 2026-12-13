@@ -139,6 +139,20 @@ def prepare_target_script(runtime):
     return ("\n".join(lines) + "\n").encode()
 
 
+def snapshot_desktop_lines():
+    """Expose the Snapshot Manager only on installed Btrfs systems."""
+    template = rooted("usr/share/acoros/desktop/acoros-snapshot-manager.desktop")
+    launcher = rooted("usr/share/applications/acoros-snapshot-manager.desktop")
+    return [
+        f'if [ -f {template} ] && [ -x {rooted("usr/bin/snapper")} ] && '
+        '[ "$(chroot "$target" /usr/bin/stat -f -c %T /)" = btrfs ]; then',
+        f'    cp -- {template} {launcher}',
+        'else',
+        f'    rm -f -- {launcher}',
+        'fi',
+    ]
+
+
 def copied_target_layout_script(source_root, target, policy):
     """Restore source usr-merge aliases left as empty installer directories.
 

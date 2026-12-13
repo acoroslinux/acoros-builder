@@ -1,9 +1,10 @@
 {
   "source": "configs/custom_files",
+  "profile_only": ["debian-installer/gtk", "plymouth/asset-mappings"],
   "destinations": {
     "themes": "usr/share/themes",
     "icons": "usr/share/icons",
-    "backgrounds": "usr/share/backgrounds",
+    "backgrounds": "usr/share/backgrounds/atlantic",
     "dconf": "etc/dconf",
     "autostart": "etc/xdg/autostart",
     "applications": "usr/share/applications",
@@ -31,6 +32,6 @@
     "lib",
     "lib64"
   ],
-  "asset_mapping": "configs/assets/theme_mapping.json",
-  "assets_directory": "configs/assets"
+  "asset_mapping": "configs/custom_files/plymouth/asset-mappings/acoros.json",
+  "assets_directory": "configs/custom_files/usr/share/pixmaps"
 }

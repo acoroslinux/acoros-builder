@@ -1,0 +1,21 @@
+[org.gnome.desktop.interface]
+gtk-theme='Yaru-red-dark'
+icon-theme='Yaru-red-dark'
+color-scheme='prefer-dark'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/atlantic/acoros-yaru-dark-default.png'
+picture-uri-dark='file:///usr/share/backgrounds/atlantic/acoros-yaru-dark-default.png'
+picture-options='zoom'
+
+[org.gnome.mutter]
+center-new-windows=true
+
+[org.gnome.shell]
+enabled-extensions=['ding@rastersoft.com', 'ubuntu-appindicators@ubuntu.com']
+
+[org.gnome.shell.extensions.ding]
+show-home=false
+show-trash=false
+show-volumes=false
+show-network-volumes=false

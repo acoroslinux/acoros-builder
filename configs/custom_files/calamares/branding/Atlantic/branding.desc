@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: CC0-1.0
+---
+componentName: Atlantic
+
+strings:
+    productName:         "AçorOS"
+    shortProductName:    "AçorOS"
+    version:             "Debian and Devuan"
+    shortVersion:        "Debian and Devuan"
+    versionedName:       "AçorOS GNU/Linux"
+    shortVersionedName:  "AçorOS"
+    installLabel:        "Install AçorOS"
+    bootloaderEntryName: "AçorOS"
+    productUrl:          "https://codeberg.org/manuelr1/acoros-builder"
+    supportUrl:          "https://codeberg.org/manuelr1/acoros-builder/issues"
+    knownIssuesUrl:      "https://codeberg.org/manuelr1/acoros-builder/issues"
+    releaseNotesUrl:     "https://codeberg.org/manuelr1/acoros-builder"
+
+images:
+    productLogo:         "mark.svg"
+    productIcon:         "mark.svg"
+    productWelcome:      "welcome.svg"
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 920px,630px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+# Use Calamares' native Qt navigation and sidebar.  The native widgets are
+# compatible with the Debian Qt build and remain accessible on small screens.
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+    SidebarBackground: "#17171c"
+    SidebarText: "#B5C5DC"
+    SidebarTextCurrent: "#F5F8FF"
+    SidebarBackgroundCurrent: "#48272d"

@@ -64,7 +64,7 @@ def test_d_i_grub_hook_selects_theme_and_updates_installed_menu(tmp_path, regene
     entry, = grub_entries({}, runtime, regenerate=regenerate)
     subprocess.run(['sh', '-e'], input=entry.data, check=True, env={**os.environ, 'PATH': str(tools) + os.pathsep + os.environ['PATH'], 'EVENTS': str(tmp_path / 'events')})
     events = (tmp_path / 'events').read_text().splitlines()
-    assert events[0].endswith('plymouth-set-default-theme deb-dev-modern')
+    assert events[0].endswith('plymouth-set-default-theme atlantic')
     assert events[-1].endswith('update-grub')
     assert any('update-initramfs' in event for event in events) == regenerate
     assert Path(entry.name).name < '14zz-deb-dev-target-boot'

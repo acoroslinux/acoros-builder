@@ -13,7 +13,10 @@ import json
 from .path_utils import resolve_from_project
 from .runtime_config import load_runtime, live_user_settings, installer_storage_packages
 from .initrd_editor import Entry, archive_path, customize_initrd, unpack_initrd
-from .installer_lifecycle import target_header, rooted, identity_lines, live_cleanup_paths, copied_target_layout_script, target_sysfs_scope
+from .installer_lifecycle import (
+    target_header, rooted, identity_lines, live_cleanup_paths, copied_target_layout_script,
+    snapshot_desktop_lines, target_sysfs_scope,
+)
 from .installer_autologin import autologin_entries
 from .installer_crypto import select_early_unlock, validate_crypto_content, validate_keyfile_content
 from .installer_locale import locale_entries
@@ -147,6 +150,7 @@ def target_boot_hook(target, storage, packages, *, package_operations=True, rege
                       for part in re.split(r"([*?])", storage["initramfs_glob"]) if part)
     if identity is not None:
         lines.extend(identity_lines(identity))
+        lines.extend(snapshot_desktop_lines())
     if regenerate:
         lines.extend(select_early_unlock(storage))
         lines.extend([

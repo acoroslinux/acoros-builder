@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export PYTHONPATH="/usr/lib/acoros-software-center${PYTHONPATH:+:$PYTHONPATH}"
+exec /usr/bin/python3 -m acoros_store.update_agent "$@"

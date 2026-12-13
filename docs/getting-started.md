@@ -275,6 +275,13 @@ For example, an XFCE live ISO can be named
 Naming templates, labels and defaults live in `configs/build/artifact-naming.json`.
 Checksums and manifests use the resulting artifact name.
 
+The CLI saves terminal output and Python diagnostics in a separate
+`output/logs/build-*.log` file for each build. Entries include a UTC timestamp,
+severity, and the original output stream. The terminal highlights build phases
+in cyan, warnings in yellow, errors in red, and success messages in green.
+Set `NO_COLOR=1` to disable ANSI colors. The final summary shows the log path
+and the number of warning and error lines.
+
 ISO builds write to a temporary file beside the destination and replace the
 published ISO only after xorriso succeeds. Failed builds preserve the previous
 ISO, and existing open readers keep the previous file contents. To test a rebuilt

@@ -44,7 +44,7 @@
      y="5"
      ry="9" />
   <rect
-     style="fill:#009587;fill-opacity:1;stroke-width:2.85714;stroke-linecap:square"
+     style="fill:#004540;fill-opacity:1;stroke-width:2.85714;stroke-linecap:square"
      id="rect396"
      width="40"
      height="40"
@@ -61,6 +61,6 @@
      id="path1745" />
   <path
      id="path1040"
-     style="opacity:0.2;fill:#ffffff;stroke-width:8;stroke-linecap:square"
+     style="opacity:0.1;fill:#ffffff;stroke-width:8;stroke-linecap:square"
      d="M 13,4 C 8.01401,4 4,8.01401 4,13 v 1 C 4,9.01401 8.01401,5 13,5 h 22 c 4.985992,0 9,4.01401 9,9 V 13 C 44,8.01401 39.985992,4 35,4 Z" />
 </svg>

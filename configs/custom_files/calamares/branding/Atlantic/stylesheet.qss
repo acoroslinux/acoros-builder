@@ -1,0 +1,108 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Keep native widgets, focus handling and installer progress. This light
+ * content palette is deliberately independent of the live desktop theme.
+ */
+QWidget {
+    color: #2a252a;
+    background-color: #f6f3f4;
+    selection-background-color: #f5dadd;
+    selection-color: #2a2024;
+}
+QWidget#sidebarApp, #sidebarApp QWidget, #logoApp {
+    background-color: #17171c;
+    color: #e5d7d9;
+    border: none;
+}
+#sidebarApp QAbstractItemView {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+#sidebarApp QPushButton {
+    color: #e5d7d9;
+    background-color: transparent;
+    border: 1px solid transparent;
+    min-width: 0;
+    padding: 6px;
+}
+#sidebarApp QPushButton:hover, #sidebarApp QPushButton:focus {
+    background-color: #48272d;
+    border-color: #9a5962;
+}
+QLabel { background-color: transparent; }
+QPushButton {
+    min-height: 24px;
+    min-width: 70px;
+    padding: 5px 14px;
+    border: 1px solid #d8cfd1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #2a252a;
+}
+QPushButton:hover { background-color: #f8e9eb; border-color: #d87682; }
+QPushButton:pressed { background-color: #f1dadd; }
+QPushButton:focus { border: 2px solid #bd3444; padding: 4px 13px; }
+QPushButton#view-button-next {
+    color: #ffffff;
+    background-color: #a82f3d;
+    border-color: #a82f3d;
+    font-weight: bold;
+}
+QPushButton#view-button-next:hover { background-color: #882633; }
+QPushButton#view-button-next:focus { border-color: #4a222a; }
+QPushButton:disabled, QPushButton#view-button-next:disabled {
+    color: #8c99aa;
+    background-color: #eee7e8;
+    border-color: #d8cfd1;
+}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTextEdit, QPlainTextEdit {
+    min-height: 24px;
+    padding: 5px 8px;
+    border: 1px solid #d8cfd1;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #2a252a;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus,
+QTextEdit:focus, QPlainTextEdit:focus { border-color: #bd3444; }
+QComboBox QAbstractItemView, QAbstractItemView {
+    background-color: #ffffff;
+    color: #2a252a;
+    alternate-background-color: #f7f1f2;
+    selection-background-color: #f5dadd;
+    selection-color: #2a2024;
+    border: 1px solid #ddd3d5;
+}
+QHeaderView::section {
+    background-color: #eee7e8;
+    color: #2a252a;
+    padding: 6px;
+    border: none;
+    border-bottom: 1px solid #ddd3d5;
+}
+QGroupBox {
+    border: 1px solid #ddd3d5;
+    border-radius: 7px;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+QGroupBox::title { subcontrol-origin: margin; left: 12px; padding: 0 5px; }
+QProgressBar {
+    min-height: 18px;
+    background-color: #eee7e8;
+    color: #2a2024;
+    border: 1px solid #d8cfd1;
+    border-radius: 5px;
+    text-align: center;
+}
+QProgressBar::chunk {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #67c6e0, stop:1 #f08b96);
+    border-radius: 4px;
+}
+QToolTip {
+    background-color: #242025;
+    color: #fff8f8;
+    border: 1px solid #9a5962;
+    padding: 6px;
+}

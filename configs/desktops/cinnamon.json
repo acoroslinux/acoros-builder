@@ -2,5 +2,39 @@
   "desktop": "cinnamon",
   "display_manager": "lightdm",
   "session_type": "x11",
-  "packages": ["cinnamon-desktop-environment", "lightdm"]
+  "packages": [
+    "cinnamon",
+    "cinnamon-l10n",
+    "nemo",
+    "lightdm",
+    "lightdm-gtk-greeter",
+    "gnome-terminal",
+    "gnome-screenshot",
+    "gnome-keyring",
+    "libpam-gnome-keyring",
+    "librsvg2-common",
+    "blueman",
+    "libxapp-gtk3-module",
+    "metacity-common",
+    "xapp-sn-watcher",
+    "xdg-desktop-portal-xapp"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/99_acoros-cinnamon.gschema.override",
+      "destination": "usr/share/glib-2.0/schemas/99_acoros-cinnamon.gschema.override"
+    },
+    {
+      "source": "configs/assets/99-acoros-cinnamon-wallpapers",
+      "destination": "etc/dpkg/dpkg.cfg.d/99-acoros-cinnamon-wallpapers"
+    }
+  ],
+  "distribution_overrides": {
+    "debian-12": {
+      "exclude_packages": ["xapp-sn-watcher", "xdg-desktop-portal-xapp"]
+    },
+    "devuan-5": {
+      "exclude_packages": ["xapp-sn-watcher", "xdg-desktop-portal-xapp"]
+    }
+  }
 }

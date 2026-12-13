@@ -3,10 +3,26 @@
   "display_manager": "lightdm",
   "session_type": "x11",
   "packages": [
-    "mate-desktop-environment",
+    "mate-desktop-environment-core",
     "lightdm",
+    "lightdm-gtk-greeter",
+    "mate-notification-daemon",
     "mate-power-manager",
     "mate-screensaver",
-    "mate-media"
+    "mate-media",
+    "engrampa",
+    "eom",
+    "pluma",
+    "librsvg2-common"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/99_acoros-mate.gschema.override",
+      "destination": "usr/share/glib-2.0/schemas/99_acoros-mate.gschema.override"
+    },
+    {
+      "source": "configs/assets/99-acoros-mate-wallpapers",
+      "destination": "etc/dpkg/dpkg.cfg.d/99-acoros-mate-wallpapers"
+    }
   ]
 }

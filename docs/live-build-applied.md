@@ -41,9 +41,10 @@ build's staging directory. Processing proceeds as follows:
 still receives its required preseed and offline-installation/cleanup hooks.
 They are no longer simply appended as another compressed archive.
 
-The default policy now enables the GTK-only overlay in
-`configs/debian-installer/includes/gtk`. It installs the DebDevModern GTK2
-theme and native PNG banners. The text frontend retains its original theme.
+The default policy enables GTK-only overlays from
+`configs/debian-installer/includes/gtk` and `configs/custom_files/debian-installer/gtk`.
+Together they install the AçorOS Atlantic GTK2 theme and the branded PNG
+banners. The text frontend retains its original theme.
 
 Example override, after creating the referenced source trees:
 
@@ -59,7 +60,7 @@ Example override, after creating the referenced source trees:
         ],
         "remove": [],
         "patches": [
-          {"path": "etc/gtk-2.0/gtkrc", "search": "DebDevModern", "replace": "dark", "count": 1, "frontends": ["gtk"]}
+          {"path": "etc/gtk-2.0/gtkrc", "search": "AcorOS-Atlantic", "replace": "dark", "count": 1, "frontends": ["gtk"]}
         ],
         "compression_level": 9
       }

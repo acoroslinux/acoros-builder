@@ -1,0 +1,18 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Rebuild system icon caches in the package-managed theme directory."""
+
+import json
+import os
+import sys
+
+if __name__ == "__main__":
+    if os.geteuid() != 0 or len(sys.argv) != 1:
+        raise SystemExit(2)
+    sys.path.insert(0, "/usr/lib/acoros-software-center")
+    from acoros_store.icon_cache import SYSTEM_ROOT, cache_utility, rebuild_icon_caches
+
+    utility = cache_utility()
+    if utility is None:
+        raise SystemExit(1)
+    print(json.dumps(rebuild_icon_caches(utility, (SYSTEM_ROOT,))))

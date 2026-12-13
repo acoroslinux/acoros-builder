@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=AçorOS Atlantic
+Description=AçorOS Atlantic login screen
+Author=AçorOS
+Type=sddm-theme
+Version=1.0
+Screenshot=preview.png
+MainScript=Atlantic.qml
+ConfigFile=theme.conf
+Theme-Id=acoros
+Theme-API=2.0

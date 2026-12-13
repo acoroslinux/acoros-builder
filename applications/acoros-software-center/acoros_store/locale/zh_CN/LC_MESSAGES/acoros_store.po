@@ -1,0 +1,2545 @@
+# AçorOS desktop applications translations (zh_CN).
+# Licensed under GPL-3.0-or-later.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AçorOS desktop applications\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 12:36-0100\n"
+"PO-Revision-Date: 2026-12-10 19:56+0000\n"
+"Last-Translator: AçorOS project\n"
+"Language-Team: AçorOS project\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: applications/acoros-software-center/acoros_store/app.py:57
+msgid "All"
+msgstr "全部"
+
+#: applications/acoros-software-center/acoros_store/app.py:57
+#: applications/acoros-software-center/acoros_store/app.py:118
+#: applications/acoros-software-center/acoros_store/app.py:593
+#: applications/acoros-software-center/acoros_store/app.py:1014
+#: applications/acoros-software-center/acoros_store/catalog.py:264
+msgid "Installed"
+msgstr "已安装"
+
+#: applications/acoros-software-center/acoros_store/app.py:57
+#: applications/acoros-software-center/acoros_store/app.py:265
+msgid "Updates"
+msgstr "更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:57
+#: applications/acoros-software-center/acoros_store/app.py:120
+#: applications/acoros-software-center/acoros_store/app.py:598
+#: applications/acoros-software-center/acoros_store/app.py:648
+#: applications/acoros-software-center/acoros_store/app.py:655
+#: applications/acoros-software-center/acoros_store/app.py:689
+#: applications/acoros-software-center/acoros_store/catalog.py:267
+msgid "Flatpak"
+msgstr "Flatpak (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:57
+msgid "Internet"
+msgstr "互联网"
+
+#: applications/acoros-software-center/acoros_store/app.py:57
+msgid "Office"
+msgstr "办公"
+
+#: applications/acoros-software-center/acoros_store/app.py:58
+msgid "Graphics"
+msgstr "图形"
+
+#: applications/acoros-software-center/acoros_store/app.py:58
+msgid "Multimedia"
+msgstr "多媒体"
+
+#: applications/acoros-software-center/acoros_store/app.py:58
+msgid "Games"
+msgstr "游戏"
+
+#: applications/acoros-software-center/acoros_store/app.py:58
+msgid "Development"
+msgstr "开发"
+
+#: applications/acoros-software-center/acoros_store/app.py:58
+msgid "System"
+msgstr "系统"
+
+#: applications/acoros-software-center/acoros_store/app.py:58
+msgid "Utilities"
+msgstr "实用工具"
+
+#: applications/acoros-software-center/acoros_store/app.py:118
+#: applications/acoros-software-center/acoros_store/app.py:593
+#: applications/acoros-software-center/acoros_store/catalog.py:264
+msgid "Update available"
+msgstr "有可用更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:118
+#: applications/acoros-software-center/acoros_store/app.py:286
+#: applications/acoros-software-center/acoros_store/app.py:600
+#: applications/acoros-software-center/acoros_store/app.py:654
+#: applications/acoros-software-center/acoros_store/app.py:1013
+#: applications/acoros-software-center/acoros_store/catalog.py:264
+msgid "Available"
+msgstr "可用"
+
+#: applications/acoros-software-center/acoros_store/app.py:120
+#: applications/acoros-software-center/acoros_store/app.py:689
+#: applications/acoros-software-center/acoros_store/catalog.py:267
+msgid "APT"
+msgstr "APT (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:182
+msgid "Settings"
+msgstr "设置"
+
+#: applications/acoros-software-center/acoros_store/app.py:183
+#: applications/acoros-software-center/acoros_store/app.py:302
+msgid "Manage software sources"
+msgstr "管理软件源"
+
+#: applications/acoros-software-center/acoros_store/app.py:187
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:31
+msgid "Snapshot Manager"
+msgstr "快照管理器"
+
+#: applications/acoros-software-center/acoros_store/app.py:190
+msgid "File"
+msgstr "文件"
+
+#: applications/acoros-software-center/acoros_store/app.py:191
+msgid "Refresh catalog"
+msgstr "刷新目录"
+
+#: applications/acoros-software-center/acoros_store/app.py:192
+msgid "Quit"
+msgstr "退出"
+
+#: applications/acoros-software-center/acoros_store/app.py:194
+msgid "Edit"
+msgstr "编辑"
+
+#: applications/acoros-software-center/acoros_store/app.py:195
+msgid "Focus search"
+msgstr "焦点搜索"
+
+#: applications/acoros-software-center/acoros_store/app.py:197
+#: applications/acoros-software-center/acoros_store/app.py:431
+msgid "Package"
+msgstr "软件包"
+
+#: applications/acoros-software-center/acoros_store/app.py:198
+#: applications/acoros-software-center/acoros_store/welcome.py:123
+msgid "Check for updates"
+msgstr "检查更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:199
+#: applications/acoros-software-center/acoros_store/app.py:413
+msgid "Update system"
+msgstr "更新系统"
+
+#: applications/acoros-software-center/acoros_store/app.py:200
+msgid "Install or remove selected package"
+msgstr "安装或删除选中的软件包"
+
+#: applications/acoros-software-center/acoros_store/app.py:202
+msgid "Configuration"
+msgstr "配置"
+
+#: applications/acoros-software-center/acoros_store/app.py:203
+msgid "Help"
+msgstr "帮助"
+
+#: applications/acoros-software-center/acoros_store/app.py:204
+#: applications/acoros-software-center/acoros_store/app.py:213
+msgid "About AçorOS Software Center"
+msgstr "关于 AçorOS 软件中心"
+
+#: applications/acoros-software-center/acoros_store/app.py:214
+#: applications/acoros-software-center/acoros_store/app.py:247
+#: applications/acoros-software-center/acoros_store/app.py:981
+msgid "Close"
+msgstr "关闭"
+
+#: applications/acoros-software-center/acoros_store/app.py:220
+#: applications/acoros-software-center/acoros_store/app.py:395
+#: applications/acoros-software-center/acoros_store/app.py:1605
+#: applications/acoros-software-center/acoros_store/app.py:1652
+#: applications/acoros-software-center/share/applications/acoros-software-center.desktop:4
+msgid "AçorOS Software Center"
+msgstr "AçorOS 软件中心"
+
+#: applications/acoros-software-center/acoros_store/app.py:221
+msgid "Browse and manage software from APT and Flatpak sources."
+msgstr "从APT和Flatpak来源浏览并管理软件."
+
+#: applications/acoros-software-center/acoros_store/app.py:222
+msgid "Part of the AçorOS desktop."
+msgstr "AçorOS台式计算机的一部分."
+
+#: applications/acoros-software-center/acoros_store/app.py:226
+msgid "Software operation"
+msgstr "软件操作"
+
+#: applications/acoros-software-center/acoros_store/app.py:239
+msgid "No operation is running."
+msgstr "没有运行操作 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:246
+msgid "Copy log"
+msgstr "复制日志"
+
+#: applications/acoros-software-center/acoros_store/app.py:249
+#: applications/acoros-software-center/acoros_store/app.py:339
+#: applications/acoros-software-center/acoros_store/link_viewer.py:103
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:44
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:27
+#: applications/acoros-software-center/acoros_store/system_tools.py:87
+#: applications/acoros-software-center/acoros_store/welcome.py:79
+msgid "Cancel"
+msgstr "取消"
+
+#: applications/acoros-software-center/acoros_store/app.py:252
+#: applications/acoros-software-center/acoros_store/app.py:1452
+msgid "Accept"
+msgstr "确认"
+
+#: applications/acoros-software-center/acoros_store/app.py:258
+#: applications/acoros-software-center/acoros_store/app.py:261
+msgid "Software Center settings"
+msgstr "软件中心设置"
+
+#: applications/acoros-software-center/acoros_store/app.py:267
+msgid "Check for updates when the Software Center opens"
+msgstr "检查软件中心打开时的更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:274
+msgid ""
+"When enabled, AçorOS refreshes configured APT and Flatpak sources at "
+"startup."
+msgstr "启用后, AçorOS 刷新配置了 APT 和 Flatpak 启动时的源 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:279
+msgid "Software sources"
+msgstr "软件源"
+
+#: applications/acoros-software-center/acoros_store/app.py:280
+#: applications/acoros-software-center/acoros_store/app.py:350
+msgid "APT repositories"
+msgstr "APT 软件源"
+
+#: applications/acoros-software-center/acoros_store/app.py:281
+msgid "System package sources configured for this installation."
+msgstr "为此安装配置的系统包源 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:283
+msgid "Flatpak applications"
+msgstr "Flatpak 应用"
+
+#: applications/acoros-software-center/acoros_store/app.py:286
+msgid "Preview"
+msgstr "预览"
+
+#: applications/acoros-software-center/acoros_store/app.py:286
+msgid "Not installed"
+msgstr "未安装"
+
+#: applications/acoros-software-center/acoros_store/app.py:290
+msgid "Include Flatpak applications in general results"
+msgstr "将Flatpak项应用纳入一般结果"
+
+#: applications/acoros-software-center/acoros_store/app.py:297
+msgid ""
+"Flatpak sources are managed by the system. The dedicated Flatpak category "
+"remains available."
+msgstr "Flatpak个来源由该系统管理,还有Flatpak个专用类别。"
+
+#: applications/acoros-software-center/acoros_store/app.py:308
+msgid "Appearance"
+msgstr "外观"
+
+#: applications/acoros-software-center/acoros_store/app.py:310
+msgid ""
+"The Software Center follows the desktop theme and color scheme "
+"automatically."
+msgstr "软件中心自动遵循桌面主题和颜色方案."
+
+#: applications/acoros-software-center/acoros_store/app.py:315
+#: applications/acoros-software-center/acoros_store/app.py:378
+msgid "Done"
+msgstr "完成"
+
+#: applications/acoros-software-center/acoros_store/app.py:320
+msgid "Select an OpenPGP public key"
+msgstr "选择一个 OpenPGP 公用密钥"
+
+#: applications/acoros-software-center/acoros_store/app.py:322
+msgid "APT repository editor"
+msgstr "APT 存储器编辑器"
+
+#: applications/acoros-software-center/acoros_store/app.py:327
+msgid "File name, for example example.sources"
+msgstr "例如,文件名称。 sources"
+
+#: applications/acoros-software-center/acoros_store/app.py:328
+msgid "Repository URL"
+msgstr "仓库 URL"
+
+#: applications/acoros-software-center/acoros_store/app.py:329
+msgid "Suite, for example trixie"
+msgstr "发行版代号，例如 trixie"
+
+#: applications/acoros-software-center/acoros_store/app.py:330
+msgid "Components, for example main"
+msgstr "构成部分,例如主要部分"
+
+#: applications/acoros-software-center/acoros_store/app.py:331
+msgid "Path to the repository signing key"
+msgstr "寄存器签名密钥路径"
+
+#: applications/acoros-software-center/acoros_store/app.py:334
+msgid "APT source file contents"
+msgstr "APT 源文件内容"
+
+#: applications/acoros-software-center/acoros_store/app.py:335
+msgid "Use Signed-By to associate a signing key with this repository."
+msgstr "使用 Signed-By 将签名密钥与此软件源关联。"
+
+#: applications/acoros-software-center/acoros_store/app.py:340
+#: applications/acoros-software-center/acoros_store/link_viewer.py:103
+msgid "Save"
+msgstr "保存"
+
+#: applications/acoros-software-center/acoros_store/app.py:342
+#: applications/acoros-software-center/acoros_store/app.py:345
+msgid "Software Sources"
+msgstr "软件源"
+
+#: applications/acoros-software-center/acoros_store/app.py:352
+msgid "Add repository"
+msgstr "添加仓库"
+
+#: applications/acoros-software-center/acoros_store/app.py:354
+msgid "Reading configured APT sources…"
+msgstr "正在读取已配置的 APT 来源…"
+
+#: applications/acoros-software-center/acoros_store/app.py:357
+msgid "Import GPG key"
+msgstr "导入 GPG 密钥"
+
+#: applications/acoros-software-center/acoros_store/app.py:360
+msgid "Copy key path"
+msgstr "复制密钥路径"
+
+#: applications/acoros-software-center/acoros_store/app.py:366
+msgid "Flatpak repositories"
+msgstr "Flatpak 软件源"
+
+#: applications/acoros-software-center/acoros_store/app.py:369
+#: applications/acoros-software-center/acoros_store/app.py:1133
+msgid "Unavailable in preview"
+msgstr "预览中无法获取"
+
+#: applications/acoros-software-center/acoros_store/app.py:369
+#: applications/acoros-software-center/acoros_store/app.py:1162
+msgid "Set up Flathub"
+msgstr "设置Flathub"
+
+#: applications/acoros-software-center/acoros_store/app.py:369
+#: applications/acoros-software-center/acoros_store/app.py:1186
+msgid "Add Flathub"
+msgstr "添加 Flathub"
+
+#: applications/acoros-software-center/acoros_store/app.py:374
+msgid "Open this page to load configured remotes."
+msgstr "打开此页面以加载已配置的软件源。"
+
+#: applications/acoros-software-center/acoros_store/app.py:396
+msgid "Browse, install, and update software from configured package sources."
+msgstr "浏览、安装和从配置的软件包源更新软件。"
+
+#: applications/acoros-software-center/acoros_store/app.py:404
+#: applications/acoros-software-center/acoros_store/app.py:405
+msgid "Search packages"
+msgstr "搜索软件包"
+
+#: applications/acoros-software-center/acoros_store/app.py:410
+msgid "Refresh"
+msgstr "刷新"
+
+#: applications/acoros-software-center/acoros_store/app.py:412
+msgid "Check updates"
+msgstr "检查更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:416
+msgid "Operation log"
+msgstr "操作日志"
+
+#: applications/acoros-software-center/acoros_store/app.py:431
+msgid "Version"
+msgstr "版本"
+
+#: applications/acoros-software-center/acoros_store/app.py:431
+msgid "State"
+msgstr "状态"
+
+#: applications/acoros-software-center/acoros_store/app.py:431
+msgid "Summary"
+msgstr "摘要"
+
+#: applications/acoros-software-center/acoros_store/app.py:431
+msgid "Source"
+msgstr "来源"
+
+#: applications/acoros-software-center/acoros_store/app.py:431
+msgid "Category"
+msgstr "类别"
+
+#: applications/acoros-software-center/acoros_store/app.py:446
+#: applications/acoros-software-center/acoros_store/system_tools.py:102
+msgid "Browse"
+msgstr "浏览"
+
+#: applications/acoros-software-center/acoros_store/app.py:450
+msgid "Package category"
+msgstr "软件包类别"
+
+#: applications/acoros-software-center/acoros_store/app.py:458
+msgid "Available updates"
+msgstr "现有更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:463
+#: applications/acoros-software-center/acoros_store/app.py:464
+msgid "Manage Flatpak repositories"
+msgstr "管理Flatpak 个储存库"
+
+#: applications/acoros-software-center/acoros_store/app.py:468
+msgid "Loading packages…"
+msgstr "正在装入软件包…"
+
+#: applications/acoros-software-center/acoros_store/app.py:470
+msgid "Try loading again"
+msgstr "再次尝试加载"
+
+#: applications/acoros-software-center/acoros_store/app.py:480
+#: applications/acoros-software-center/acoros_store/app.py:873
+#: applications/acoros-software-center/acoros_store/app.py:892
+msgid "Install"
+msgstr "安装"
+
+#: applications/acoros-software-center/acoros_store/app.py:486
+msgid "Clear selection"
+msgstr "清除选择"
+
+#: applications/acoros-software-center/acoros_store/app.py:489
+#: applications/acoros-software-center/acoros_store/app.py:983
+msgid "Install selected"
+msgstr "安装所选软件"
+
+#: applications/acoros-software-center/acoros_store/app.py:493
+msgid "Remove selected"
+msgstr "移除所选软件"
+
+#: applications/acoros-software-center/acoros_store/app.py:497
+msgid "Loading the local package catalog…"
+msgstr "正在装入本地软件包目录…"
+
+#: applications/acoros-software-center/acoros_store/app.py:503
+msgid "Checking for available updates…"
+msgstr "正在检查可用的更新…"
+
+#: applications/acoros-software-center/acoros_store/app.py:521
+#, python-brace-format
+msgid "{name} was not found in the configured APT repositories."
+msgstr "在配置的APT个储存库中没有发现{name}个."
+
+#: applications/acoros-software-center/acoros_store/app.py:525
+#: applications/acoros-software-center/acoros_store/app.py:1590
+#, python-brace-format
+msgid "Indexed {count} packages from the current APT lists."
+msgstr "从目前的APT名单中索引了{count}包."
+
+#: applications/acoros-software-center/acoros_store/app.py:527
+msgid "Preview mode · sample data only · package operations are disabled."
+msgstr "预览模式 ^ 样本数据仅 ^ 包操作被禁用 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:529
+msgid "Using the saved local package catalog."
+msgstr "使用已保存的本地软件包目录 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:535
+#, python-brace-format
+msgid "Could not load the package catalog: {error}"
+msgstr "无法装入软件包目录 : {error}"
+
+#: applications/acoros-software-center/acoros_store/app.py:573
+#, python-brace-format
+msgid "Could not save preferences: {error}"
+msgstr "无法保存首选项: {error}"
+
+#: applications/acoros-software-center/acoros_store/app.py:585
+#, python-brace-format
+msgid "Updates ({count})"
+msgstr "最新情况({count})"
+
+#: applications/acoros-software-center/acoros_store/app.py:603
+#, python-brace-format
+msgid "Select {name} for installation"
+msgstr "选择安装的{name}"
+
+#: applications/acoros-software-center/acoros_store/app.py:603
+#, python-brace-format
+msgid "Select {name} for removal"
+msgstr "选择要删除的{name}"
+
+#: applications/acoros-software-center/acoros_store/app.py:609
+msgid "No short description is available."
+msgstr "没有简短的描述。"
+
+#: applications/acoros-software-center/acoros_store/app.py:611
+#, python-brace-format
+msgid "Version {version}"
+msgstr "版本{version} (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:619
+msgid "No updates match your search."
+msgstr "没有匹配搜索的更新 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:621
+msgid "Use Check updates to see what is available."
+msgstr "使用“ 检查” 更新查看可用的内容 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:623
+#: applications/acoros-software-center/acoros_store/app.py:1520
+msgid "No updates are available."
+msgstr "没有最新资料。"
+
+#: applications/acoros-software-center/acoros_store/app.py:666
+#, python-brace-format
+msgid "To install: {count}"
+msgstr "待安装：{count}"
+
+#: applications/acoros-software-center/acoros_store/app.py:668
+#, python-brace-format
+msgid "To remove: {count}"
+msgstr "待移除：{count}"
+
+#: applications/acoros-software-center/acoros_store/app.py:686
+#: applications/acoros-software-center/acoros_store/app.py:731
+#: applications/acoros-software-center/acoros_store/app.py:1076
+msgid "Wait for the current software operation to finish."
+msgstr "等待当前软件操作完成."
+
+#: applications/acoros-software-center/acoros_store/app.py:692
+#: applications/acoros-software-center/acoros_store/app.py:1081
+msgid "Install selected packages?"
+msgstr "安装选中的软件包 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:693
+#, python-brace-format
+msgid ""
+"Install these packages and their required dependencies?\n"
+"\n"
+"{packages}"
+msgstr ""
+"安装这些软件包及其所需的依赖性 ?\n"
+"\n"
+"{packages} (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:703
+msgid "Installing selected packages…"
+msgstr "正在安装选中的软件包…"
+
+#: applications/acoros-software-center/acoros_store/app.py:719
+#, python-brace-format
+msgid ""
+"{installed} of {total} selected packages are installed. See the log for "
+"details."
+msgstr "已安装所选 {total} 个软件包中的 {installed} 个。详情请查看日志。"
+
+#: applications/acoros-software-center/acoros_store/app.py:722
+msgid "All selected packages are installed."
+msgstr "所有选中的软件包已安装 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:738
+msgid "Checking what will be removed…"
+msgstr "正在检查将删除什么…"
+
+#: applications/acoros-software-center/acoros_store/app.py:748
+msgid "Removal review closed."
+msgstr "清除审查结束。"
+
+#: applications/acoros-software-center/acoros_store/app.py:757
+msgid "Selected APT packages"
+msgstr "已选 APT 软件包"
+
+#: applications/acoros-software-center/acoros_store/app.py:759
+msgid "Additional APT removals"
+msgstr "还将移除的 APT 软件包"
+
+#: applications/acoros-software-center/acoros_store/app.py:760
+msgid "APT package configuration files are kept."
+msgstr "APT 软件包的配置文件会保留。"
+
+#: applications/acoros-software-center/acoros_store/app.py:762
+msgid "Flatpak application data is kept."
+msgstr "Flatpak 应用数据会保留。"
+
+#: applications/acoros-software-center/acoros_store/app.py:764
+msgid "Personal Flatpaks to remove"
+msgstr "将移除的个人 Flatpak"
+
+#: applications/acoros-software-center/acoros_store/app.py:764
+msgid "System Flatpaks to remove"
+msgstr "将移除的系统 Flatpak"
+
+#: applications/acoros-software-center/acoros_store/app.py:767
+msgid "Waiting for removal confirmation."
+msgstr "等待清除确认。"
+
+#: applications/acoros-software-center/acoros_store/app.py:769
+msgid "Remove the listed packages?"
+msgstr "移除列出的软件包？"
+
+#: applications/acoros-software-center/acoros_store/app.py:770
+#: applications/acoros-software-center/acoros_store/app.py:873
+#: applications/acoros-software-center/acoros_store/app.py:1209
+msgid "Remove"
+msgstr "移除"
+
+#: applications/acoros-software-center/acoros_store/app.py:779
+msgid "Removing selected packages…"
+msgstr "删除选中的软件包…"
+
+#: applications/acoros-software-center/acoros_store/app.py:797
+#, python-brace-format
+msgid "{removed} of {total} selections were removed. See the log for details."
+msgstr "{removed}的{total}选取被删除,详情请参见日志."
+
+#: applications/acoros-software-center/acoros_store/app.py:800
+msgid "All reviewed packages were removed."
+msgstr "所有审查的软件包被取出。"
+
+#: applications/acoros-software-center/acoros_store/app.py:806
+#, python-brace-format
+msgid "Could not load packages: {error}"
+msgstr "无法装入包 : {error}"
+
+#: applications/acoros-software-center/acoros_store/app.py:865
+msgid ""
+"Package details are no longer available. Refresh the catalog and try again."
+msgstr "软件包细节不再可用。 刷新目录并再次尝试 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:869
+msgid "No description is available."
+msgstr "没有说明。"
+
+#: applications/acoros-software-center/acoros_store/app.py:873
+#: applications/acoros-software-center/acoros_store/app.py:892
+msgid "Update"
+msgstr "更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:894
+#, python-brace-format
+msgid "{action} package?"
+msgstr "{action}包裹吗?"
+
+#: applications/acoros-software-center/acoros_store/app.py:895
+#, python-brace-format
+msgid "{action} {name} using {backend}?"
+msgstr "{action} {name} 使用{backend}吗?"
+
+#: applications/acoros-software-center/acoros_store/app.py:903
+msgid "Update system?"
+msgstr "更新系统?"
+
+#: applications/acoros-software-center/acoros_store/app.py:904
+msgid "Install available APT and Flatpak updates now?"
+msgstr "现在安装可用的APT和Flatpak更新?"
+
+#: applications/acoros-software-center/acoros_store/app.py:919
+msgid "Installing"
+msgstr "安装"
+
+#: applications/acoros-software-center/acoros_store/app.py:919
+msgid "Updating"
+msgstr "更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:921
+#, python-brace-format
+msgid "{action} {name} via {backend}…"
+msgstr "{action} {name}通过{backend}…"
+
+#: applications/acoros-software-center/acoros_store/app.py:932
+#, python-brace-format
+msgid "Before installing {name}"
+msgstr "安装前 {name}"
+
+#: applications/acoros-software-center/acoros_store/app.py:933
+#, python-brace-format
+msgid "Before updating {name}"
+msgstr "在更新{name}之前"
+
+#: applications/acoros-software-center/acoros_store/app.py:945
+#, python-brace-format
+msgid "The {backend} operation failed for {name}."
+msgstr "{backend}行动以{name}失败."
+
+#: applications/acoros-software-center/acoros_store/app.py:956
+#: applications/acoros-software-center/acoros_store/system_tools.py:266
+msgid "Multimedia codecs"
+msgstr "多媒体编解码器"
+
+#: applications/acoros-software-center/acoros_store/app.py:957
+#: applications/acoros-software-center/acoros_store/system_tools.py:267
+msgid "Archive tools"
+msgstr "归档工具"
+
+#: applications/acoros-software-center/acoros_store/app.py:958
+#: applications/acoros-software-center/acoros_store/system_tools.py:268
+msgid "Drivers and firmware"
+msgstr "驱动程序和固件"
+
+#: applications/acoros-software-center/acoros_store/app.py:961
+msgid "Add audio and video format support with FFmpeg and GStreamer."
+msgstr "与FFmpeg和GStreamer一起添加音频和视频格式支持."
+
+#: applications/acoros-software-center/acoros_store/app.py:962
+msgid "Add tools for ZIP, 7z, RAR extraction, XZ, and Zstandard."
+msgstr "为 ZIP, 7z, RAR 提取, XZ,和 Zstand 添加工具."
+
+#: applications/acoros-software-center/acoros_store/app.py:963
+msgid ""
+"Review firmware and driver suggestions for your hardware. A reboot may be "
+"required after installation."
+msgstr "审查硬件的固件和驱动程序建议。安装后可能需要重启 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:979
+msgid "Check again"
+msgstr "再检查一次"
+
+#: applications/acoros-software-center/acoros_store/app.py:990
+msgid "Checking packages in the configured APT repositories…"
+msgstr "正在检查配置的 APT 仓库中的软件包…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1005
+#, python-brace-format
+msgid "Could not check available packages: {error}"
+msgstr "无法检查可用的软件包: {error}"
+
+#: applications/acoros-software-center/acoros_store/app.py:1015
+msgid "Unavailable in configured repositories"
+msgstr "在配置的寄存器中无法访问"
+
+#: applications/acoros-software-center/acoros_store/app.py:1031
+msgid ""
+"No single NVIDIA driver recommendation was found for the detected GPUs."
+msgstr "未找到适用于所有已检测显卡的 NVIDIA 驱动程序。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1033
+msgid "No matching driver or firmware packages were identified."
+msgstr "未找到匹配的驱动程序或固件软件包。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1035
+msgid "Install nvidia-detect to check which driver supports your NVIDIA GPU."
+msgstr "安装 nvidia-detect 以确认哪个驱动程序支持您的 NVIDIA 显卡。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1037
+msgid "Select the packages you want to install."
+msgstr "选择要安装的软件包。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1039
+msgid ""
+"Some packages are unavailable. Review the configured APT repositories in "
+"Software Sources."
+msgstr "有些软件包没有。 请审查软件源中配置的 APT 寄存器 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1041
+msgid "All listed packages are already installed."
+msgstr "所有列出的软件包都已安装 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1051
+#, python-brace-format
+msgid "The kernel reported {count} missing firmware files, including {file}."
+msgstr "内核报告了{count}个丢失的固件文件,包括{file}个."
+
+#: applications/acoros-software-center/acoros_store/app.py:1054
+#, python-brace-format
+msgid "Firmware files requested by the kernel: {files}"
+msgstr "内核要求的固件文件: {files}"
+
+#: applications/acoros-software-center/acoros_store/app.py:1056
+#, python-brace-format
+msgid "Firmware associated with kernel modules: {modules}"
+msgstr "与内核模块有关的固件: {modules}"
+
+#: applications/acoros-software-center/acoros_store/app.py:1060
+msgid ""
+"Checks which packaged driver supports your detected NVIDIA graphics cards."
+msgstr "请检查哪些驱动程序支持您检测到的 NVIDIA 图形卡 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1062
+msgid ""
+"Recommended by NVIDIA hardware detection for all detected NVIDIA graphics "
+"cards."
+msgstr "由NVIDIA硬件检测推荐,所有检测出NVIDIA显卡."
+
+#: applications/acoros-software-center/acoros_store/app.py:1064
+msgid "Microcode for the detected processor vendor."
+msgstr "检测到的处理器供应商的微码 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1066
+msgid "Package metadata matches a device identifier on this system."
+msgstr "软件包元数据匹配此系统中的设备标识符 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1082
+#, python-brace-format
+msgid ""
+"Install the following packages and any required dependencies using APT?\n"
+"\n"
+"{packages}"
+msgstr ""
+"使用 APT 安装以下软件包和任何需要的依赖性 ?\n"
+"\n"
+"{packages} (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:1093
+msgid "Checking the APT installation plan…"
+msgstr "检查APT安装计划…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1101
+#, python-brace-format
+msgid "Before installing {feature}"
+msgstr "安装前 {feature}"
+
+#: applications/acoros-software-center/acoros_store/app.py:1104
+#: applications/acoros-software-center/acoros_store/batch_install.py:53
+msgid "APT could not install the selected packages."
+msgstr "APT 无法安装选中的软件包 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1116
+msgid "The selected packages were installed."
+msgstr "已安装了选中的软件包 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1131
+msgid "APT source details are unavailable in preview mode."
+msgstr "APT 来源细节在预览模式中无法获取."
+
+#: applications/acoros-software-center/acoros_store/app.py:1132
+msgid "Repository management is unavailable in preview mode."
+msgstr "仓库管理在预览模式中是不可用的 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1139
+#, python-brace-format
+msgid "{active} active entries in {total} APT source files."
+msgstr "{total} {active} 活性输入 APT 源文件."
+
+#: applications/acoros-software-center/acoros_store/app.py:1144
+msgid "No APT source entries were found."
+msgstr "未找到 APT 软件源。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1148
+#: applications/acoros-software-center/acoros_store/app.py:1198
+msgid "Enabled"
+msgstr "已启用"
+
+#: applications/acoros-software-center/acoros_store/app.py:1148
+#: applications/acoros-software-center/acoros_store/app.py:1198
+msgid "Disabled"
+msgstr "已禁用"
+
+#: applications/acoros-software-center/acoros_store/app.py:1156
+msgid "Edit file"
+msgstr "编辑文件"
+
+#: applications/acoros-software-center/acoros_store/app.py:1161
+#: applications/acoros-software-center/acoros_store/app.py:1267
+msgid "Flatpak is not installed."
+msgstr "Flatpak未安装."
+
+#: applications/acoros-software-center/acoros_store/app.py:1165
+msgid "Install Flatpak to browse and manage Flatpak applications."
+msgstr "安装Flatpak来浏览和管理Flatpak应用程序."
+
+#: applications/acoros-software-center/acoros_store/app.py:1169
+msgid "Loading configured Flatpak remotes…"
+msgstr "正在加载已配置的 Flatpak 软件源…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1174
+#, python-brace-format
+msgid "Could not read Flatpak remotes: {error}"
+msgstr "无法读取 Flatpak 软件源：{error}"
+
+#: applications/acoros-software-center/acoros_store/app.py:1182
+#, python-brace-format
+msgid "{count} configured Flatpak remotes."
+msgstr "已配置的 Flatpak 软件源：{count} 个。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1186
+msgid "Flathub is enabled"
+msgstr "启用了Flathub"
+
+#: applications/acoros-software-center/acoros_store/app.py:1186
+msgid "Flathub is disabled"
+msgstr "Flathub 残疾人"
+
+#: applications/acoros-software-center/acoros_store/app.py:1192
+msgid "No Flatpak remotes are configured."
+msgstr "尚未配置 Flatpak 软件源。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1202
+msgid "Disable"
+msgstr "禁用"
+
+#: applications/acoros-software-center/acoros_store/app.py:1202
+#: applications/acoros-software-center/acoros_store/system_tools.py:87
+msgid "Enable"
+msgstr "启用"
+
+#: applications/acoros-software-center/acoros_store/app.py:1221
+msgid "Install Flatpak and add Flathub?"
+msgstr "安装Flatpak并增加Flathub?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1222
+msgid ""
+"Install Flatpak with APT and enable the official Flathub repository for all "
+"users? Administrator authentication will be required."
+msgstr "安装Flatpak与APT,并启用所有用户的官方Flathub寄存器?需要管理员认证."
+
+#: applications/acoros-software-center/acoros_store/app.py:1227
+msgid "Add Flathub?"
+msgstr "添加 Flathub？"
+
+#: applications/acoros-software-center/acoros_store/app.py:1228
+msgid ""
+"Add the official Flathub repository for all users? Administrator "
+"authentication will be required."
+msgstr "为所有用户添加正式的Flathub寄存器? 需要管理员认证 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1235
+msgid "Enable Flatpak repository?"
+msgstr "启用Flatpak 仓库吗 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1235
+#, python-brace-format
+msgid "Enable {name} for the {scope} installation?"
+msgstr "{name}启用{scope}安装?."
+
+#: applications/acoros-software-center/acoros_store/app.py:1237
+msgid "Disable Flatpak repository?"
+msgstr "禁用Flatpak仓库吗 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1237
+#, python-brace-format
+msgid "Disable {name} for the {scope} installation?"
+msgstr "禁用{name} 为{scope}安装?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1239
+msgid "Remove Flatpak repository?"
+msgstr "删除Flatpak 仓库吗 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1239
+#, python-brace-format
+msgid ""
+"Remove {name} from the {scope} installation? Installed applications will not"
+" be removed; Flatpak may refuse while they still use this repository."
+msgstr "从{name}的安装中移除{scope}?所安装的应用程序不会被移除;Flatpak在仍然使用此寄存器时可能会拒绝."
+
+#: applications/acoros-software-center/acoros_store/app.py:1252
+msgid "Updating software sources…"
+msgstr "更新软件源…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1260
+msgid "Before installing Flatpak support"
+msgstr "在安装Flatpak 支持之前"
+
+#: applications/acoros-software-center/acoros_store/app.py:1263
+msgid "Could not install Flatpak."
+msgstr "无法安装Flatpak 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1277
+msgid "Unknown software source operation."
+msgstr "未知的软件源操作."
+
+#: applications/acoros-software-center/acoros_store/app.py:1279
+msgid "The Flatpak repository operation failed."
+msgstr "Flatpak寄存器操作失败."
+
+#: applications/acoros-software-center/acoros_store/app.py:1290
+msgid "Flathub was added."
+msgstr "新增Flathub人."
+
+#: applications/acoros-software-center/acoros_store/app.py:1292
+msgid "The Flatpak repository was removed."
+msgstr "Flatpak仓库被移除."
+
+#: applications/acoros-software-center/acoros_store/app.py:1294
+msgid "The Flatpak repository was updated."
+msgstr "Flatpak存储库被更新."
+
+#: applications/acoros-software-center/acoros_store/app.py:1318
+msgid "Add APT repository"
+msgstr "添加APT 存储器"
+
+#: applications/acoros-software-center/acoros_store/app.py:1332
+msgid "Use a file name ending in .sources."
+msgstr "使用以. sources结尾的文件名 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1336
+msgid "Enter a valid HTTP or HTTPS repository URL without credentials."
+msgstr "输入无效的 HTTP 或 HTTPS 寄存器 URL, 没有证书 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1340
+msgid ""
+"Enter a suite and its components. A suite ending in / can leave components "
+"empty."
+msgstr "输入套房及其组件。 以 / 为结尾的套房可以让组件空出 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1347
+msgid "Enter an absolute path to the signing key."
+msgstr "输入签名密钥的绝对路径 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1364
+msgid "Save APT source file?"
+msgstr "保存APT源文件吗 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1365
+#, python-brace-format
+msgid "Save {file} using administrator authentication?"
+msgstr "用管理员认证保存 {file} 吗 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1380
+msgid "Import this repository signing key?"
+msgstr "导入此仓库签名密钥吗 ?"
+
+#: applications/acoros-software-center/acoros_store/app.py:1381
+#, python-brace-format
+msgid ""
+"Check this fingerprint with the repository publisher before accepting.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"接受前先与寄存器出版商检查此指纹.\n"
+"\n"
+"{fingerprint} (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:1394
+msgid "Saving APT configuration…"
+msgstr "保存 APT 配置…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1401
+msgid ""
+"APT sources saved. Use Check updates to load the new repository metadata."
+msgstr "保存的APT源。 使用检查更新来加载新的寄存器元数据 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1408
+msgid ""
+"Signing key imported. Use its path in the repository’s Signed-By field."
+msgstr "已导入签名密钥。请在软件源的 Signed-By 字段中使用此密钥的路径。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1422
+msgid "installed"
+msgstr "已安装"
+
+#: applications/acoros-software-center/acoros_store/app.py:1422
+msgid "updated"
+msgstr "更新"
+
+#: applications/acoros-software-center/acoros_store/app.py:1423
+#: applications/acoros-software-center/acoros_store/app.py:1424
+#, python-brace-format
+msgid "Package {name} {action} successfully."
+msgstr "软件包 {name} 已成功{action}。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1435
+msgid "There is not enough disk space to complete the operation."
+msgstr "没有足够的磁盘空间来完成操作."
+
+#: applications/acoros-software-center/acoros_store/app.py:1437
+msgid "The operation failed."
+msgstr "操作失败了 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1442
+#, python-brace-format
+msgid "{summary} See the operation log for details."
+msgstr "{summary} 详细情况见操作日志."
+
+#: applications/acoros-software-center/acoros_store/app.py:1506
+#: applications/acoros-software-center/acoros_store/app.py:1507
+msgid "Refreshing package sources and checking for updates…"
+msgstr "正在刷新软件包源并检查更新…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1519
+#, python-brace-format
+msgid "Found {count} available updates."
+msgstr "找到{count}可用更新."
+
+#: applications/acoros-software-center/acoros_store/app.py:1538
+#: applications/acoros-software-center/acoros_store/app.py:1539
+msgid "Updating system packages and Flatpak applications…"
+msgstr "更新系统包和Flatpak应用程序…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1548
+msgid "Before system update"
+msgstr "系统更新前"
+
+#: applications/acoros-software-center/acoros_store/app.py:1558
+#, python-brace-format
+msgid "Updates failed for: {backends}"
+msgstr "更新失败 : {backends}"
+
+#: applications/acoros-software-center/acoros_store/app.py:1567
+#, python-brace-format
+msgid "{count} updates remain."
+msgstr "尚有{count}次最新情况。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1567
+msgid "System is up to date."
+msgstr "系统是最新的。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1568
+#, python-brace-format
+msgid "System update completed. {count} updates remain."
+msgstr "系统更新完成。 尚有{count}次更新。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1582
+msgid "Indexing package metadata already available on this system…"
+msgstr "正在索引此系统中已有的软件包元数据…"
+
+#: applications/acoros-software-center/acoros_store/app.py:1606
+msgid "Show sample data without accessing APT or changing packages."
+msgstr "显示样本数据而不访问APT或更改包."
+
+#: applications/acoros-software-center/acoros_store/app.py:1607
+msgid "Open the Updates view."
+msgstr "打开更新视图 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1609
+msgid "Open the Snapshot Manager."
+msgstr "打开快照管理器 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1610
+msgid "Restore an installed system from a live session."
+msgstr "从活会话中恢复已安装的系统 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1611
+msgid "Open GRUB Repair."
+msgstr "打开GRUB 修理."
+
+#: applications/acoros-software-center/acoros_store/app.py:1612
+msgid "Open AçorOS Welcome."
+msgstr "打开AçorOS 欢迎"
+
+#: applications/acoros-software-center/acoros_store/app.py:1613
+msgid "Open AçorOS System Tools."
+msgstr "开通AçorOS系统工具."
+
+#: applications/acoros-software-center/acoros_store/app.py:1614
+msgid "Look up an APT package by its exact name."
+msgstr "查查一个APT包裹的确切名称"
+
+#: applications/acoros-software-center/acoros_store/app.py:1615
+msgid "Open an optional software installer."
+msgstr "打开一个可选的软件安装器."
+
+#: applications/acoros-software-center/acoros_store/app.py:1616
+msgid "Show AçorOS Welcome once per user and session type."
+msgstr "显示AçorOS 欢迎每个用户和会话类型一次 。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1619
+msgid "--autostart requires --welcome."
+msgstr "--autostart需要--welcome (中文(简体) )."
+
+#: applications/acoros-software-center/acoros_store/app.py:1621
+msgid ""
+"--package requires a valid APT package name and cannot be used with "
+"--preview or --updates."
+msgstr "--package需要有效的APT包名,不能与--preview或--updates一起使用."
+
+#: applications/acoros-software-center/acoros_store/app.py:1623
+msgid "--extras cannot be used with --preview or --updates."
+msgstr "--extras不能与--preview或--updates一起使用."
+
+#: applications/acoros-software-center/acoros_store/app.py:1626
+msgid "--system-tools cannot be used with --preview."
+msgstr "--system-tools不能与--preview一起使用."
+
+#: applications/acoros-software-center/acoros_store/app.py:1632
+msgid "Recovery tools cannot be used with --preview."
+msgstr "回收工具不能与--preview一起使用。"
+
+#: applications/acoros-software-center/acoros_store/app.py:1634
+msgid "Offline snapshot recovery requires a live session."
+msgstr "离线快照恢复需要直播会话."
+
+#: applications/acoros-software-center/acoros_store/app.py:1640
+msgid "--welcome cannot be used with --preview."
+msgstr "--welcome不能与--preview一起使用."
+
+#: applications/acoros-software-center/acoros_store/app.py:1646
+msgid "--snapshots cannot be used with --preview."
+msgstr "--snapshots不能与--preview一起使用."
+
+#: applications/acoros-software-center/acoros_store/app.py:1648
+msgid "Snapshot Manager requires an installed Btrfs system."
+msgstr "快照管理器需要安装Btrfs系统."
+
+#: applications/acoros-software-center/acoros_store/batch_install.py:28
+#, python-brace-format
+msgid "{name} is no longer available. Review your selection."
+msgstr "{name}已无法使用,请检查您的选择。"
+
+#: applications/acoros-software-center/acoros_store/batch_install.py:37
+#, python-brace-format
+msgid "No Flatpak remote is configured for {name}."
+msgstr "尚未为 {name} 配置 Flatpak 软件源。"
+
+#: applications/acoros-software-center/acoros_store/batch_install.py:47
+msgid "Before installing selected packages"
+msgstr "在安装所选软件包之前"
+
+#: applications/acoros-software-center/acoros_store/batch_install.py:61
+#, python-brace-format
+msgid "Installing Flatpak applications from {remote}…"
+msgstr "安装Flatpak应用程序 从{remote}…"
+
+#: applications/acoros-software-center/acoros_store/batch_install.py:63
+msgid "Flatpak could not install the selected applications."
+msgstr "Flatpak 无法安装选中的应用程序 。"
+
+#: applications/acoros-software-center/acoros_store/catalog.py:179
+msgid ""
+"No packages were found. Refresh APT lists or configure a Flatpak remote, "
+"then try again."
+msgstr "未找到软件包。请刷新 APT 列表或配置 Flatpak 软件源后重试。"
+
+#: applications/acoros-software-center/acoros_store/catalog.py:188
+msgid "APT repository refresh failed."
+msgstr "APT 仓库刷新失败 。"
+
+#: applications/acoros-software-center/acoros_store/catalog.py:191
+msgid "Flatpak metadata refresh failed."
+msgstr "Flatpak 元数据刷新失败 。"
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:794
+msgid "Could not list available APT updates."
+msgstr "无法列出可用的APT更新 。"
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:826
+msgid "Preparing APT installation..."
+msgstr "准备安装APT..."
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:850
+msgid "Installation complete"
+msgstr "安装完成"
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:866
+msgid "Removing APT package..."
+msgstr "删除 APT 套件..."
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:886
+msgid "Removal complete"
+msgstr "删除完成"
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:905
+msgid "The APT removal plan is invalid."
+msgstr "APT拆迁计划无效."
+
+#: applications/acoros-software-center/acoros_store/core/apt_backend.py:908
+msgid "The APT removal plan verifier is unavailable."
+msgstr "APT 清除计划核查员不详。"
+
+#: applications/acoros-software-center/acoros_store/core/flatpak_backend.py:43
+#, python-brace-format
+msgid "Flatpak exited with status {status}."
+msgstr "Flatpak以{status}号身份出道."
+
+#: applications/acoros-software-center/acoros_store/core/flatpak_backend.py:296
+msgid "No Flatpak remote is configured for this application."
+msgstr "尚未为此应用配置 Flatpak 软件源。"
+
+#: applications/acoros-software-center/acoros_store/core/privilege.py:37
+msgid "Neither pkexec nor sudo is available."
+msgstr "pkexect 或 sudo 既不可用 。"
+
+#: applications/acoros-software-center/acoros_store/core/process.py:67
+msgid "Operation cancelled"
+msgstr "操作已取消"
+
+#: applications/acoros-software-center/acoros_store/core/process.py:71
+msgid "Command timed out"
+msgstr "命令超时"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:37
+msgid "Could not read the package manager state."
+msgstr "无法读取软件包管理器状态 。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:55
+msgid "Select valid installed APT packages."
+msgstr "选择有效安装的APT包."
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:58
+msgid ""
+"APT proposed additional changes beyond removal. No packages were changed."
+msgstr "APT 建议除去去除之外再作改动,没有改变包件。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:68
+#, python-brace-format
+msgid "Could not identify the exact APT package to remove: {name}"
+msgstr "无法确定要删除的APT包裹: {name}"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:71
+#, python-brace-format
+msgid "APT would remove a protected system package: {name}"
+msgstr "APT将移除一个受保护的系统包:{name}"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:74
+msgid "APT found no packages to remove. Refresh the catalog and try again."
+msgstr "APT 找不到要删除的软件包。 刷新目录并再次尝试 。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:84
+#, python-brace-format
+msgid "{name} is no longer listed as installed. Review your selection."
+msgstr "{name} 不再列为已安装。 请检查您的选择 。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:90
+#, python-brace-format
+msgid "The Flatpak installation for {name} is unsupported."
+msgstr "Flatpak安装为{name},无人支持."
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:98
+msgid ""
+"Some selected Flatpaks are no longer installed in the listed location. "
+"Refresh the catalog."
+msgstr "一些选中的Flatpak已经不再安装在列表位置。 刷新目录 。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:107
+msgid "The removal plan changed. Review it again before removing packages."
+msgstr "移除计划有所改变, 在删除包之前再审查一次 。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:110
+msgid "Before removing selected packages"
+msgstr "删除所选软件包之前"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:124
+msgid "APT did not remove all reviewed packages."
+msgstr "APT没有删除所有审查过的软件包。"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:128
+msgid "Removing personal Flatpaks…"
+msgstr "移除个人Flatpak…"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:128
+msgid "Removing system Flatpaks…"
+msgstr "移除系统Flatpak…"
+
+#: applications/acoros-software-center/acoros_store/core/removal.py:140
+msgid "Flatpak did not remove all reviewed applications."
+msgstr "Flatpak没有删除所有经审查的申请。"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:105
+msgid "Snapper could not complete the request."
+msgstr "Snapper 无法完成请求。"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:111
+msgid "The selected Btrfs subvolume is no longer available."
+msgstr "所选的Btrfs分册已无存."
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:141
+msgid "Select a saved snapshot."
+msgstr "选择已保存的快照 。"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:147
+msgid "Select a saved system snapshot."
+msgstr "选择保存的系统快照 。"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:158
+msgid "Could not prepare system recovery."
+msgstr "无法准备系统恢复 。"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:168
+msgid "Restart to finish the pending system restore before changing packages."
+msgstr "重新开始在更改软件包前完成待决系统还原."
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:170
+msgid "Restart into the main system before changing packages."
+msgstr "在更改软件包之前重新启动主系统."
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:183
+msgid "Snapshot protection is unavailable for this operation."
+msgstr "此操作没有快照保护 。"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:186
+#, python-brace-format
+msgid "Paths without snapshot protection: {paths}"
+msgstr "没有快照保护的路径:{paths}"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:188
+#, python-brace-format
+msgid "Creating a snapshot of {volume}…"
+msgstr "制作{volume}的快照…"
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:190
+#, python-brace-format
+msgid "Created snapshot {number} for {volume}."
+msgstr "为{volume}创建快照{number}."
+
+#: applications/acoros-software-center/acoros_store/core/snapshots.py:195
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:192
+#, python-brace-format
+msgid "Snapshot maintenance did not complete: {error}"
+msgstr "截图维护未完成:{error}"
+
+#: applications/acoros-software-center/acoros_store/feature_packages.py:67
+#, python-brace-format
+msgid "APT exited with status {status}."
+msgstr "APT以{status}号身份出道."
+
+#: applications/acoros-software-center/acoros_store/link_viewer.py:42
+#: applications/acoros-software-center/acoros_store/link_viewer.py:54
+#: applications/acoros-software-center/acoros_store/link_viewer.py:65
+#: applications/acoros-software-center/acoros_store/link_viewer.py:82
+msgid "AçorOS Link Viewer"
+msgstr "AçorOS 链接查看器"
+
+#: applications/acoros-software-center/acoros_store/link_viewer.py:46
+msgid "Enter a valid HTTP or HTTPS address."
+msgstr "输入有效的 HTTP 或 HTTPS 地址 。"
+
+#: applications/acoros-software-center/acoros_store/link_viewer.py:48
+msgid "The Link Viewer requires GTK 3 and WebKitGTK 4.1."
+msgstr "链接查看器需要GTK 3和WebKitGTK 4.1."
+
+#: applications/acoros-software-center/acoros_store/link_viewer.py:73
+#: applications/acoros-software-center/acoros_store/welcome.py:146
+msgid "Back"
+msgstr "返回"
+
+#: applications/acoros-software-center/acoros_store/link_viewer.py:78
+msgid "Reload"
+msgstr "重新加载"
+
+#: applications/acoros-software-center/acoros_store/link_viewer.py:103
+msgid "Save download"
+msgstr "保存下载"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:44
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:27
+msgid "Continue"
+msgstr "继续"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:46
+msgid "Restore from snapshot"
+msgstr "从快照恢复"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:46
+#: applications/acoros-software-center/acoros_store/system_tools.py:168
+msgid "GRUB repair"
+msgstr "GRUB 修复"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:48
+msgid "Select the unmounted filesystem containing your AçorOS installation."
+msgstr "选择包含您 AçorOS 安装的未挂载文件系统 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:54
+msgid "Snapshots available for restore"
+msgstr "可用于还原的快照"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:58
+msgid "BIOS installation disk"
+msgstr "BIOS 安装磁盘"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:62
+msgid "Refresh devices"
+msgstr "刷新设备"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:63
+msgid "Check target"
+msgstr "检查目标"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:66
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:48
+msgid "Restore system"
+msgstr "恢复系统"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:68
+msgid "Rebuild boot menu"
+msgstr "重建引导菜单"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:70
+msgid "Reinstall GRUB"
+msgstr "重新安装 GRUB"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:74
+msgid "Check the installed system before repairing its bootloader."
+msgstr "在修复已安装的系统前, 请检查系统 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:79
+msgid "this installation"
+msgstr "此安装"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:108
+msgid "Check the selected target to continue."
+msgstr "检查选中的目标以继续 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:136
+msgid "Select the installed system and choose Check target."
+msgstr "选择已安装的系统并选择检查目标。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:137
+msgid ""
+"No unmounted system filesystems were found. Unlock any encrypted system "
+"device first."
+msgstr "没有找到未挂载的系统文件系统。 首先解锁任何加密系统设备 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:144
+msgid "Checking the selected target…"
+msgstr "正在检查选中的目标…"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:161
+#, python-brace-format
+msgid "Kernel {kernel}"
+msgstr "核心{kernel}号"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:162
+#, python-brace-format
+msgid "Snapshot {number}"
+msgstr "第{number}号快照"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:164
+msgid "Choose a snapshot to restore."
+msgstr "选择要还原的快照 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:164
+msgid "No bootable snapshots were found."
+msgstr "没有发现可启动的快照 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:170
+msgid "BIOS installation. Select a whole disk to reinstall GRUB."
+msgstr "BIOS安装. 选择整盘重新安装GRUB."
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:172
+msgid "BIOS installation. No suitable boot disk was found."
+msgstr "BIOS 安装,没有找到合适的启动磁盘 。"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:174
+#, python-brace-format
+msgid "UEFI installation. EFI System Partition mount point: {path}"
+msgstr "UEFI 安装。EFI 系统分区挂载点：{path}"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:191
+#, python-brace-format
+msgid "Restore snapshot {number}?"
+msgstr "还原快照{number}?"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:192
+#, python-brace-format
+msgid ""
+"Replace the system root on {device} with snapshot {number}. The previous "
+"root is retained."
+msgstr "将{device}上的系统根替换为快照{number}. 上个根被保留."
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:210
+msgid "Rebuild the GRUB boot menu?"
+msgstr "重建GRUB靴子菜单?"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:211
+#, python-brace-format
+msgid "Generate a new boot configuration for {system}."
+msgstr "生成{system}的新靴子配置."
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:213
+msgid "Reinstall GRUB?"
+msgstr "瑞斯图GRUB?"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:214
+#, python-brace-format
+msgid "Reinstall GRUB for {system} on BIOS disk {disk}?"
+msgstr "在 BIOS 磁盘 {disk} 上为 {system} 重新安装 GRUB？"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:215
+#, python-brace-format
+msgid ""
+"Reinstall EFI GRUB for {system} using its configured EFI System Partition?"
+msgstr "使用其配置的 EFI 系统分区,为{system} 提供 Reinstall EFI GRUB ?"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:221
+msgid "Working on the selected installation…"
+msgstr "正在研究选中的安装…"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:231
+msgid "AçorOS Snapshot Recovery"
+msgstr "AçorOS 快照恢复"
+
+#: applications/acoros-software-center/acoros_store/recovery_tools.py:231
+msgid "AçorOS GRUB Repair"
+msgstr "AçorOS GRUB 修复"
+
+#: applications/acoros-software-center/acoros_store/repositories.py:31
+msgid "Select a regular file."
+msgstr "选择正则文件 。"
+
+#: applications/acoros-software-center/acoros_store/repositories.py:35
+msgid "The file is larger than 256 KiB."
+msgstr "该文件大于256 KiB."
+
+#: applications/acoros-software-center/acoros_store/repositories.py:49
+msgid "Could not save the APT configuration."
+msgstr "无法保存APT配置 。"
+
+#: applications/acoros-software-center/acoros_store/repositories.py:82
+msgid "Select a file containing exactly one OpenPGP public key."
+msgstr "选择一个完全包含一个OpenPGP公钥的文件 。"
+
+#: applications/acoros-software-center/acoros_store/repositories.py:85
+msgid "The file could not be imported as an OpenPGP key."
+msgstr "文件无法导入为 OpenPGP 密钥 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:32
+msgid "Create and manage Btrfs snapshots for package storage."
+msgstr "创建并管理Btrfs快照用于软件包存储."
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:34
+msgid "Finding Btrfs subvolumes…"
+msgstr "发现Btrfs分册…"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:36
+msgid "Enable protection"
+msgstr "启用保护"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:37
+msgid "List snapshots"
+msgstr "查看快照"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:38
+msgid "Create snapshot"
+msgstr "创建快照"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:44
+msgid "Clean up snapshots"
+msgstr "清理快照"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:53
+msgid "Delete snapshot"
+msgstr "删除快照"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:59
+msgid "Install Snapper to manage Btrfs snapshots."
+msgstr "安装 Snapper 来管理 Btrfs 快照。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:92
+msgid "No supported Btrfs subvolumes were found."
+msgstr "未找到受支持的 Btrfs 子卷。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:94
+msgid ""
+"Snapshot protection is enabled. Select List snapshots to view saved "
+"snapshots."
+msgstr "启用了快照保护。 请选择列表快照查看已保存快照 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:96
+msgid "Enable protection to create snapshots for this subvolume."
+msgstr "启用保护来创建此子卷的快照 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:103
+#, python-brace-format
+msgid "{free:.1f} GiB free."
+msgstr "{free:.1f} GiB免费."
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:142
+msgid "Enable snapshot protection?"
+msgstr "启用快照保护 ?"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:143
+#, python-brace-format
+msgid ""
+"Set up Snapper for {volume} and take a snapshot before package changes to "
+"this subvolume."
+msgstr "为 {volume} 配置 Snapper，在更改此子卷的软件包前创建快照。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:159
+msgid "Saved snapshots"
+msgstr "保存的快照"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:159
+msgid "No saved snapshots."
+msgstr "没有保存的快照 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:162
+msgid "Manual snapshot"
+msgstr "手动快照"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:163
+#, python-brace-format
+msgid "Created snapshot {number}."
+msgstr "创建快照{number}."
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:175
+#, python-brace-format
+msgid "Delete snapshot {number}?"
+msgstr "删除快照{number}?"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:176
+#, python-brace-format
+msgid "Permanently remove this snapshot from {volume}?"
+msgstr "从{volume}中永久删除这个快照?"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:185
+msgid "Snapshot deleted."
+msgstr "快照已删除 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:205
+msgid "Clean up old automatic snapshots?"
+msgstr "清理旧自动快照?"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:206
+msgid ""
+"Keep the six most recent automatic snapshots. Manual and important snapshots"
+" are kept. On the system volume, this also refreshes the GRUB snapshot "
+"submenu."
+msgstr "保留最近六起自动快照。 手动和重要快照保存。 在系统卷上, 这也刷新了GRUB快照子菜单 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:216
+#, python-brace-format
+msgid "Restore the system from snapshot {number}?"
+msgstr "从快照{number}恢复系统?"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:217
+msgid ""
+"The selected system state will start on the next boot. Restart as soon as "
+"the operation completes."
+msgstr "选中的系统状态将在下一个启动时启动。 操作完成后立即重新启动 。"
+
+#: applications/acoros-software-center/acoros_store/snapshot_manager.py:226
+#: applications/acoros-software-center/share/applications/acoros-snapshot-manager.desktop:3
+msgid "AçorOS Snapshot Manager"
+msgstr "AçorOS 快照管理器"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:85
+msgid "Enable periodic TRIM?"
+msgstr "启用周期性TRIM?"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:86
+msgid ""
+"Schedule weekly TRIM for supported mounted drives? Administrator "
+"authentication is required."
+msgstr "每周计划TRIM 支持挂载驱动器? 需要管理员认证。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:90
+msgid "Overview"
+msgstr "概览"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:91
+msgid "Maintenance"
+msgstr "维护"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:92
+msgid "Additional software"
+msgstr "附加软件"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:97
+#: applications/acoros-software-center/acoros_store/system_tools.py:364
+#: applications/acoros-software-center/share/applications/acoros-system-tools.desktop:3
+msgid "AçorOS System Tools"
+msgstr "AçorOS 系统工具"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:98
+msgid "View system information, manage maintenance, and add software."
+msgstr "查看系统信息,管理维护,并添加软件."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:104
+msgid "System Tools sections"
+msgstr "系统工具部分"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:136
+msgid "Operating system"
+msgstr "操作系统"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:137
+msgid "Kernel"
+msgstr "内核"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:138
+msgid "Architecture"
+msgstr "架构"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:141
+msgid "System information"
+msgstr "系统信息"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:146
+msgid "Copy system information"
+msgstr "复制系统信息"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:152
+msgid "System storage"
+msgstr "系统存储"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:154
+msgid "Used storage"
+msgstr "旧存储"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:157
+msgid "Refresh storage"
+msgstr "刷新存储信息"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:164
+msgid "Snapshot recovery"
+msgstr "快照恢复"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:164
+msgid "Restore an installed Btrfs system from this live session."
+msgstr "从本次直播会话中恢复已安装的Btrfs系统."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:165
+msgid "Open Snapshot Recovery"
+msgstr "打开快照恢复"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:168
+msgid "Rebuild the boot menu or reinstall the system bootloader."
+msgstr "重建启动菜单或重新安装系统启动器。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:169
+msgid "Open GRUB Repair"
+msgstr "打开 GRUB 修复"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:174
+msgid "System snapshots"
+msgstr "系统快照"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:174
+msgid "Manage snapshots of the installed Btrfs system."
+msgstr "管理已安装的Btrfs系统的快照."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:175
+msgid "Open Snapshot Manager"
+msgstr "打开快照管理器"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:180
+msgid "Timeshift"
+msgstr "Timeshift"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:180
+msgid "Create and restore system backups with Timeshift."
+msgstr "创建并恢复带有\"时间倒转\"的系统备份."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:181
+msgid "Open Timeshift"
+msgstr "打开 Timeshift"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:185
+msgid "Periodic TRIM"
+msgstr "定期 TRIM"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:186
+msgid "Checking TRIM support…"
+msgstr "正在检查 TRIM 支持…"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:189
+msgid "Enable weekly TRIM"
+msgstr "启用每周 TRIM"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:194
+msgid "Users and groups"
+msgstr "用户和组"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:194
+msgid "Manage local accounts and group memberships."
+msgstr "管理本地账户和集团会员."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:195
+msgid "Open Users and Groups"
+msgstr "打开用户和组"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:199
+msgid "BleachBit"
+msgstr "布莱克比特语Name"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:199
+msgid "Review and clean temporary files and application caches."
+msgstr "审查和清理临时文件及应用程序缓存."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:200
+msgid "Open BleachBit"
+msgstr "打开 BleachBit"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:207
+msgid "Rebuild the shared icon index used by GTK applications."
+msgstr "重建 GTK 应用程序共用的图标索引。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:209
+msgid "The GTK icon cache utility is unavailable."
+msgstr "GTK 图标缓存工具不可用。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:211
+msgid "The system icon cache helper is unavailable."
+msgstr "系统图标缓存辅助工具不可用。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:213
+msgid "Icon theme caches"
+msgstr "图标主题缓存"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:217
+msgid "Rebuild personal caches"
+msgstr "重建个人缓存"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:221
+msgid "Rebuild system caches"
+msgstr "重建系统缓存"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:229
+msgid "Rebuilding icon theme caches…"
+msgstr "正在重建图标主题缓存…"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:247
+#, python-brace-format
+msgid "Rebuilt {count}. Could not rebuild: {themes}"
+msgstr "已重建 {count} 个缓存。失败的主题：{themes}"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:251
+#, python-brace-format
+msgid "Icon themes rebuilt: {count}"
+msgstr "已重建缓存的图标主题：{count} 个"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:253
+msgid "No installed icon themes were found."
+msgstr "未找到已安装的图标主题。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:257
+msgid "Could not rebuild the icon theme caches."
+msgstr "无法重建图标主题缓存。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:266
+msgid "Add support for more audio and video formats."
+msgstr "添加对更多音频和视频格式的支持."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:266
+msgid "Choose codecs"
+msgstr "选择编解码器"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:267
+msgid "Work with ZIP, 7z, RAR, XZ, and Zstandard archives."
+msgstr "与ZIP,7z,RAR,XZ,和Zstandard档案馆合作."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:267
+msgid "Choose archive tools"
+msgstr "选择归档工具"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:268
+msgid "Find packages that support your hardware."
+msgstr "查找支持您硬件的软件包 。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:268
+msgid "Check hardware"
+msgstr "检查硬件"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:288
+#: applications/acoros-software-center/acoros_store/system_tools.py:296
+msgid "Find in Software Center"
+msgstr "在软件中心查找"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:302
+msgid "Storage usage is unavailable."
+msgstr "储存用途不详。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:306
+#, python-brace-format
+msgid "{free:.1f} GiB available out of {total:.1f} GiB in the live session."
+msgstr "{free:.1f} GiB在直播会话中的{total:.1f} GiB中可用."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:307
+#, python-brace-format
+msgid "{free:.1f} GiB available out of {total:.1f} GiB on the system drive."
+msgstr "{free:.1f} GiB在系统驱动器上的{total:.1f} GiB中可用."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:317
+msgid "Weekly TRIM is enabled."
+msgstr "每周 TRIM 已启用。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:318
+msgid "A mounted solid-state drive supports TRIM."
+msgstr "已挂载的固态硬盘支持 TRIM。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:319
+msgid "No mounted solid-state drive reports TRIM support."
+msgstr "没有已挂载的固态硬盘报告支持 TRIM。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:320
+msgid "The weekly TRIM scheduler is unavailable on this system."
+msgstr "该系统没有每周TRIM个调度器。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:321
+msgid "Weekly TRIM requires a running cron service and fstrim."
+msgstr "每周 TRIM 需要正在运行的 cron 服务和 fstrim。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:326
+#, python-brace-format
+msgid "Could not check or enable weekly TRIM: {error}"
+msgstr "无法检查或启用周刊TRIM:{error}"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:331
+msgid "Enabling weekly TRIM…"
+msgstr "启用周刊TRIM…"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:341
+#: applications/acoros-software-center/bin/acoros-apt-sources:107
+msgid "Administrator authentication is required."
+msgstr "需要管理员认证。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:343
+msgid "The cron TRIM job requires an installed system without systemd."
+msgstr "cron TRIM 任务要求已安装的系统不使用 systemd。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:345
+msgid "A running cron service and fstrim are required."
+msgstr "需要正在运行的 cron 服务和 fstrim。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:347
+msgid "Weekly TRIM could not be scheduled."
+msgstr "周刊TRIM无法安排."
+
+#: applications/acoros-software-center/acoros_store/system_tools.py:360
+#: applications/acoros-software-center/acoros_store/welcome.py:197
+#, python-brace-format
+msgid "Could not open the application: {error}"
+msgstr "无法打开申请: {error}"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:76
+msgid "Install AçorOS?"
+msgstr "安装AçorOS?"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:77
+msgid ""
+"The installer will open separately so you can review the disk and "
+"installation options."
+msgstr "安装器会单独打开,以便您审查磁盘和安装选项."
+
+#: applications/acoros-software-center/acoros_store/welcome.py:78
+msgid "Open installer"
+msgstr "打开安装器"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:85
+msgid ""
+"Take your time exploring the desktop. You can install AçorOS whenever you "
+"are ready."
+msgstr "随意探索桌面。准备好后，随时都可以安装 AçorOS。"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:87
+msgid "Open the applications menu and take a look around the live desktop."
+msgstr "打开应用菜单，了解试用桌面。"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:89
+msgid ""
+"First steps will help you find apps, check for updates, and set up your "
+"desktop."
+msgstr "通过入门指南查找应用、检查更新和设置桌面。"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:96
+msgid "Welcome to AçorOS"
+msgstr "欢迎使用 AçorOS"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:97
+msgid "Make yourself at home."
+msgstr "请随意探索。"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:102
+msgid "Vila Franca do Campo, São Miguel"
+msgstr "圣米格尔岛，坎波自由镇"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:108
+#: applications/acoros-software-center/acoros_store/welcome.py:149
+msgid "Explore the desktop"
+msgstr "探索桌面"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:108
+#: applications/acoros-software-center/acoros_store/welcome.py:134
+msgid "First steps"
+msgstr "入门"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:113
+msgid "Install AçorOS"
+msgstr "安装 AçorOS"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:122
+msgid "Software Center"
+msgstr "软件中心"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:122
+msgid "Find and install applications."
+msgstr "查找并安装应用程序."
+
+#: applications/acoros-software-center/acoros_store/welcome.py:123
+msgid "See which updates are available."
+msgstr "请检查date=中的日期值 (帮助) Which updates."
+
+#: applications/acoros-software-center/acoros_store/welcome.py:129
+msgid "Desktop settings"
+msgstr "桌面设置"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:129
+msgid "Personalize your desktop."
+msgstr "将您的桌面个性化 。"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:142
+msgid "Open"
+msgstr "打开"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:158
+msgid "Project website"
+msgstr "项目网站"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:159
+msgid "Documentation"
+msgstr "文档"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:160
+msgid "Report an issue"
+msgstr "报告问题"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:191
+msgid "Could not open the link. It was copied to the clipboard."
+msgstr "无法打开链接。 它已被复制到剪贴板 。"
+
+#: applications/acoros-software-center/acoros_store/welcome.py:205
+#: applications/acoros-software-center/share/applications/acoros-welcome.desktop:3
+#: configs/custom_files/autostart/acoros-welcome.desktop:3
+msgid "AçorOS Welcome"
+msgstr "欢迎使用 AçorOS"
+
+#: applications/acoros-software-center/bin/acoros-apt-remove-plan:44
+msgid ""
+"The APT removal plan changed. Review it again before removing packages."
+msgstr "APT 移除计划已更改。移除软件包前请重新检查。"
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:61
+msgid "APT rejected the source file. Check its syntax and required fields."
+msgstr "APT拒绝了源文件,检查它的语法和需要的字段."
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:67
+msgid "Invalid APT source file name."
+msgstr "无效的 APT 源文件名 。"
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:71
+msgid "The APT source file is too large or contains invalid text."
+msgstr "APT源文件太大或包含无效文本."
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:78
+msgid "Only regular APT source files can be edited."
+msgstr "只有常规的APT源文件可以被编辑."
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:82
+msgid "This source file has changed. Reopen it before saving."
+msgstr "此源文件已更改 。 在保存前重新打开 。"
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:89
+msgid "Invalid public key size."
+msgstr "无效的公钥大小 。"
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:110
+msgid "The request is too large."
+msgstr "请求太大了。"
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:113
+msgid "Invalid request."
+msgstr "无效的请求 。"
+
+#: applications/acoros-software-center/bin/acoros-apt-sources:121
+msgid "Unknown APT source operation."
+msgstr "未知的APT源代码操作."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:44
+#, python-brace-format
+msgid "{command} exited with status {status}."
+msgstr "{command}以{status}号身份出道."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:67
+msgid "System recovery requires an installed Btrfs system."
+msgstr "系统恢复需要安装Btrfs系统。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:72
+msgid ""
+"Recovery requires an installed system with a named Btrfs root subvolume."
+msgstr "恢复需要安装一个名为Btrfs根子卷的系统."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:75
+#, python-brace-format
+msgid "Recovery requires {path} on the root subvolume."
+msgstr "回收需要{path} 在根分卷上。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:77
+msgid ""
+"Recovery requires a separately mounted /home so personal files stay in "
+"place."
+msgstr "恢复要求单独挂载 /home，以保留个人文件。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:82
+msgid ""
+"Recovery cannot move a root that contains additional nested subvolumes."
+msgstr "回收无法移动含有额外嵌入子卷的根 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:84
+msgid "The installed GRUB recovery hook was not found."
+msgstr "所安装的GRUB回接钩没有找到."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:87
+msgid "GRUB must use the installed root subvolume for its boot files."
+msgstr "GRUB必须使用已安装的根子卷来进行它的启动文件."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:91
+msgid "Refresh the GRUB boot menu before using this feature."
+msgstr "在使用此功能前刷新GRUB 启动菜单 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:94
+msgid "GRUB did not register the installed recovery hook."
+msgstr "GRUB没有注册安装的回收钩."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:113
+msgid "The Btrfs root entry in /etc/fstab must name the active subvolume."
+msgstr "/etc/fstab中的Btrfs根条目必须给活性子卷取名."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:118
+msgid ""
+"Recovery requires one root entry and a separate /home entry in /etc/fstab."
+msgstr "恢复要求 /etc/fstab 中有一个根目录条目和一个独立的 /home 条目。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:137
+#, python-brace-format
+msgid "Recovery requires a regular {relative} directory."
+msgstr "恢复需要一份普通{relative}目录。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:156
+msgid ""
+"The selected system has no matching kernel, initramfs, and kernel modules."
+msgstr "所选系统没有匹配的内核,initramfs,和内核模块."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:163
+msgid "The current kernel command line does not identify a root device."
+msgstr "当前内核命令行不识别根设备."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:176
+msgid ""
+"The kernel command line contains arguments that cannot be copied safely."
+msgstr "内核命令行包含无法安全复制的参数."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:205
+msgid "The selected snapshot has no regular /etc directory."
+msgstr "选中的快照没有常规 /etc 目录 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:232
+msgid "The selected snapshot could not be found."
+msgstr "找不到选中的快照 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:234
+msgid "The selected snapshot must be a read-only Btrfs subvolume."
+msgstr "所选的快照必须是只读取的Btrfs分卷."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:303
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:357
+msgid "The Btrfs snapshot store could not be identified."
+msgstr "Btrfs快照店无法识别."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:318
+msgid "A trial boot path is a symbolic link."
+msgstr "试靴道是象征性的链接."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:362
+msgid "GRUB must use a regular boot directory."
+msgstr "GRUB必须使用常规的启动目录."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:369
+msgid "The running root no longer matches the boot subvolume."
+msgstr "运行中的根已不匹配启动子卷 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:380
+#, python-brace-format
+msgid "GRUB entry prepared: AcorOS snapshot {number} (trial)."
+msgstr "GRUB 备案:AcorOS快照{number} (审判)."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:393
+msgid "The snapshot contains a symbolic link at /boot/grub."
+msgstr "该快照包含在/boot/grub上的符号链接."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:402
+msgid "The snapshot has no regular /etc/grub.d directory."
+msgstr "该快照没有常规的/etc/grub.d目录."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:408
+msgid "The snapshot contains a symbolic link at /.snapshots."
+msgstr "该快照在 /.snapshots 中包含一个符号链接."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:428
+msgid ""
+"System restore prepared for the next boot. GRUB includes a before-restore "
+"entry."
+msgstr "GRUB包括一个恢复前的条目。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:429
+msgid ""
+"System restore prepared for the next boot. The previous root was retained."
+msgstr "为下一个启动准备的系统还原。 前一个根被保留 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:440
+msgid "The target has no regular /etc/fstab."
+msgstr "目标没有常规/etc/fstab."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:448
+msgid "The selected target is not a block device."
+msgstr "选中的目标不是一个块设备 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:458
+#, python-brace-format
+msgid "The filesystem identifier {spec} does not identify a unique device."
+msgstr "文件系统标识符{spec}没有识别出一个独特的设备."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:462
+msgid "The filesystem source in /etc/fstab is unsupported."
+msgstr "/etc/fstab中的文件系统源是不支持的."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:467
+msgid "Select an installed system from a live session."
+msgstr "从活会话中选择一个已安装的系统 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:470
+msgid "The selected system device is read-only."
+msgstr "选定的系统设备是只读的。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:473
+msgid "Unmount the selected system in the live session before continuing."
+msgstr "继续前卸载当前会话中选中的系统 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:502
+msgid "Could not identify one AçorOS root on the selected filesystem."
+msgstr "无法在选中的文件系统中识别一个 AçorOS 根 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:528
+msgid "The target root changed after inspection."
+msgstr "目标根在检查后有所改变."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:533
+msgid "The selected root filesystem is unsupported."
+msgstr "选定的根文件系统不支持 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:536
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:542
+msgid "The selected filesystem does not contain an AçorOS installation."
+msgstr "所选文件系统不包含AçorOS安装."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:553
+msgid "The snapshot store in /etc/fstab has an unsupported layout."
+msgstr "/etc/fstab中的快照店有一个不支持的布局."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:565
+msgid "The GRUB defaults are not a regular file."
+msgstr "GRUB默认不是常规文件."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:581
+msgid "Snapshot recovery requires a named Btrfs system root."
+msgstr "快照恢复需要一个命名为Btrfs的系统根."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:584
+msgid ""
+"Snapshot recovery requires the boot files and package database on the root "
+"subvolume."
+msgstr "抓图恢复需要在根子卷上提供启动文件和软件包数据库."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:590
+msgid "The selected root contains unrelated nested subvolumes."
+msgstr "所选的根包含不相关的嵌入子卷."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:593
+msgid "The snapshot store is a symbolic link."
+msgstr "快照店是一个象征性的链接."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:618
+msgid "The EFI System Partition in /etc/fstab is not a FAT filesystem."
+msgstr "/etc/fstab中的EFI系统分区不是一个FAT文件系统."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:627
+#, python-brace-format
+msgid "The target requires a regular {relative} directory."
+msgstr "目标需要一个普通的{relative}目录."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:634
+#, python-brace-format
+msgid "The filesystem at {target} is unsupported."
+msgstr "{target}的文件系统是不支持的."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:639
+#, python-brace-format
+msgid "The filesystem at {target} does not match /etc/fstab."
+msgstr "{target}的文件系统不匹配/etc/fstab."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:657
+msgid "This machine's EFI GRUB target is unsupported."
+msgstr "这台机器的EFI GRUB目标无人支持."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:665
+msgid "The target has a symbolic link at /boot/grub."
+msgstr "目标在/boot/grub有一个符号链接."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:672
+msgid "Rebuilding the GRUB menu…"
+msgstr "重建GRUB菜单…"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:685
+msgid "EFI GRUB requires an EFI System Partition in /etc/fstab."
+msgstr "EFI GRUB 需要 /etc/fstab. 的 EFI 系统分区"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:692
+msgid "The boot mode changed. Inspect the target again."
+msgstr "启动模式改变,再次检查目标。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:695
+msgid "Select the whole disk containing the target boot filesystem."
+msgstr "选择包含目标启动文件系统的整个磁盘。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:711
+#, python-brace-format
+msgid "Mount the configured {path} filesystem before proceeding."
+msgstr "启动前挂载已配置的 {path} 文件系统 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:717
+#, python-brace-format
+msgid "{program} is missing from the installed system."
+msgstr "{program}在已安装的系统中缺失."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:726
+msgid "Start this session in UEFI mode to reinstall EFI GRUB."
+msgstr "以UEFI模式启动此会话以重新安装 EFI GRUB."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:728
+msgid "EFI variables are not available in this session."
+msgstr "本届会议没有EFI变量。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:735
+msgid "Install the signed GRUB and shim packages required by Secure Boot."
+msgstr "请安装 Secure Boot 所需的已签名 GRUB 和 shim 软件包。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:742
+#, python-brace-format
+msgid "The GRUB files for {target} are missing from the installed system."
+msgstr "{target}的GRUB档案从已安装的系统中缺失."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:745
+msgid "Reinstalling GRUB…"
+msgstr "总计GRUB…"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:748
+msgid "GRUB was reinstalled and the boot menu was rebuilt."
+msgstr "GRUB被重新安装,并重建了靴子菜单."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:750
+msgid "The GRUB boot menu was rebuilt."
+msgstr "GRUB靴子菜单被重建."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:756
+msgid "Select an installed system to repair from the live session."
+msgstr "从直播会话中选择一个需要修复的已安装系统。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:775
+msgid "Wait for the current package operation to finish."
+msgstr "等待当前软件包操作完成 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:789
+msgid "Recovery requires administrator access."
+msgstr "恢复需要管理员的访问."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:799
+msgid "Restart to finish the pending restore."
+msgstr "重新启动以完成待定的恢复 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:801
+msgid "Restart into the main system to prepare another recovery."
+msgstr "重新开始进入主系统,以准备再恢复一次."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:819
+msgid "Select a configured Btrfs subvolume on the installed system."
+msgstr "在安装的系统上选择一个已配置的Btrfs子卷 。"
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:826
+#, python-brace-format
+msgid ""
+"GRUB offers {entries} snapshot entries. Removed {count} old automatic "
+"snapshots."
+msgstr "GRUB提供{entries}快照条目,删除了{count}旧自动快照."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:828
+#, python-brace-format
+msgid "Removed {count} old automatic snapshots."
+msgstr "已删除{count}旧自动快照."
+
+#: configs/custom_files/usr/libexec/acoros-snapshot-recovery:836
+msgid "Invalid system recovery request."
+msgstr "无效的系统回收请求 。"
+
+#: applications/acoros-software-center/share/applications/acoros-snapshot-manager.desktop:14
+msgid "Manage Btrfs snapshots for package storage"
+msgstr "管理Btrfs快照以保存软件包"
+
+#: applications/acoros-software-center/share/applications/acoros-software-center.desktop:15
+msgid "Browse, install, and remove APT packages and Flatpaks"
+msgstr "浏览、安装并移除APT个包和Flatpaks"
+
+#: applications/acoros-software-center/share/applications/acoros-system-tools.desktop:14
+msgid "View system information, storage usage, and maintenance tools"
+msgstr "查看系统信息、存储使用和维护工具"
+
+#: applications/acoros-software-center/share/applications/acoros-welcome.desktop:14
+msgid "Get started with the AçorOS desktop"
+msgstr "从AçorOS 桌面开始"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Daily automatic updates"
+msgstr "每日自动更新"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Install APT updates for this computer"
+msgstr "为这台计算机安装 APT 更新"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Install system Flatpak updates"
+msgstr "安装系统 Flatpak 更新"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Install my Flatpak updates"
+msgstr "安装我的 Flatpak 更新"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Available after installation."
+msgstr "安装后可用。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py
+msgid "Unused APT packages"
+msgstr "未使用的 APT 软件包"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py
+msgid "Review automatically installed dependencies that APT no longer needs."
+msgstr "检查自动安装且 APT 不再需要的依赖项。"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py
+msgid "Review packages"
+msgstr "检查软件包"
+
+#: applications/acoros-software-center/acoros_store/system_tools.py
+msgid "No unused APT packages found."
+msgstr "未找到未使用的 APT 软件包。"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Automatic check interval"
+msgstr "自动检查间隔"
+
+#: applications/acoros-software-center/acoros_store/app.py
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Unused Flatpak dependencies"
+msgstr "未使用的 Flatpak 依赖项"
+
+msgid "Personal"
+msgstr "个人"

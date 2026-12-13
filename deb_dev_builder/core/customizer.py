@@ -3,9 +3,11 @@ import json
 import re
 import shutil
 import shlex
+import struct
 import subprocess
 from pathlib import Path
 from typing import Dict, Any
+from xml.etree import ElementTree
 import logging
 from deb_dev_builder.core.runtime_config import load_runtime, live_user_settings
 from deb_dev_builder.core.chroot_manager import ChrootManager
@@ -95,6 +97,244 @@ class SystemCustomizer:
             f"LIVE_USER_DEFAULT_GROUPS={shlex.quote(','.join(groups))}\n"
             "LIVE_CONFIG_NOCOMPONENTS=user-setup,sudo\n"
         )
+
+    def configure_budgie_wallpaper_defaults(self):
+        """Seed the live account and new installed accounts with the Atlantic wallpaper."""
+        if self.chroot.mode == "mock" or self.config.get("desktop") != "budgie":
+            return
+
+        live_user = live_user_settings(self.config, self.runtime)["name"]
+        home = self.target_root / "home" / live_user
+        user_database = home / ".config" / "dconf" / "user"
+        if user_database.exists():
+            return
+
+        wallpaper = "file:///usr/share/backgrounds/atlantic/acoros-yaru-dark-default.png"
+        defaults = (
+            "[org/gnome/desktop/background]\n"
+            f"picture-uri='{wallpaper}'\n"
+            f"picture-uri-dark='{wallpaper}'\n"
+            "picture-options='zoom'\n"
+            "[org/gnome/desktop/screensaver]\n"
+            f"picture-uri='{wallpaper}'\n"
+            "picture-options='zoom'\n"
+        )
+        self.chroot.run_in_chroot(
+            [
+                "runuser", "--user", live_user, "--", "env",
+                f"HOME=/home/{live_user}",
+                f"XDG_CONFIG_HOME=/home/{live_user}/.config",
+                "dbus-run-session", "--", "dconf", "load", "/",
+            ],
+            input_data=defaults,
+            text=True,
+        )
+        if not user_database.is_file():
+            raise RuntimeError("Budgie wallpaper defaults were not saved to the live user profile")
+
+        skeleton_database = self.target_root / "etc" / "skel" / ".config" / "dconf" / "user"
+        skeleton_database.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(user_database, skeleton_database)
+        logger.info("Seeded Atlantic wallpaper defaults for the Budgie live and new user profiles")
+
+    def configure_lxde_defaults(self):
+        """Configure LXPanel, Openbox and LightDM for LXDE."""
+        if self.chroot.mode == "mock" or self.config.get("desktop") != "lxde":
+            return
+
+        panel_config = self.target_root / "etc" / "xdg" / "lxpanel" / "LXDE" / "panels" / "panel"
+        if not panel_config.is_file():
+            raise RuntimeError("The LXDE default LXPanel configuration is missing")
+
+        content = panel_config.read_text()
+        default_icon = "image=/usr/share/lxde/images/lxde-icon.png"
+        branded_icon = "image=/usr/share/pixmaps/acoros.png"
+        if branded_icon not in content:
+            if default_icon not in content:
+                raise RuntimeError("Could not find the default LXDE menu icon setting in LXPanel configuration")
+            content = content.replace(default_icon, branded_icon, 1)
+
+        # Use the GTK background and keep the distribution's panel applets.
+        panel_defaults = {
+            "edge": "bottom",
+            "align": "left",
+            "margin": "0",
+            "widthtype": "percent",
+            "width": "100",
+            "height": "30",
+            "iconsize": "28",
+            "transparent": "0",
+            "background": "0",
+            "usefontcolor": "1",
+            "fontcolor": "#ffffff",
+            "usefontsize": "0",
+        }
+        global_section = re.search(r"(?ms)^Global\s*\{\n(.*?)^\}", content)
+        if not global_section:
+            raise RuntimeError("Could not locate LXPanel global settings")
+        settings = global_section.group(1)
+        for key, value in panel_defaults.items():
+            line = f"    {key}={value}"
+            settings, count = re.subn(rf"(?im)^[ \t]*{key}[ \t]*=.*$", line, settings)
+            if not count:
+                settings += line + "\n"
+        panel_config.write_text(content[:global_section.start(1)] + settings + content[global_section.end(1):])
+
+        self.configure_openbox_theme(self.target_root / "etc/xdg/openbox/LXDE/rc.xml")
+
+        greeter_config = self.target_root / "etc" / "lightdm" / "lightdm-gtk-greeter.conf"
+        if greeter_config.is_file():
+            greeter_content = greeter_config.read_text()
+            if "cursor-theme-name" not in greeter_content:
+                greeter_content = greeter_content.replace(
+                    "theme-name = Yaru-red-dark\n",
+                    "theme-name = Yaru-red-dark\nfont-name = Cantarell 10\ncursor-theme-name = Yaru\n",
+                    1,
+                )
+                greeter_config.write_text(greeter_content)
+        logger.info("Configured LXPanel with the system theme, 30 px height and 28 px icons")
+
+    def configure_openbox_theme(self, openbox_config: Path):
+        if not openbox_config.is_file():
+            raise RuntimeError("The default Openbox configuration is missing")
+        openbox_content, font_updates = re.subn(
+            r'(<font\s+place="(?:ActiveWindow|InactiveWindow|MenuHeader|MenuItem|(?:Active|Inactive)?OnScreenDisplay)"[^>]*>\s*'
+            r'<name>)[^<]*(</name>)',
+            r'\1Cantarell\2',
+            openbox_config.read_text(),
+        )
+        if font_updates < 5:
+            raise RuntimeError("Could not apply the Openbox font defaults")
+        theme_name = "AcorOS-Dark"
+        theme_file = self.target_root / "usr/share/themes" / theme_name / "openbox-3/themerc"
+        if not theme_file.is_file():
+            raise RuntimeError(f"Missing Openbox theme: {theme_file}")
+        openbox_content, theme_updates = re.subn(
+            r"(<theme>\s*<name>)[^<]*(</name>)",
+            rf"\g<1>{theme_name}\g<2>",
+            openbox_content,
+            count=1,
+        )
+        if not theme_updates:
+            raise RuntimeError("Could not set the Openbox theme")
+        openbox_config.write_text(openbox_content)
+
+    def configure_thunar_actions(self):
+        """Extend the distribution's actions for new XFCE accounts only."""
+        if self.config.get("desktop") != "xfce":
+            return
+        defaults = self.target_root / "etc/xdg/Thunar/uca.xml"
+        target = self.target_root / "etc/skel/xfce/.config/Thunar/uca.xml"
+        source = target if target.exists() else defaults
+        actions = ElementTree.parse(source).getroot() if source.exists() else ElementTree.Element("actions")
+        files = ("audio-files", "image-files", "other-files", "text-files", "video-files")
+        selections = files + ("directories",)
+        entries = [
+            ("admin-open", "Open as Administrator", "Browse this folder with administrator access",
+             "system-lock-screen", "/usr/libexec/acoros-thunar-admin open", "*", ("directories",)),
+            ("admin-edit", "Edit as Administrator", "Edit this file in Mousepad with administrator access",
+             "system-lock-screen", "/usr/libexec/acoros-thunar-admin edit", "*", ("text-files",)),
+            ("sha256", "Verify SHA256", "Calculate and compare a file checksum",
+             "security-high", "/usr/libexec/acoros-thunar-sha256", "*",
+             files),
+            ("mount-iso", "Mount ISO", "Mount this disk image read-only",
+             "media-optical", "/usr/bin/gnome-disk-image-mounter", "*.iso;*.ISO", ("other-files",)),
+            ("install-deb", "Install with AçorOS Software Center", "Review a local Debian package",
+             "system-software-install", "/usr/bin/acoros-software-center --install-deb",
+             "*.deb;*.DEB", ("other-files",)),
+            ("copy-path", "Copy Absolute Path", "Copy the full path to the clipboard",
+             "edit-copy", "/usr/libexec/acoros-thunar-file copy", "*", selections),
+            ("link", "Create Symbolic Link…", "Choose a name and destination for the link",
+             "insert-link", "/usr/libexec/acoros-thunar-file link", "*", selections),
+            ("executable", "Make Executable", "Give the file owner permission to execute this file",
+             "application-x-executable", "/usr/libexec/acoros-thunar-file executable", "*",
+             ("text-files", "other-files")),
+            ("search", "Search in This Folder", "Find files with Catfish",
+             "edit-find", "/usr/bin/catfish --path", "*", ("directories",)),
+            ("admin-terminal", "Open Terminal as Administrator", "Start an administrator shell in this folder",
+             "utilities-terminal", "/usr/libexec/acoros-thunar-file terminal", "*", ("directories",)),
+        ]
+        for key, name, description, icon, command, patterns, kinds in entries:
+            identifier = f"acoros-{key}"
+            if any(item.findtext("unique-id") == identifier for item in actions.findall("action")):
+                continue
+            action = ElementTree.SubElement(actions, "action")
+            for tag, value in (
+                ("icon", icon), ("name", name), ("unique-id", identifier),
+                ("command", command + " %f"), ("description", description),
+                ("patterns", patterns), ("range", "1-1"),
+            ):
+                ElementTree.SubElement(action, tag).text = value
+            for kind in kinds:
+                ElementTree.SubElement(action, kind)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        ElementTree.indent(actions)
+        ElementTree.ElementTree(actions).write(target, encoding="utf-8", xml_declaration=True)
+
+    def configure_qt_defaults(self):
+        """Prepare native Qt settings before copying the skeleton into the live home."""
+        desktop = self.config.get("desktop")
+        if desktop not in {"kde", "lxqt"}:
+            return
+
+        profile = self.target_root / "etc/skel" / desktop / ".config"
+        share = self.target_root / "usr/share"
+        # Keep Yaru first and resolve missing Qt actions through Breeze.
+        icon_index = share / "icons/Yaru-red-dark/index.theme"
+        icon_index.write_text(icon_index.read_text().replace(
+            "Inherits=Yaru-red,Yaru-dark,hicolor",
+            "Inherits=Yaru-red,Yaru-dark,breeze-dark,breeze,hicolor",
+        ))
+
+        if desktop == "lxqt":
+            config = profile / "openbox/rc.xml"
+            config.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.target_root / "etc/xdg/openbox/rc.xml", config)
+            self.configure_openbox_theme(config)
+            # Only pin applications installed in this image.
+            apps = share / "applications"
+            launchers = []
+            for choices in (("pcmanfm-qt",), ("firefox-esr", "firefox"), ("qterminal",)):
+                for name in choices:
+                    if (apps / f"{name}.desktop").is_file():
+                        launchers.append(f"/usr/share/applications/{name}.desktop")
+                        break
+            panel = profile / "lxqt/panel.conf"
+            entries = [f"apps\\{i}\\desktop={path}" for i, path in enumerate(launchers, 1)]
+            entries.append(f"apps\\size={len(launchers)}")
+            before, section = panel.read_text().split("[quicklaunch]\n", 1)
+            settings, separator, after = section.partition("\n[")
+            settings = re.sub(r"^apps\\.*\n", "", settings, flags=re.MULTILINE)
+            panel.write_text(before + "[quicklaunch]\n" + "\n".join(entries) + "\n"
+                             + settings + separator + after)
+            return
+
+        # KDE reads the actual color groups from kdeglobals on first login.
+        scheme = (share / "color-schemes/AcorOSRedDark.colors").read_text()
+        groups = scheme[scheme.index("[ColorEffects:Disabled]"):]
+        globals_file = profile / "kdeglobals"
+        defaults = globals_file.read_text().split("[ColorEffects:Disabled]", 1)[0]
+        globals_file.write_text(defaults.rstrip() + "\n\n" + groups)
+
+    def register_plasma_wallpapers(self, collection: Path, default_name: str):
+        wallpapers = self.target_root / "usr/share/wallpapers"
+        package = wallpapers / "AcorOSAtlantic"
+        images = package / "contents/images"
+        images.mkdir(parents=True, exist_ok=True)
+        metadata = {"KPlugin": {"Id": "AcorOSAtlantic", "Name": "AçorOS Atlantic"}}
+        (package / "metadata.json").write_text(json.dumps(metadata) + "\n")
+        for image in collection.iterdir():
+            if image.is_symlink() or not image.is_file() or image.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+                continue
+            link = wallpapers / image.name
+            if image.name == default_name and image.suffix.lower() == ".png":
+                # Plasma wallpaper packages index image files by resolution.
+                with image.open("rb") as stream:
+                    stream.seek(16)
+                    width, height = struct.unpack(">II", stream.read(8))
+                link = images / f"{width}x{height}.png"
+            if not link.exists() and not link.is_symlink():
+                link.symlink_to(os.path.relpath(image, link.parent))
 
     def configure_system_defaults(self):
         if self.chroot.mode == "mock":
@@ -361,21 +601,28 @@ class SystemCustomizer:
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(template.replace("@@ADMIN_GROUP@@", self.runtime["users"]["admin_group"]))
 
+    def configure_calamares_packages(self):
+        if (self.chroot.mode == "mock" or not self.config.get("with_calamares")
+                or "live_remove_packages" not in self.config):
+            return
+        policy = self.runtime["customization"]["calamares"]
+        relative = Path(policy["packages_config"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Invalid Calamares package configuration path")
+        packages_path = self.target_root / relative
+        packages_path.parent.mkdir(parents=True, exist_ok=True)
+        removals = self.config["live_remove_packages"]
+        packages_path.write_text(json.dumps({
+            "backend": policy["packages_backend"], "skip_if_no_internet": False,
+            "update_db": False, "update_system": False,
+            "operations": [{"remove": removals}] if removals else [],
+        }, indent=2) + "\n")
+
     def configure_calamares(self):
         if self.chroot.mode == "mock" or not self.config.get("with_calamares", False):
             return
         policy = self.runtime["customization"]["calamares"]
-
-        if "live_remove_packages" in self.config:
-            packages_path = self.target_root / policy["packages_config"]
-            if Path(policy["packages_config"]).is_absolute() or ".." in Path(policy["packages_config"]).parts:
-                raise ValueError("Invalid Calamares package configuration path")
-            packages_path.parent.mkdir(parents=True, exist_ok=True)
-            packages_path.write_text(json.dumps({
-                "backend": policy["packages_backend"], "skip_if_no_internet": False,
-                "update_db": False, "update_system": False,
-                "operations": [{"remove": self.config["live_remove_packages"]}] if self.config["live_remove_packages"] else [],
-            }, indent=2) + "\n")
+        self.configure_calamares_packages()
 
         def relative_path(value):
             path = Path(value)
@@ -486,6 +733,10 @@ class SystemCustomizer:
             "printf '%s' " + shlex.quote(entry) + ' > "$icon_path"',
             'chmod +x "$icon_path"',
             "if command -v gio >/dev/null 2>&1; then",
+            # PCManFM-Qt checks metadata::trust on executable desktop entries.
+            '    case ":${XDG_CURRENT_DESKTOP:-}:" in',
+            '        *:LXQt:*) gio set --type=string "$icon_path" metadata::trust true 2>/dev/null ;;',
+            '    esac',
             '    gio set --type=string "$icon_path" metadata::trusted true 2>/dev/null',
             "    if command -v sha256sum >/dev/null 2>&1; then",
             '        checksum=$(sha256sum "$icon_path" | cut -d\' \' -f1)',
@@ -534,12 +785,27 @@ class SystemCustomizer:
 
         policy = self.runtime["customization"]["branding"]
         base_name = self.config.get("base_distro", self.runtime["system"]["base_distro"]).capitalize()
-        context = {"base_name": base_name, "base_id": base_name.lower()}
+        context = {
+            "base_name": base_name,
+            "base_id": base_name.lower(),
+            "suite": self.config.get("suite", ""),
+            "version_id": self.config.get("version_id", self.config.get("suite", "")),
+        }
         context["pretty_name"] = policy["pretty_name"].format_map(context)
-        os_release = etc_dir / "os-release"
-        if not os_release.exists():
-            os_release.write_text(policy["os_release"].format_map(context))
-        (etc_dir / "issue").write_text(policy["issue"].format_map(context))
+        os_release = rootfs_destination(self.target_root, "etc/os-release")
+        if policy["replace_os_release"]:
+            # Keep the distribution identity when APT upgrades base-files.
+            self.chroot.run_in_chroot(["dpkg-divert", "--quiet", "--local", "--rename", "--add", "/etc/os-release"])
+        if policy["replace_os_release"] or not os_release.exists():
+            contents = policy["os_release"].format_map(context)
+            if os_release.is_symlink():
+                os_release.unlink()
+            os_release.write_text(contents, encoding="utf-8")
+        # base-files owns these as conffiles; keep them under dpkg's normal upgrade policy.
+        for path, template in (("etc/issue", policy["issue"]), ("etc/issue.net", policy["issue_net"])):
+            if template:
+                banner = rootfs_destination(self.target_root, path, follow_leaf=True)
+                banner.write_text(template.format_map(context), encoding="utf-8")
 
     def configure_machine_id(self):
         if self.chroot.mode == "mock":
@@ -674,7 +940,11 @@ class SystemCustomizer:
         if self.chroot.mode != 'mock':
             configure_session_audio(self.target_root, self.runtime, self.config.get('init_system', self.runtime['system']['init_system']))
             configure_desktop_integration(self.target_root, self.config, self.runtime)
+            self.configure_thunar_actions()
+            self.configure_qt_defaults()
         self.setup_live_users()
+        self.configure_budgie_wallpaper_defaults()
+        self.configure_lxde_defaults()
         self.configure_system_defaults()
         self.configure_dbus_launch()
         self.configure_branding()
@@ -799,36 +1069,43 @@ class SystemCustomizer:
             # locations. Unknown groups are kept under /usr/local/share so a
             # typo can never create an unexpected /<name> directory.
             destination_prefixes = {name: Path(destination) for name, destination in overlay["destinations"].items()}
+            profile_only = {Path(path) for path in overlay["profile_only"]}
 
             for source in custom_files_dir.rglob("*"):
-                if not source.is_file() or source.name == ".gitkeep":
+                if source.name == ".gitkeep" or not (source.is_symlink() or source.is_file()):
                     continue
                 relative = source.relative_to(custom_files_dir)
+                if relative in profile_only or not profile_only.isdisjoint(relative.parents):
+                    continue
                 group = relative.parts[0]
+                destination = None
                 if group == "calamares" and len(relative.parts) > 2 and relative.parts[1] in {"systemd", "non-systemd"}:
                     selector = relative.parts[1]
                     init_system = str(self.config.get("init_system", self.runtime["system"]["init_system"])).lower()
                     if (selector == "systemd") != (init_system == "systemd"):
                         continue
                     relative = Path("calamares") / Path(*relative.parts[2:])
-                if group == "plymouth":
+                if destination is None and group == "plymouth":
                     if relative == Path("plymouth/plymouthd.conf"):
                         destination = Path("etc/plymouth/plymouthd.conf")
                     elif len(relative.parts) > 2 and relative.parts[1] == "themes":
                         destination = Path("usr/share/plymouth") / Path(*relative.parts[1:])
                     else:
                         destination = Path("usr/share/plymouth") / Path(*relative.parts[1:])
-                elif group in overlay["rooted_groups"]:
+                elif destination is None and group in overlay["rooted_groups"]:
                     destination = relative
-                elif group in destination_prefixes:
+                elif destination is None and group in destination_prefixes:
                     destination = destination_prefixes[group] / Path(*relative.parts[1:])
-                else:
+                elif destination is None:
                     destination = Path(overlay["fallback"]) / relative
                 dest_path = rootfs_destination(self.target_root, destination)
                 if dest_path.is_symlink():
                     dest_path.unlink()
                 dest_path.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source, dest_path)
+                if source.is_symlink():
+                    dest_path.symlink_to(source.readlink())
+                else:
+                    shutil.copy2(source, dest_path)
 
         custom_files_list = list(self.config.get("custom_files", []))
         base_copy_files = self.config.get("base_copy_files", [])
@@ -876,21 +1153,71 @@ class SystemCustomizer:
         self.apply_theme_assets(self.chroot)
 
     def configure_artwork(self):
-        """Install custom Debian & Devuan Modern artwork."""
+        """Install the selected wallpaper and register optional desktop defaults."""
         if self.chroot.mode == "mock":
             return
         policy = self.runtime["customization"]["artwork"]
-        bg_dir = self.target_root / policy["directory"]
+        bg_dir = rootfs_destination(self.target_root, policy["directory"], follow_leaf=True)
         bg_dir.mkdir(parents=True, exist_ok=True)
         from deb_dev_builder.core.path_utils import resolve_from_project
         artwork_src = resolve_from_project(policy["source"])
         if artwork_src.exists():
-            shutil.copy2(artwork_src, bg_dir / policy["filename"])
+            wallpaper = bg_dir / policy["filename"]
+            if wallpaper.is_symlink():
+                wallpaper.unlink()
+            shutil.copy2(artwork_src, wallpaper)
 
             default_wp = bg_dir / policy["default_link"]
             if default_wp.exists() or default_wp.is_symlink():
                 default_wp.unlink()
-            default_wp.symlink_to(Path("/") / policy["directory"] / policy["filename"])
+            target_wallpaper = Path("/") / policy["directory"] / policy["filename"]
+            default_wp.symlink_to(target_wallpaper)
+            if self.config.get("desktop") == "xfce":
+                priority = policy["desktop_background_priority"]
+                if priority:
+                    self.chroot.run_in_chroot([
+                        "update-alternatives", "--install",
+                        "/usr/share/images/desktop-base/desktop-background",
+                        "desktop-background", str(target_wallpaper), str(priority),
+                    ])
+                fallback = policy["xfce_fallback"]
+                if fallback:
+                    # Xfdesktop 4.20 can fall back to its bundled image on a new monitor.
+                    destination = rootfs_destination(self.target_root, fallback)
+                    self.chroot.run_in_chroot([
+                        "dpkg-divert", "--quiet", "--local", "--rename", "--add", f"/{fallback}",
+                    ])
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.unlink(missing_ok=True)
+                    destination.symlink_to(target_wallpaper)
+
+        desktop = self.config.get("desktop")
+        if desktop == "kde" and bg_dir.is_dir():
+            self.register_plasma_wallpapers(bg_dir, policy["filename"])
+        if desktop in {"budgie", "cinnamon", "gnome", "gnome-flashback", "mate"}:
+            collection = ElementTree.Element("wallpapers")
+            for image in sorted(bg_dir.iterdir()):
+                if image.is_symlink() or not image.is_file() or image.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+                    continue
+                entry = ElementTree.SubElement(collection, "wallpaper")
+                ElementTree.SubElement(entry, "name").text = (
+                    "AçorOS Atlantic" if image.name == policy["filename"] else image.stem.replace("-", " ").title()
+                )
+                ElementTree.SubElement(entry, "filename").text = str(Path("/") / policy["directory"] / image.name)
+                ElementTree.SubElement(entry, "options").text = "zoom"
+            catalog_key = {
+                "budgie": "budgie_wallpaper_collection",
+                "mate": "mate_wallpaper_collection",
+            }.get(desktop, "cinnamon_wallpaper_collection")
+            destination = rootfs_destination(self.target_root, policy[catalog_key])
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            for catalog in destination.parent.glob("*.xml"):
+                if catalog != destination:
+                    catalog.unlink()
+            if destination.is_symlink():
+                destination.unlink()
+            ElementTree.indent(collection)
+            ElementTree.ElementTree(collection).write(destination, encoding="utf-8", xml_declaration=True)
 
         compat = policy["xfce_default_backdrop"]
         if self.config.get("desktop") == "xfce" and self.config.get("distro") in compat["distributions"]:

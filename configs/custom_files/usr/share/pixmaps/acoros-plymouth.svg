@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17171c"/><stop offset=".58" stop-color="#21171d"/><stop offset="1" stop-color="#35171f"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#da4453" stop-opacity=".22"/><stop offset="1" stop-color="#da4453" stop-opacity="0"/></radialGradient>
+    <linearGradient id="accent"><stop stop-color="#da4453"/><stop offset="1" stop-color="#f3a5ae"/></linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sea)"/>
+  <ellipse cx="1450" cy="520" rx="560" ry="500" fill="url(#glow)"/>
+  <g fill="none" stroke="#da4453" opacity=".14"><circle cx="1450" cy="520" r="220"/><circle cx="1450" cy="520" r="310"/><circle cx="1450" cy="520" r="400"/><path d="M0 845h1920M0 858h1920"/></g>
+  <g transform="translate(270 357) scale(3.2)">
+    <circle cx="32" cy="32" r="29" fill="#17171c" stroke="url(#accent)" stroke-width="2"/>
+    <path d="M12 37c7-1 13-7 18-14 3-4 8-7 14-7-2 2-3 5-2 7 3 0 7 2 9 5-5-1-8 1-10 5-3 6-7 10-14 13l4-8c-6 2-13 2-19-1Z" fill="#f3a5ae"/>
+    <path d="M14 44c10 5 20 6 36-2-4 7-11 11-18 11-8 0-14-3-18-9Z" fill="#b63747"/>
+    <circle cx="41" cy="24" r="1.5" fill="#17171c"/>
+  </g>
+  <rect x="285" y="660" width="84" height="5" rx="2.5" fill="url(#accent)"/>
+  <g fill="#f5f1f2" font-family="sans-serif">
+    <text x="282" y="735" font-size="54" font-weight="600" letter-spacing="3">AçorOS</text>
+    <text x="285" y="780" font-size="20" fill="#e2d5d8" letter-spacing="7">ATLANTIC EDITION</text>
+  </g>
+</svg>

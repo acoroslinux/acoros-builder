@@ -1,0 +1,7 @@
+#!/bin/sh
+[ "$(stat -f -c %T /)" = btrfs ] || exit 0
+cat <<'EOF'
+if [ -f "${prefix}/acoros-recovery.cfg" ]; then
+    source "${prefix}/acoros-recovery.cfg"
+fi
+EOF

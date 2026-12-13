@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+if [ "$(/usr/bin/id -u)" -ne 0 ]; then
+    echo "Administrator authentication is required." >&2
+    exit 1
+fi
+
+if [ -d /run/systemd/system ] || [ -e /run/live/medium ] || /usr/bin/grep -qw 'boot=live' /proc/cmdline; then
+    echo "The cron TRIM job requires an installed system without systemd." >&2
+    exit 1
+fi
+
+if ! command -v fstrim >/dev/null || [ ! -d /etc/cron.weekly ] || ! pidof -q cron crond; then
+    echo "A running cron service and fstrim are required." >&2
+    exit 1
+fi
+
+job=/etc/cron.weekly/acoros-fstrim
+if [ -x /etc/cron.weekly/fstrim ] || [ -x "$job" ]; then
+    exit 0
+fi
+
+temporary=$(/usr/bin/mktemp /etc/cron.weekly/.acoros-fstrim.XXXXXX)
+trap '/usr/bin/rm -f -- "$temporary"' EXIT
+/usr/bin/cat > "$temporary" <<'JOB'
+#!/bin/sh
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+exec fstrim --all --quiet-unsupported
+JOB
+/usr/bin/chmod 0755 "$temporary"
+/usr/bin/ln -T -- "$temporary" "$job"

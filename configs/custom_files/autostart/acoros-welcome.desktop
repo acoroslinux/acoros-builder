@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=AçorOS Welcome
+Name[de]=Willkommen bei AçorOS
+Name[es]=Bienvenida a AçorOS
+Name[fr]=Bienvenue dans AçorOS
+Name[it]=Benvenuto in AçorOS
+Name[ja]=AçorOS へようこそ
+Name[ko]=AçorOS에 오신 것을 환영합니다
+Name[pt]=Boas-vindas ao AçorOS
+Name[pt_BR]=Boas-vindas ao AçorOS
+Name[ru]=Добро пожаловать в AçorOS
+Name[zh_CN]=欢迎使用 AçorOS
+TryExec=/usr/bin/acoros-software-center
+Exec=/usr/bin/acoros-software-center --welcome --autostart
+Icon=acoros-welcome
+StartupWMClass=acoros-welcome
+Terminal=false
+NoDisplay=true

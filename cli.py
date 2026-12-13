@@ -21,6 +21,7 @@ from deb_dev_builder.core.container_engine import ContainerEngineError
 from deb_dev_builder.core.config_loader import ConfigLoader, ConfigLoaderError
 from deb_dev_builder.core.runtime_config import load_runtime, RuntimeConfigError, catalog_document_paths
 from deb_dev_builder.core.path_utils import resolve_from_project
+from deb_dev_builder.core.build_logging import run_with_build_log
 
 
 def _available_profiles(config_root: Path, category: str, profile_key: str = None):
@@ -533,10 +534,17 @@ def main():
         artifact = orchestrator.build(output_name=args.output)
     except (BuildOrchestratorError, ToolchainManagerError, APTManagerError, ChrootManagerError, ISOEngineError, DiskEngineError, ContainerEngineError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"❌ Error: {exc}", file=sys.stderr)
+        if isinstance(exc, subprocess.CalledProcessError):
+            for output, stream in ((exc.stdout, sys.stdout), (exc.stderr, sys.stderr)):
+                if output:
+                    text = output.decode(errors="replace") if isinstance(output, bytes) else output
+                    print(text, file=stream, end="" if text.endswith("\n") else "\n")
         sys.exit(1)
 
     print(f"🎉 Build completed successfully! Output: {artifact}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    if {"-h", "--help", "--list-options"}.intersection(sys.argv[1:]):
+        sys.exit(main())
+    sys.exit(run_with_build_log(main, resolve_from_project("output")))

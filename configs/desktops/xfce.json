@@ -5,14 +5,44 @@
   "packages": [
     "xfce4",
     "xfce4-goodies",
+    "xfce4-whiskermenu-plugin",
+    "xfce4-pulseaudio-plugin",
+    "xfce4-power-manager-plugins",
     "lightdm",
     "lightdm-gtk-greeter",
     "xfce4-terminal",
+    "catfish",
+    "xclip",
+    "pkexec",
     "xfce4-power-manager",
     "xfce4-notifyd",
     "gnome-themes-extra",
+    "gtk2-engines-murrine",
+    "breeze-icon-theme",
+    "gvfs-backends",
+    "gnome-disk-utility",
+    "python3-gi",
+    "gir1.2-gtk-3.0",
+    "mousepad",
     "thunar-volman",
     "light-locker"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/acoros-thunar-file.py",
+      "destination": "usr/libexec/acoros-thunar-file",
+      "permissions": "0755"
+    },
+    {
+      "source": "configs/assets/acoros-thunar-sha256.py",
+      "destination": "usr/libexec/acoros-thunar-sha256",
+      "permissions": "0755"
+    },
+    {
+      "source": "configs/assets/acoros-thunar-admin.py",
+      "destination": "usr/libexec/acoros-thunar-admin",
+      "permissions": "0755"
+    }
   ],
   "exclude_packages": [
     "polkit-kde-agent-1",

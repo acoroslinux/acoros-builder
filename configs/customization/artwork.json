@@ -1,8 +1,13 @@
 {
-  "source": "artwork/wallpapers/deb-dev-modern.jpg",
-  "directory": "usr/share/backgrounds",
-  "filename": "deb-dev-modern.jpg",
+  "source": "configs/custom_files/backgrounds/acoros-yaru-dark-default.png",
+  "directory": "usr/share/backgrounds/atlantic",
+  "filename": "acoros-yaru-dark-default.png",
   "default_link": "default-wallpaper.png",
+  "desktop_background_priority": 100,
+  "cinnamon_wallpaper_collection": "usr/share/gnome-background-properties/atlantic.xml",
+  "budgie_wallpaper_collection": "usr/share/gnome-background-properties/atlantic.xml",
+  "mate_wallpaper_collection": "usr/share/mate-background-properties/atlantic.xml",
+  "xfce_fallback": "usr/share/backgrounds/xfce/xfce-x.svg",
   "xfce_default_backdrop": {
     "distributions": ["devuan-ceres"],
     "path": "usr/share/images/desktop-base/default",

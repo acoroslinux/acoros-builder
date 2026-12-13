@@ -6,9 +6,32 @@
     "lxde",
     "lightdm",
     "lightdm-gtk-greeter",
+    "gtk2-engines-murrine",
+    "fonts-cantarell",
+    "python3-gi",
+    "gir1.2-gtk-3.0",
+    "gsettings-desktop-schemas",
+    "xdg-desktop-portal-gtk",
     "lxpolkit",
     "xfce4-power-manager",
     "light-locker"
+  ],
+  "exclude_packages": [
+    "systemsettings"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/99_acoros-lxde.gschema.override",
+      "destination": "usr/share/glib-2.0/schemas/99_acoros-lxde.gschema.override"
+    },
+    {
+      "source": "configs/assets/acoros-lxde-appearance.py",
+      "destination": "usr/libexec/acoros-lxde-appearance.py"
+    },
+    {
+      "source": "configs/assets/acoros-lxde-appearance.desktop",
+      "destination": "etc/xdg/autostart/acoros-lxde-appearance.desktop"
+    }
   ],
   "supported_suites": [
     "bookworm",

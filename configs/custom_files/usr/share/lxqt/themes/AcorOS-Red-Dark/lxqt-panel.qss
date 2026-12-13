@@ -1,0 +1,33 @@
+LXQtPanel #BackgroundWidget {
+    background: #222222;
+    border-top: 1px solid #141414;
+}
+Plugin, LXQtPanelPlugin { color: #f5f5f5; }
+Plugin QToolButton, LXQtPanelPlugin QToolButton {
+    background: transparent;
+    border: 0;
+    padding: 2px;
+    color: #f5f5f5;
+}
+#MainMenu, #FancyMenu {
+    qproperty-icon: url(/usr/share/pixmaps/acoros.png);
+    padding: 2px 6px;
+}
+Plugin QToolButton:hover, LXQtPanelPlugin QToolButton:hover,
+#MainMenu:hover, #FancyMenu:hover { background: #414141; }
+#TaskBar QToolButton:on, #DesktopSwitch QToolButton:on {
+    background: #393939;
+    border-bottom: 3px solid #ef526e;
+}
+#TaskBar QToolButton[urgent="true"] { background: #a92440; }
+QMenu, LXQtFancyMenuWindow, QToolTip {
+    background: #292929;
+    color: #f5f5f5;
+    border: 1px solid #151515;
+    padding: 4px;
+}
+QMenu::item { padding: 5px 26px; }
+QMenu::item:selected, #MainMenu ActionView::item:selected,
+#FancyMenu QListView::item:selected { background: #ca2c49; color: white; }
+QMenu::separator { height: 1px; background: #494949; margin: 4px; }
+QMenu::item:disabled { color: #aaaaaa; }

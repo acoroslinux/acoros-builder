@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Atlantic
+Description=AçorOS Atlantic Splash Theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/atlantic
+ScriptFile=/usr/share/plymouth/themes/atlantic/atlantic.script

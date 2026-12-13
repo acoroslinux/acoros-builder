@@ -7,7 +7,7 @@
    viewBox="0 0 16 16"
    version="1.1"
    id="svg5"
-   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
    sodipodi:docname="utilities-log-viewer.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -24,43 +24,83 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="px"
      showgrid="false"
-     inkscape:zoom="45.5625"
-     inkscape:cx="8"
+     inkscape:zoom="50.6875"
+     inkscape:cx="7.9901356"
      inkscape:cy="8"
      inkscape:window-width="1920"
-     inkscape:window-height="937"
+     inkscape:window-height="1014"
      inkscape:window-x="0"
-     inkscape:window-y="32"
+     inkscape:window-y="0"
      inkscape:window-maximized="1"
      inkscape:current-layer="svg5" />
   <defs
      id="defs2" />
   <rect
-     style="fill:#325f78;fill-opacity:1;stroke-width:1.14286;stroke-linecap:square"
+     style="fill:#dfdfdf;fill-opacity:1;stroke-width:1.14286;stroke-linecap:square"
      id="rect396"
      width="16"
      height="16"
      x="0"
      y="0"
      ry="4" />
-  <rect
-     style="opacity:0.2;fill:#000000;fill-opacity:1"
-     id="rect1"
-     width="12"
-     height="12"
-     x="2"
-     y="2"
-     ry="2" />
   <path
-     d="m 7,3.49585 v 6.999974 H 9 V 3.49585 Z m 0,8.000286 v 1.999993 h 2 v -1.999993 z"
-     id="path2"
-     style="opacity:0.2;fill:#000000;stroke-width:0.88851" />
+     id="path1-6"
+     style="fill:#000000;opacity:0.1"
+     d="M 3.4785156,3.500434 C 3.3828125,3.5072699 3,3.562934 3,4.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 2 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -2 c 0,0 -0.00781,-9.766e-4 -0.021484,0 z m 4,0 C 7.3828125,3.5072699 7,3.562934 7,4.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 5 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -5 c 0,0 -0.00781,-9.766e-4 -0.021484,0 z m 0,2 C 7.3828125,5.50727 7,5.562934 7,6.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 3 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -3 c 0,0 -0.00781,-9.766e-4 -0.021484,0 z m -4,2 C 3.3828125,7.50727 3,7.562934 3,8.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 2 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -2 c 0,0 -0.00781,-9.77e-4 -0.021484,0 z m 4,0 C 7.3828125,7.50727 7,7.562934 7,8.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 5 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -5 c 0,0 -0.00781,-9.77e-4 -0.021484,0 z m 0,2 C 7.3828125,9.50727 7,9.562934 7,10.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 3 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -3 c 0,0 -0.00781,-9.77e-4 -0.021484,0 z m -4,2 C 3.3828125,11.50727 3,11.562934 3,12.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 2 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -2 c 0,0 -0.00781,-9.77e-4 -0.021484,0 z m 4,0 C 7.3828125,11.50727 7,11.562934 7,12.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 5 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -5 c 0,0 -0.00781,-9.77e-4 -0.021484,0 z m 0,2 C 7.3828125,13.50727 7,13.562934 7,14.000434 c 0,0.5 0.5,0.5 0.5,0.5 h 3 c 0,0 0.5,0 0.5,-0.5 0,-0.5 -0.5,-0.5 -0.5,-0.5 h -3 c 0,0 -0.00781,-9.77e-4 -0.021484,0 z" />
   <path
-     d="M 7,3 V 9.999974 H 9 V 3 Z m 0,8.000286 v 1.999993 h 2 v -1.999993 z"
-     id="path1"
-     style="fill:#ffffff;stroke-width:0.88851" />
+     style="fill:#e64a19"
+     d="m 3.5,7 h 2 C 5.5,7 6,7 6,7.5 6,8 5.5,8 5.5,8 h -2 C 3.5,8 3,8 3,7.5 3,7 3.5,7 3.5,7 Z"
+     id="path1" />
+  <path
+     style="fill:#bf360c"
+     d="m 7.5,9 h 3 C 10.5,9 11,9 11,9.5 11,10 10.5,10 10.5,10 h -3 C 7.5,10 7,10 7,9.5 7,9 7.5,9 7.5,9 Z m 0,-2 h 5 C 12.5,7 13,7 13,7.5 13,8 12.5,8 12.5,8 h -5 C 7.5,8 7,8 7,7.5 7,7 7.5,7 7.5,7 Z"
+     id="path2" />
+  <path
+     style="fill:#42a5f5"
+     d="m 3.5,11 h 2 C 5.5,11 6,11 6,11.5 6,12 5.5,12 5.5,12 h -2 C 3.5,12 3,12 3,11.5 3,11 3.5,11 3.5,11 Z m 0,-8 h 2 C 5.5,3 6,3 6,3.5 6,4 5.5,4 5.5,4 h -2 C 3.5,4 3,4 3,3.5 3,3 3.5,3 3.5,3 Z"
+     id="path3"
+     sodipodi:nodetypes="ccsccscccsccsc" />
+  <path
+     style="fill:#1e88e5"
+     d="m 7.5,13 h 3 c 0,0 0.5,0 0.5,0.5 0,0.5 -0.5,0.5 -0.5,0.5 h -3 C 7.5,14 7,14 7,13.5 7,13 7.5,13 7.5,13 Z m 0,-2 h 5 c 0,0 0.5,0 0.5,0.5 0,0.5 -0.5,0.5 -0.5,0.5 h -5 C 7.5,12 7,12 7,11.5 7,11 7.5,11 7.5,11 Z m 0,-6 h 3 C 10.5,5 11,5 11,5.5 11,6 10.5,6 10.5,6 h -3 C 7.5,6 7,6 7,5.5 7,5 7.5,5 7.5,5 Z m 0,-2 h 5 C 12.5,3 13,3 13,3.5 13,4 12.5,4 12.5,4 h -5 C 7.5,4 7,4 7,3.5 7,3 7.5,3 7.5,3 Z"
+     id="path4"
+     sodipodi:nodetypes="ccsccscccsccscccsccscccsccsc" />
   <path
      id="rect639"
-     style="fill:#ffffff;stroke-linecap:square;opacity:0.1"
+     style="fill:#ffffff;stroke-linecap:square;opacity:0.2"
      d="M 4 0 C 1.7840022 0 0 1.7840022 0 4 L 0 5 C 0 2.7840022 1.7840022 1 4 1 L 12 1 C 14.215998 1 16 2.7840022 16 5 L 16 4 C 16 1.7840022 14.215998 0 12 0 L 4 0 z " />
+  <g
+     id="g11"
+     transform="translate(0,1)">
+    <path
+       id="path9"
+       style="baseline-shift:baseline;display:inline;overflow:visible;opacity:0.2;vector-effect:none;fill:#000000;enable-background:accumulate;stop-color:#000000"
+       d="m 11.283203,9.2167969 -0.566406,0.5664062 2,1.9999999 0.566406,-0.566406 z" />
+    <path
+       id="path11"
+       style="baseline-shift:baseline;display:inline;overflow:visible;opacity:0.2;vector-effect:none;fill:#000000;stroke-linecap:round;enable-background:accumulate;stop-color:#000000"
+       d="m 13,10.5 a 1,1 0 0 0 -0.707031,0.292969 1,1 0 0 0 0,1.414062 l 2,2 a 1,1 0 0 0 1.414062,0 1,1 0 0 0 0,-1.414062 l -2,-2 A 1,1 0 0 0 13,10.5 Z" />
+    <path
+       style="fill:none;stroke:#78909c;stroke-width:0.8"
+       d="M 13,11 11,9"
+       id="path5" />
+    <path
+       style="opacity:0.1;fill:#000000"
+       d="m 8,1.5 c 2.8,0 5,2.2 5,5 0,2.8 -2.2,5 -5,5 -2.8,0 -5,-2.2 -5,-5 0,-2.8 2.2,-5 5,-5 z m 0,1 c -2.2,0 -4,1.8 -4,4 0,2.2 1.8,4 4,4 2.2,0 4,-1.8 4,-4 0,-2.2 -1.8,-4 -4,-4 z"
+       id="path6-6" />
+    <circle
+       style="opacity:0.3;fill:#ffffff"
+       cx="8"
+       cy="6"
+       r="4.5"
+       id="circle5" />
+    <path
+       style="fill:#4f4f4f"
+       d="m 8,1 c 2.8,0 5,2.2 5,5 0,2.8 -2.2,5 -5,5 C 5.2,11 3,8.8 3,6 3,3.2 5.2,1 8,1 Z M 8,2 C 5.8,2 4,3.8 4,6 4,8.2 5.8,10 8,10 10.2,10 12,8.2 12,6 12,3.8 10.2,2 8,2 Z"
+       id="path6" />
+    <path
+       style="fill:none;stroke:#795548;stroke-width:2;stroke-linecap:round"
+       d="M 15,13 13,11"
+       id="path7" />
+  </g>
 </svg>

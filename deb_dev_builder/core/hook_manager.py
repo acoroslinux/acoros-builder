@@ -78,6 +78,7 @@ class HookManager:
             "CHROOT_PATH": str(self.target_root),
             "BUILD_ARCH": arch,
             "BUILD_DESKTOP": str(self.config.get("desktop") or ""),
+            "BUILD_EXCLUDE_PACKAGES": " ".join(self.config.get("build_exclude_packages", [])),
             "HOOK_PHASE": stage,
             "DEB_DEV_HOOK_PHASE": stage,
             "DEB_DEV_HOOK_SCOPE": "chroot" if stage == "chroot" else "host",

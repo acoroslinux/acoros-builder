@@ -131,6 +131,7 @@ class ISOEngine:
         kernel_params = self._get_kernel_params()
         desktop = str(self.config.get("desktop", self.runtime["desktop"]["fallback_session"])).upper()
         distro = str(self.config.get("distro_name", self.config.get("distro", self.runtime["system"]["base_distro"].capitalize())))
+        boot_title = self.runtime["customization"]["branding"]["boot_title"].format(distro=distro)
         arch = self.arch
         keymap = self.config.get("keymap", self.runtime["artifacts"]["iso"]["keymap"])
         locale = self.config.get("locale", self.config.get("system", {}).get("locale", self.runtime["system"]["locale"]))
@@ -139,8 +140,8 @@ class ISOEngine:
         return {
             "@@VOL_ID@@": iso_label,
             "@@ISO_LABEL@@": iso_label,
-            "@@BOOT_TITLE@@": f"{distro} Modern",
-            "@@DISTRO_NAME@@": f"{distro} Modern",
+            "@@BOOT_TITLE@@": boot_title,
+            "@@DISTRO_NAME@@": boot_title,
             "@@DESKTOP@@": desktop,
             "@@ARCH@@": arch,
             "@@KERNEL_PARAMS@@": kernel_params,

@@ -1,8 +1,8 @@
-# Deb-Dev-Builder
+# AçorOS Builder
 
-**Modular and Dynamic Debian & Devuan Linux ISO & Image Builder**
+**Modular Debian and Devuan Linux image builder**
 
-`deb-dev-builder` is a Python-based build system for creating customized Debian & Devuan Linux live ISOs, raw disk images, rootfs tarballs, and OCI container images. It follows the same modular, profile-driven architecture as its sibling builders (`gentoo-builder`, `fedora-builder`, `arch-builder`, `void-builder`) while embracing Debian & Devuan ecosystems (`mmdebstrap`, `debootstrap`, `dpkg`, `apt`, `live-boot`, `live-config`, `systemd`, `sysvinit`, `openrc`, `runit`).
+`AçorOS Builder` is a Python-based build system for creating customized Debian and Devuan live ISOs, raw disk images, rootfs tarballs and OCI container images. It uses Debian and Devuan tools including `mmdebstrap`, `debootstrap`, `dpkg`, `apt`, `live-boot`, `live-config`, `systemd`, `sysvinit`, `openrc` and `runit`.
 
 ---
 
@@ -25,6 +25,44 @@
 ---
 
 ## Quick Start
+
+### AçorOS
+
+AçorOS uses Debian and Devuan as its supported base distributions. Branding is
+applied by the builder's shared customization layer, so select a Debian or
+Devuan release profile with `--distro`; there is no AçorOS distribution
+profile. The first desktop target is XFCE with LightDM. Debian uses systemd;
+Devuan uses its selected init system.
+
+The Atlantic identity includes an original goshawk mark, a 25-image Azores
+wallpaper collection, light and dark GTK 2, GTK 3 and GTK 4 styles, and matching
+light and dark icon themes with broad Palette coverage. The Qt color schemes,
+XFCE window decorations, LightDM greeter, GRUB, Plymouth and graphical installer
+share the Atlantic branding. Shared source
+assets live in `configs/custom_files/` and are copied into their conventional
+system locations. See the [wallpaper collection](docs/wallpaper-collection.md)
+and [appearance themes](docs/appearance.md). The first AçorOS Software Center
+prototype uses Aurora UI, an APT-only backend, and a paged local catalog; see
+the [software center notes](docs/software-center.md).
+
+The builder diverts the `base-files` link at `/etc/os-release` so AçorOS
+identity survives `base-files` upgrades. Debian or Devuan identity remains
+available through `/usr/lib/os-release`, and the base version codename remains
+visible in `/etc/os-release`. Login banners remain ordinary `base-files`
+conffiles and follow the configured APT conffile policy.
+
+```bash
+python3 cli.py amd64 --distro debian-13 --variant live --desktop xfce \
+  --with-debian-installer --format iso --mode real --validate
+
+sudo python3 cli.py amd64 --distro debian-13 --variant live --desktop xfce \
+  --with-debian-installer --format iso --mode real
+```
+
+For a Devuan base, select a Devuan release profile and a compatible init
+system, for example `--distro devuan-6 --init-system sysvinit`.
+
+### Other build profiles
 
 ```bash
 # Simulate a Debian 12 GNOME ISO build (no root required)

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AçorOS GRUB Repair
+NoDisplay=true
+TryExec=/usr/bin/acoros-software-center
+Exec=/usr/bin/acoros-software-center --grub-repair
+Icon=acoros-grub-repair
+StartupWMClass=acoros-grub-repair
+Terminal=false

@@ -30,7 +30,7 @@ def main():
     view.engine().addImportPath(str(args.qml_import_path.resolve()))
     view.setResizeMode(QQuickView.ResizeMode.SizeRootObjectToView)
     view.resize(width, height)
-    source = Path(__file__).resolve().parents[1] / 'configs/custom_files/calamares/branding/deb-dev-modern/show.qml'
+    source = Path(__file__).resolve().parents[1] / 'configs/custom_files/calamares/branding/Atlantic/show.qml'
     view.setSource(QUrl.fromLocalFile(str(source)))
     if view.status() == QQuickView.Status.Error:
         raise RuntimeError('\n'.join(error.toString() for error in view.errors()))

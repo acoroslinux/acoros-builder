@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.acoros.Updates1
+Exec=/usr/bin/python3 -I /usr/lib/acoros-software-center/acoros_store/update_service.py
+User=root

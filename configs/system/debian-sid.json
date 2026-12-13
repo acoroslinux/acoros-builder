@@ -2,8 +2,9 @@
   "distro": "debian-sid",
   "distro_name": "Debian GNU/Linux (Sid Unstable)",
   "base_distro": "debian",
-  "system": {"hostname": "debian-sid", "iso_label": "DEBIAN_SID"},
+  "system": {"hostname": "acoros-live", "iso_label": "ACOROS_LIVE"},
   "suite": "sid",
+  "version_id": "sid",
   "mirror": "http://deb.debian.org/debian",
   "components": ["main", "contrib", "non-free", "non-free-firmware"]
 }

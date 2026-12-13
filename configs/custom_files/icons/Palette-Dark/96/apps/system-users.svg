@@ -44,7 +44,7 @@
      y="7"
      ry="18" />
   <rect
-     style="fill:#009587;fill-opacity:1;stroke-width:6;stroke-linecap:square"
+     style="fill:#004540;fill-opacity:1;stroke-width:6;stroke-linecap:square"
      id="rect396"
      width="84"
      height="84"
@@ -61,6 +61,6 @@
      d="M 48 21 C 41.923606 21 37 25.925806 37 32 C 37 38.074194 41.923606 43 48 43 C 54.076394 43 59 38.074194 59 32 C 59 25.925806 54.076394 21 48 21 z M 48 49 C 27.002121 49.0126 27 62.292969 27 62.292969 L 27 67.691406 C 27 67.691406 30.876914 76 48 76 C 65.123086 76 69 67.691406 69 67.691406 L 69 62.292969 C 69 62.292969 68.999685 48.991693 48.003906 49 L 48 49 z " />
   <path
      id="path1040"
-     style="opacity:0.2;fill:#ffffff;stroke-width:6;stroke-linecap:square"
+     style="opacity:0.1;fill:#ffffff;stroke-width:6;stroke-linecap:square"
      d="M 24,6 C 14.02803,6 6,14.02803 6,24 v 1 C 6,15.02801 14.02801,7 24,7 h 48 c 9.97199,0 18,8.02801 18,18 V 24 C 90,14.02803 81.971968,6 72,6 Z" />
 </svg>

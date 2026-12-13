@@ -1,4 +1,5 @@
 """Check session wiring and lifecycle without starting a graphical server."""
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -13,6 +14,16 @@ from deb_dev_builder.core.orchestrator import BuildOrchestrator
 
 
 POLICY = load_runtime()['desktop']['integration']
+
+
+def test_session_policies_reference_selectable_desktop_profiles():
+    root = ConfigLoader().config_root / 'desktops'
+    profiles = {path.stem for path in root.glob('*.json')
+                if json.loads(path.read_text(encoding='utf-8')).get('desktop') == path.stem}
+    runtime = load_runtime()['desktop']
+    assert set(runtime['session_candidates']) <= profiles
+    for key in ('minimal_desktops', 'additional_wayland', 'native_wayland', 'x11_sessions', 'native_seeds'):
+        assert set(POLICY[key]) <= profiles
 
 
 @pytest.mark.parametrize('distro', ['debian-14', 'debian-testing', 'debian-sid', 'devuan-testing', 'devuan-ceres'])
@@ -81,7 +92,7 @@ def test_complete_x11_sessions_are_selectable_and_keep_native_examples(tmp_path,
         assert target.read_text() == 'User configuration\n'
 
 
-@pytest.mark.parametrize('desktop', ['labwc', 'wayfire', 'weston', 'phosh', 'lomiri', 'budgie'])
+@pytest.mark.parametrize('desktop', ['labwc', 'wayfire', 'budgie'])
 def test_additional_wayland_sessions_have_bus_and_keyboard_plumbing(tmp_path, desktop):
     prepare(tmp_path)
     example = tmp_path / 'usr/share/doc/wayfire/examples/wayfire.ini'

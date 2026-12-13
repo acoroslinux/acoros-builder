@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AçorOS Link Viewer
+NoDisplay=true
+TryExec=/usr/bin/acoros-software-center
+Exec=/usr/bin/env PYTHONPATH=/usr/lib/acoros-software-center /usr/bin/python3 -m acoros_store.link_viewer %u
+Icon=acoros-link-viewer
+StartupWMClass=acoros-link-viewer
+Terminal=false

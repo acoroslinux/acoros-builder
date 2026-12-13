@@ -118,9 +118,9 @@ def test_audit_rejects_ignored_options_missing_modules_and_unsafe_sequences(nati
     elif problem == "formatter":
         (root / runtime["build"]["installer_audit"]["filesystem_tools"]["f2fs"]).unlink()
     elif problem == "branding-image":
-        (config / "branding/deb-dev-modern/slide_speed.jpg").unlink()
+        (config / "branding/Atlantic/slide_speed.jpg").unlink()
     elif problem == "branding-format":
-        (config / "branding/deb-dev-modern/slide_speed.jpg").write_bytes(b'\x89PNG\r\n\x1a\n')
+        (config / "branding/Atlantic/slide_speed.jpg").write_bytes(b'\x89PNG\r\n\x1a\n')
     else:
         settings = yaml.safe_load((config / "settings.conf").read_text())
         jobs = next(stage["exec"] for stage in settings["sequence"] if "exec" in stage)

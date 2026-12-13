@@ -2,10 +2,23 @@
   "desktop": "kde",
   "display_manager": "sddm",
   "session_type": "both",
+  "exclude_packages": [
+    "konqueror",
+    "plasma-welcome",
+    "plasma-discover",
+    "plasma-discover-backend-fwupd"
+  ],
+  "custom_files": [
+    {
+      "source": "configs/assets/atlantic-sddm",
+      "destination": "usr/share/sddm/themes/acoros"
+    }
+  ],
   "packages": [
     "kde-plasma-desktop",
     "plasma-workspace",
     "sddm",
+    "sddm-theme-breeze",
     "xserver-xorg",
     "xserver-xorg-video-all",
     "xserver-xorg-video-vmware",
@@ -15,9 +28,13 @@
     "plasma-nm",
     "plasma-pa",
     "powerdevil",
+    "fwupd",
     "polkit-kde-agent-1",
     "xdg-desktop-portal-kde",
     "konsole",
-    "dolphin"
+    "dolphin",
+    "fonts-cantarell",
+    "breeze",
+    "kde-config-gtk-style"
   ]
 }

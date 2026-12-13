@@ -1,0 +1,3 @@
+# Keep the Atlantic collection as the MATE system wallpaper catalog.
+path-exclude=/usr/share/mate-background-properties/*.xml
+path-include=/usr/share/mate-background-properties/atlantic.xml

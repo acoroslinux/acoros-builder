@@ -28,7 +28,7 @@ def test_theme_overlay_preserves_native_accessibility_and_generated_hooks(tmp_pa
         assert result["etc/gtk-2.0/gtkrc"] == originals["etc/gtk-2.0/gtkrc"]
         assert result["usr/share/graphics/logo_installer.png"] == originals["usr/share/graphics/logo_installer.png"]
     else:
-        assert b'DebDevModern' in result["etc/gtk-2.0/gtkrc"].data
+        assert b'AcorOS-Atlantic' in result["etc/gtk-2.0/gtkrc"].data
         for name in ("logo_installer.png", "logo_installer_dark.png"):
             entry = result["usr/share/graphics/" + name]
             assert entry.data.startswith(b"\x89PNG\r\n\x1a\n")
