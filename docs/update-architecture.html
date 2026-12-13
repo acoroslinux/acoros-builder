@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AçorOS update architecture — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Theme sources and customization" href="theme-sources.html" />
+    <link rel="prev" title="Troubleshooting" href="troubleshooting.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+
+  </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
+  <section id="acoros-update-architecture">
+<h1>AçorOS update architecture<a class="headerlink" href="#acoros-update-architecture" title="Link to this heading">#</a></h1>
+<p>Status: shared checks, an XDG session indicator, manual APT refresh and
+opt-in scheduled installation are implemented. Interactive package installation
+through the system service remains a proposal. See the
+<a class="reference internal" href="software-center.html"><span class="std std-doc">Software Center guide</span></a> for current behavior.</p>
+<section id="implementation-map">
+<h2>Implementation map<a class="headerlink" href="#implementation-map" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Responsibility</p></th>
+<th class="head"><p>Code under <code class="docutils literal notranslate"><span class="pre">applications/acoros-software-center/acoros_store/</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Candidate discovery and history</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">core/updates.py</span></code>, <code class="docutils literal notranslate"><span class="pre">core/update_history.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Session status, tray and desktop messages</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">update_agent.py</span></code>, <code class="docutils literal notranslate"><span class="pre">update_indicator.py</span></code>, <code class="docutils literal notranslate"><span class="pre">update_notifications.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>System bus refresh and policy</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">core/refresh_client.py</span></code>, <code class="docutils literal notranslate"><span class="pre">update_service.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Opt-in scheduler</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">automatic.py</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Interactive APT plans and local archives</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apt_resolution.py</span></code>, <code class="docutils literal notranslate"><span class="pre">apt_transaction.py</span></code>, <code class="docutils literal notranslate"><span class="pre">local_deb.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The <a class="reference internal" href="software-center.html"><span class="std std-doc">user guide</span></a> describes the difference between
+reindexing a catalog, reading package candidates and refreshing repositories.</p>
+</section>
+<section id="design-decisions">
+<h2>Design decisions<a class="headerlink" href="#design-decisions" title="Link to this heading">#</a></h2>
+<p>Use one Python library for update discovery, a per-user session agent for
+desktop integration and a small system service for machine-wide operations.
+Keep package resolution in APT and Flatpak. Start with updates only. Leave
+search, sources, installation and removal in the Software Center until each
+operation has equivalent safeguards and tests.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Benefit</p></th>
+<th class="head"><p>Limitation for AçorOS</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Keep PackageKit and the existing indicator</p></td>
+<td><p>Lowest migration cost</p></td>
+<td><p>The legacy indicator did not share the store’s APT and Flatpak results.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Put a scheduler in the GUI</p></td>
+<td><p>Reuses the existing controls</p></td>
+<td><p>Closing the window stops checks. Multiple sessions can duplicate machine-wide work.</p></td>
+</tr>
+<tr class="row-even"><td><p>One privileged daemon for everything</p></td>
+<td><p>One machine-wide queue</p></td>
+<td><p>User remotes, private catalogs and desktop notifications belong to separate sessions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Shared library, session agent and system service</p></td>
+<td><p>Headless system checks and isolated user state</p></td>
+<td><p>Requires two lifecycles, explicit ownership and integration tests.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="current-integration">
+<h2>Current integration<a class="headerlink" href="#current-integration" title="Link to this heading">#</a></h2>
+<p>The builder copies the acoros_store directory via configs/base_customizations.json.
+Hook 05 installs the Aurora UI dependencies, Flatpak introspection bindings
+and one shared XDG autostart entry. The update-tools profile retains
+apt-config-auto-update. The legacy indicator is a fallback when Aurora cannot
+be installed on images using that profile. The hook checks the APT removal
+plan before retiring PackageKit and keeps libraries required by other packages.
+Each session uses the same notification service and per-user indicator lock.</p>
+<p>The catalog is a per-user SQLite search index, not an authorization source.
+The current manual update path refreshes sources, prepares Snapper snapshots
+and calls the native backends. Preserve that path during discovery work.</p>
+</section>
+<section id="apt-refresh-service">
+<h2>APT refresh service<a class="headerlink" href="#apt-refresh-service" title="Link to this heading">#</a></h2>
+<p>The builder installs the system bus activation file, bus policy and Polkit
+action alongside the Software Center. D-Bus runs the isolated Python script
+on demand without requiring a systemd unit. Both the indicator’s explicit
+APT refresh and the store’s repository refresh use the same service.
+The indicator uses a separate method for scheduled checks.</p>
+<ul class="simple">
+<li><p>ScheduledRefresh has no arguments. The org.acoros.updates.scheduled-refresh
+action allows active local sessions only, with Polkit interaction disabled.
+Any process in such a session can request this fixed metadata operation.
+It cannot supply APT options or change installation policy. The service
+reuses its success stamp for 30 minutes, limits background attempts to
+one per five minutes across service restarts and checks the network before
+downloading indexes. Failed checks are recorded without a candidate count.</p></li>
+<li><p>RequestRefresh takes no arguments. The service passes the caller’s unique
+system bus name to Polkit for org.acoros.updates.refresh. Active local
+sessions require administrator authentication. Other callers are denied.
+Each caller must be authorized before joining a running job.</p></li>
+<li><p>The worker runs a fixed APT list update with a 900 second timeout. An
+unsuccessful result leaves the AçorOS success stamp unchanged. The client
+never retries a refused or failed service request via another helper.
+Standalone installations without the activation file retain the old helper.</p></li>
+<li><p>GetJob accepts the returned identifier. States are running, succeeded,
+failed, offline, deferred and unknown. The service retains the last 32 jobs in memory and exits
+after about a minute of inactivity. Treat unknown as a failed check.
+No repository output is sent over the bus.</p></li>
+<li><p>Test on a private bus with
+<code class="docutils literal notranslate"><span class="pre">dbus-run-session</span> <span class="pre">--</span> <span class="pre">env</span> <span class="pre">ACOROS_TEST_PRIVATE_BUS=1</span> <span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_update_bus.py</span></code>.
+This simulates the authorization service and the APT worker. Also test real
+activation, cancelled authentication, unavailable repositories and native
+lock contention in disposable Debian and Devuan guests before release.</p></li>
+</ul>
+</section>
+<section id="daily-installation-implementation">
+<h2>Daily installation implementation<a class="headerlink" href="#daily-installation-implementation" title="Link to this heading">#</a></h2>
+<p>SetAutomatic accepts one allowlisted machine scope and a boolean. It uses
+org.acoros.updates.configure independently of refresh permission. The service
+writes flags under /etc/acoros/automatic-updates. No flag is shipped.
+The cron job uses isolated Python, a fixed command set and machine state in
+/var/lib/acoros/automatic-updates. Both Debian and Devuan use cron to keep
+one scheduling path. The personal XDG autostart worker checks a user-owned
+flag and exits immediately when disabled. It cannot run as root.</p>
+<p>Workers lock their own state directory, mark attempts before running and
+recheck policy before installation. They rely on native locks for other
+package writers. Failed refreshes, unexpected removals, changed simulations
+and required snapshot failures block APT upgrades. The two APT simulations
+do not lock the database across the final invocation. Never assume a
+transaction spans multiple scopes. The last attempt is stored separately
+from discovery history.</p>
+</section>
+<section id="proposed-extensions-to-ownership-and-communication">
+<h2>Proposed extensions to ownership and communication<a class="headerlink" href="#proposed-extensions-to-ownership-and-communication" title="Link to this heading">#</a></h2>
+<p>The remaining design sections describe future service responsibilities.
+Use the implementation map above for the interfaces available today.</p>
+<ul class="simple">
+<li><p>The session agent starts once per user via XDG autostart and owns a session
+bus name. It queries user Flatpak in that user’s environment. The indicator,
+Welcome and Software Center consume the same summary. Opening Welcome should
+not start a network refresh. Use a tray item where supported and desktop
+notifications with an action to open the Updates view elsewhere.</p></li>
+<li><p>The system service owns APT and system Flatpak jobs. Activate on demand via
+the system bus, with an idle exit after completed jobs. Keep its configuration
+and history separate from user-writable preferences. Never read a user’s
+Flatpak data as root. The current combined check is a session API only.</p></li>
+<li><p>Proposed system bus name and interface: <code class="docutils literal notranslate"><span class="pre">org.acoros.Updates1</span></code>, object path
+<code class="docutils literal notranslate"><span class="pre">/org/acoros/Updates1</span></code>. Expose GetStatus, RequestRefresh, PrepareUpdate,
+ApplyPlan and GetJob. Return opaque job identifiers for long operations.
+Clients reconnect using GetJob and GetStatus. Signals notify clients of
+changes without carrying private output. Version the contract before release.</p></li>
+<li><p>Expose only fixed actions and known scopes. Bind plans to the requesting
+identity, package identities, versions and expiry. Check authorization at
+execution with separate Polkit actions for refresh, apply and changing machine
+policy. Reject arbitrary commands, paths and environment overrides. A timer
+runs a fixed operation under administrator-approved policy, never a command
+supplied by a session. Background checks must not prompt for credentials.</p></li>
+</ul>
+</section>
+<section id="result-contract">
+<h2>Result contract<a class="headerlink" href="#result-contract" title="Link to this heading">#</a></h2>
+<p>Report each source independently. Missing Flatpak means absent, a successful
+empty result means zero, and failure means an unknown count. A successful
+candidate query does not certify fresh metadata. Store last attempt, last
+successful refresh, last successful check and error per source before exposing
+a persistent summary. Keep stale results labelled. Never report a fully
+updated system with a failed or stale required check.</p>
+<p>Keep the store’s application count distinct from transaction size. The same
+Flatpak app in both scopes has two installations and one catalog row. Before
+planning writes, identify APT packages by name and architecture and Flatpak
+refs by installation, kind, ID, architecture, branch, origin and commit. Include
+runtime updates in plans. Do not infer security status from package names.</p>
+</section>
+<section id="execution-and-policy">
+<h2>Execution and policy<a class="headerlink" href="#execution-and-policy" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Coalesce concurrent checks. Serialize machine changes and coordinate with
+other AçorOS writers. Respect native package locks and back off on contention.
+Never delete lock files. Detect existing APT jobs and unattended upgrade
+policies before enabling scheduling. Keep external policies intact.</p></li>
+<li><p>Refresh, resolve and show a plan. Revalidate immediately before changes.
+Reject changed plans and unexpected removals or downgrades. Preserve held
+packages. Stop for manual review on conflicts or required interaction.</p></li>
+<li><p>Preserve the existing snapshot policy for every protected target, including
+user installations. A required snapshot failure blocks the affected change.
+Defer unattended work if protection needs interactive authorization.</p></li>
+<li><p>Record results per scope. APT and Flatpak do not share an atomic commit.
+Recheck after partial success or interruption, never replay a write blindly.
+Cancel only at safe boundaries. Record pending restart separately and never
+reboot automatically.</p></li>
+<li><p>Keep automatic installation off by default. Offer separate controls for APT,
+system Flatpak and user Flatpak. Propose daily checks with staggered starts,
+bounded retry, metered network and battery deferral. Disable scheduled writes
+on live media. Use a shared hourly cron check on both systems to catch missed runs. Defer user jobs until that user has a session.</p></li>
+</ol>
+</section>
+<section id="delivery-and-release-gates">
+<h2>Delivery and release gates<a class="headerlink" href="#delivery-and-release-gates" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Shared detection (implemented).</strong> The store calls core/updates.py for
+APT candidates from existing lists and Flatpak application candidates per
+scope. Flatpak may contact remotes. A reported command failure prevents
+replacing update flags in the catalog check. A separate catalog rebuild can
+still replace the index. Runtime inventory is still pending.</p></li>
+<li><p><strong>Read-only status and indicator (implemented, runtime checks pending).</strong> The CLI and Qt tray use a
+shared per-user database. Verify offline startup, Flatpak-only
+updates, absent Flatpak, multiple users, session restart and one notification
+per changed result. Test KDE first, then GTK desktops and LXQt. Retire the
+old indicator only where the replacement works. Avoid duplicate alerts.</p></li>
+<li><p><strong>Machine service and manual updates.</strong> Validate the bus contract, authorization
+denial, stale plans, native lock contention, snapshot failure, held packages,
+low disk space, runtime-only upgrades, partial failure and crash recovery in
+disposable installed VMs. Keep a working manual path during migration.</p></li>
+<li><p><strong>Opt-in automation (implemented, runtime checks pending).</strong> Test missed deadlines, login after downtime, policy
+changes, network loss and live-media suppression on both init systems.
+Verify history and disable controls before shipping automatic writes.</p></li>
+</ol>
+<p>Start installed-system validation on amd64 Debian and Devuan. The builder also
+has aarch64, armhf, i386 and riscv64 profiles. Keep the library independent of
+Aurora UI. Validate dependency availability, native package behavior and session
+integration separately for each target before claiming support.</p>
+<p>Run the discovery tests from the repository root with
+<code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_update_checks.py</span></code>. They use fake backends and temporary
+databases. They neither contact repositories nor install packages.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_update_integration.py</span> <span class="pre">tests/test_package_transactions.py</span></code>
+to check the image hook and reviewed transactions. The Flatpak integration test
+requires Flatpak and gir1.2-flatpak-1.0. It creates a temporary local repository
+and an isolated personal installation. It verifies that a pinned runtime survives
+cleanup and that an outdated removal list is rejected.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">dbus-run-session</span> <span class="pre">--</span> <span class="pre">env</span> <span class="pre">ACOROS_TEST_PRIVATE_BUS=1</span> <span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_update_bus.py</span></code>
+to exercise service authorization and notification actions on a private bus.
+The test substitutes the authorization decisions and APT refresh. Verify real
+Polkit dialogs and the tray in each supported session before release.</p>
+</section>
+</section>
+
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="troubleshooting.html"><small>← Previous</small>Troubleshooting</a>
+    <a href="theme-sources.html"><small>Next →</small>Theme sources and customization</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">AçorOS update architecture</a><ul>
+<li><a class="reference internal" href="#implementation-map">Implementation map</a></li>
+<li><a class="reference internal" href="#design-decisions">Design decisions</a></li>
+<li><a class="reference internal" href="#current-integration">Current integration</a></li>
+<li><a class="reference internal" href="#apt-refresh-service">APT refresh service</a></li>
+<li><a class="reference internal" href="#daily-installation-implementation">Daily installation implementation</a></li>
+<li><a class="reference internal" href="#proposed-extensions-to-ownership-and-communication">Proposed extensions to ownership and communication</a></li>
+<li><a class="reference internal" href="#result-contract">Result contract</a></li>
+<li><a class="reference internal" href="#execution-and-policy">Execution and policy</a></li>
+<li><a class="reference internal" href="#delivery-and-release-gates">Delivery and release gates</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+  
+</div>
+
+  </body>
+</html>

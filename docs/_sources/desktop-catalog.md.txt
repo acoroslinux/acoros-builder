@@ -2,7 +2,7 @@
 
 The catalog contains 23 selectable profiles for PCs. The names below are the values for
 `--desktop`; `python3 cli.py --list-options` lists the installed project profiles.
-Profiles use distribution packages and native appearance. Standalone window
+Profiles combine distribution packages with [Atlantic defaults](appearance.md) where configured. Standalone window
 managers intentionally retain their own interaction model rather than adding a
 full desktop shell. New profiles require VM validation before release.
 
@@ -51,6 +51,15 @@ LXDE keeps its native panel and desktop startup, explicitly starts its power
 manager, and uses light-locker instead of the obsolete xscreensaver startup line.
 
 ## Automated verification
+
+The December 13, 2026 configuration audit covered the current 23 desktop profiles
+across nine distribution profiles. On amd64 with Calamares, 184 of 207
+selections passed profile validation. The other 23 hit suite restrictions.
+This run used `python3 tools/audit-desktops.py --all-distros` without package
+indexes. It did not download packages, solve dependencies or boot images.
+The command returns a nonzero status when any selection is rejected.
+
+### Earlier package audits
 
 The November 2026 amd64 audit accepted 540 of 594 configurations across nine
 distribution profiles. It checked the declared package names against the

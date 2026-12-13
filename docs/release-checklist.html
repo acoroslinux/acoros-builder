@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Release checklist — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation flow audit — 2026-11-04" href="installer-flow-audit.html" />
+    <link rel="prev" title="Contributing to AçorOS" href="development.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+
+  </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
+  <section id="release-checklist">
+<h1>Release checklist<a class="headerlink" href="#release-checklist" title="Link to this heading">#</a></h1>
+<section id="record-what-was-built">
+<h2>Record what was built<a class="headerlink" href="#record-what-was-built" title="Link to this heading">#</a></h2>
+<p>Record the Git commit, base distribution, suite, architecture, installer,
+desktop, init system, output format, final filename and build ID. Keep the
+log, package manifest and checksum files with each result. A moving suite
+can resolve different packages on a later day.</p>
+</section>
+<section id="before-building">
+<h2>Before building<a class="headerlink" href="#before-building" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Review the <a class="reference internal" href="configuration.html"><span class="std std-doc">configuration</span></a>, <a class="reference internal" href="hooks.html"><span class="std std-doc">hook order</span></a>
+and <a class="reference internal" href="desktop-catalog.html"><span class="std std-doc">desktop eligibility</span></a>.</p></li>
+<li><p>Run the exact build command with <code class="docutils literal notranslate"><span class="pre">--validate</span></code>. Run the relevant tests
+and build the manual with warnings treated as errors.</p></li>
+<li><p>Check that the selected Aurora package and corresponding source archive
+are both present. Confirm the intended greeter and desktop defaults.</p></li>
+<li><p>Use a clean build for release testing. Review the build log for omitted
+optional components even when packaging succeeds.</p></li>
+</ol>
+</section>
+<section id="boot-and-installation-gates">
+<h2>Boot and installation gates<a class="headerlink" href="#boot-and-installation-gates" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Evidence to record</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Media</p></td>
+<td><p>Verify SHA256 against the final file. Boot each advertised firmware mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Live session</p></td>
+<td><p>Confirm language, keyboard, network, audio, display, Welcome and installer shortcut.</p></td>
+</tr>
+<tr class="row-even"><td><p>Login</p></td>
+<td><p>Test logout, manual login, incorrect password, session selection and screen lock separately.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Install</p></td>
+<td><p>Check the selected disk, account, locale, bootloader and optional encryption or autologin. Use disposable storage.</p></td>
+</tr>
+<tr class="row-even"><td><p>Installed system</p></td>
+<td><p>Eject the ISO. Boot twice. Check account ownership, removal of live shortcuts and persistence of desktop settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Updates</p></td>
+<td><p>Test disconnected and connected checks, a known pending update, notification counts and the return to zero. Test administrator cancellation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Recovery</p></td>
+<td><p>Verify snapshot coverage on a supported test layout. Record a trial boot before testing restore.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Use <a class="reference internal" href="desktop-validation.html"><span class="std std-doc">desktop validation</span></a> and the <a class="reference internal" href="update-architecture.html"><span class="std std-doc">update test plan</span></a>
+for additional checks. Report untested combinations explicitly.</p>
+</section>
+<section id="publish-documentation-and-downloads">
+<h2>Publish documentation and downloads<a class="headerlink" href="#publish-documentation-and-downloads" title="Link to this heading">#</a></h2>
+<p>Keep the ISO and the manual separate. <code class="docutils literal notranslate"><span class="pre">website/releases.json</span></code> holds the
+published edition entries. Leave an unavailable edition as <code class="docutils literal notranslate"><span class="pre">null</span></code>.
+For a release, enter the version, size, SHA256 and HTTPS URL for the <strong>same</strong>
+artifact. Update <code class="docutils literal notranslate"><span class="pre">website/release-notes.html</span></code> with tested behavior and known
+limitations. Verify the downloadable file against the published digest.</p>
+<p>Build the site and manual into a fresh staging directory from the project root.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">pages_dir</span><span class="o">=</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span>
+cp<span class="w"> </span>-a<span class="w"> </span>website/.<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$pages_dir</span><span class="s2">/&quot;</span>
+sphinx-build<span class="w"> </span>-E<span class="w"> </span>-W<span class="w"> </span>-b<span class="w"> </span>html<span class="w"> </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$pages_dir</span><span class="s2">-doctrees&quot;</span><span class="w"> </span>docs<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$pages_dir</span><span class="s2">/docs&quot;</span>
+python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span><span class="w"> </span>--bind<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--directory<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$pages_dir</span><span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Visit <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code> and <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/docs/</span></code>.
+Check the Downloads, First steps and Release notes links, manual search,
+light and dark modes and a narrow screen. Stop the local server with Ctrl+C.
+Publish the reviewed tree including <code class="docutils literal notranslate"><span class="pre">.nojekyll</span></code> to the Pages branch.
+Keep source changes on <code class="docutils literal notranslate"><span class="pre">main</span></code> and preserve existing site files on <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>.
+Check that the project and documentation links in Welcome resolve after
+publication.</p>
+</section>
+</section>
+
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="development.html"><small>← Previous</small>Contributing to AçorOS</a>
+    <a href="installer-flow-audit.html"><small>Next →</small>Installation flow audit — 2026-11-04</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Release checklist</a><ul>
+<li><a class="reference internal" href="#record-what-was-built">Record what was built</a></li>
+<li><a class="reference internal" href="#before-building">Before building</a></li>
+<li><a class="reference internal" href="#boot-and-installation-gates">Boot and installation gates</a></li>
+<li><a class="reference internal" href="#publish-documentation-and-downloads">Publish documentation and downloads</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+  
+</div>
+
+  </body>
+</html>

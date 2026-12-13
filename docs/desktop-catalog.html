@@ -4,44 +4,99 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Desktop and window-manager catalog &#8212; Deb-Dev-Builder Manual</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
-    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
-    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+<title>Desktop and window-manager catalog — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <link rel="index" title="Index" href="genindex.html" />
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="AcorOS appearance themes" href="appearance.html" />
-    <link rel="prev" title="Desktop baseline and validation" href="desktop-validation.html" />
-   
-  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
-  
-
-  
-  
+    <link rel="next" title="Build pipeline" href="build-pipeline.html" />
+    <link rel="prev" title="Configuration profiles" href="configuration.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
 
   </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
   
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          
-
-          <div class="body" role="main">
-            
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
   <section id="desktop-and-window-manager-catalog">
-<h1>Desktop and window-manager catalog<a class="headerlink" href="#desktop-and-window-manager-catalog" title="Link to this heading">¶</a></h1>
+<h1>Desktop and window-manager catalog<a class="headerlink" href="#desktop-and-window-manager-catalog" title="Link to this heading">#</a></h1>
 <p>The catalog contains 23 selectable profiles for PCs. The names below are the values for
 <code class="docutils literal notranslate"><span class="pre">--desktop</span></code>; <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">cli.py</span> <span class="pre">--list-options</span></code> lists the installed project profiles.
-Profiles use distribution packages and native appearance. Standalone window
+Profiles combine distribution packages with <a class="reference internal" href="appearance.html"><span class="std std-doc">Atlantic defaults</span></a> where configured. Standalone window
 managers intentionally retain their own interaction model rather than adding a
 full desktop shell. New profiles require VM validation before release.</p>
 <section id="desktop-environments-and-shell-sessions">
-<h2>Desktop environments and shell sessions<a class="headerlink" href="#desktop-environments-and-shell-sessions" title="Link to this heading">¶</a></h2>
+<h2>Desktop environments and shell sessions<a class="headerlink" href="#desktop-environments-and-shell-sessions" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">budgie</span></code>, <code class="docutils literal notranslate"><span class="pre">cinnamon</span></code>, <code class="docutils literal notranslate"><span class="pre">enlightenment</span></code>, <code class="docutils literal notranslate"><span class="pre">gnome</span></code>, <code class="docutils literal notranslate"><span class="pre">gnome-flashback</span></code>, <code class="docutils literal notranslate"><span class="pre">kde</span></code>, <code class="docutils literal notranslate"><span class="pre">lxde</span></code>, <code class="docutils literal notranslate"><span class="pre">lxqt</span></code>, <code class="docutils literal notranslate"><span class="pre">mate</span></code>, <code class="docutils literal notranslate"><span class="pre">sugar</span></code>, <code class="docutils literal notranslate"><span class="pre">ukui</span></code>, <code class="docutils literal notranslate"><span class="pre">xfce</span></code>.</p>
 <p>Sugar is an educational shell for PCs.
 Select <code class="docutils literal notranslate"><span class="pre">--desktop</span> <span class="pre">gnome</span></code> for GNOME and the native GNOME Classic login option.
@@ -54,12 +109,12 @@ Wayland/Labwc session with SDDM on testing and unstable. This follows the
 packaged 10.10 transition instead of forcing the older session type.</p>
 </section>
 <section id="standalone-x11-window-managers">
-<h2>Standalone X11 window managers<a class="headerlink" href="#standalone-x11-window-managers" title="Link to this heading">¶</a></h2>
+<h2>Standalone X11 window managers<a class="headerlink" href="#standalone-x11-window-managers" title="Link to this heading">#</a></h2>
 <p>Stacking sessions use <code class="docutils literal notranslate"><span class="pre">fluxbox</span></code>, <code class="docutils literal notranslate"><span class="pre">icewm</span></code> or <code class="docutils literal notranslate"><span class="pre">openbox</span></code>. Tiling sessions use <code class="docutils literal notranslate"><span class="pre">awesome</span></code>,
 <code class="docutils literal notranslate"><span class="pre">bspwm</span></code>, <code class="docutils literal notranslate"><span class="pre">i3</span></code> or <code class="docutils literal notranslate"><span class="pre">qtile</span></code>.</p>
 </section>
 <section id="additional-wayland-compositors">
-<h2>Additional Wayland compositors<a class="headerlink" href="#additional-wayland-compositors" title="Link to this heading">¶</a></h2>
+<h2>Additional Wayland compositors<a class="headerlink" href="#additional-wayland-compositors" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">hyprland</span></code>, <code class="docutils literal notranslate"><span class="pre">labwc</span></code>, <code class="docutils literal notranslate"><span class="pre">sway</span></code>, <code class="docutils literal notranslate"><span class="pre">wayfire</span></code>.</p>
 <p>The greeter remains on X11 while the selected session uses Wayland. Labwc uses
 its native startup-command interface. Wayfire receives its packaged example
@@ -68,7 +123,7 @@ fills absent keyboard defaults from the installed system settings, preserving
 explicit user choices and the original file.</p>
 </section>
 <section id="minimum-session-integration">
-<h2>Minimum session integration<a class="headerlink" href="#minimum-session-integration" title="Link to this heading">¶</a></h2>
+<h2>Minimum session integration<a class="headerlink" href="#minimum-session-integration" title="Link to this heading">#</a></h2>
 <p>Complete standalone X11 sessions appear as <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span> <span class="pre">(complete</span> <span class="pre">session)</span></code> in the
 login manager. Autologin and the installers select their <code class="docutils literal notranslate"><span class="pre">deb-dev-&lt;name&gt;</span></code> session
 entries. These sessions provide D-Bus activation, XDG autostart, authentication
@@ -82,7 +137,15 @@ LXDE keeps its native panel and desktop startup, explicitly starts its power
 manager, and uses light-locker instead of the obsolete xscreensaver startup line.</p>
 </section>
 <section id="automated-verification">
-<h2>Automated verification<a class="headerlink" href="#automated-verification" title="Link to this heading">¶</a></h2>
+<h2>Automated verification<a class="headerlink" href="#automated-verification" title="Link to this heading">#</a></h2>
+<p>The December 13, 2026 configuration audit covered the current 23 desktop profiles
+across nine distribution profiles. On amd64 with Calamares, 184 of 207
+selections passed profile validation. The other 23 hit suite restrictions.
+This run used <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">tools/audit-desktops.py</span> <span class="pre">--all-distros</span></code> without package
+indexes. It did not download packages, solve dependencies or boot images.
+The command returns a nonzero status when any selection is rejected.</p>
+<section id="earlier-package-audits">
+<h3>Earlier package audits<a class="headerlink" href="#earlier-package-audits" title="Link to this heading">#</a></h3>
 <p>The November 2026 amd64 audit accepted 540 of 594 configurations across nine
 distribution profiles. It checked the declared package names against the
 distribution archives and resolved all 480 distinct suite and desktop
@@ -104,8 +167,9 @@ version of <code class="docutils literal notranslate"><span class="pre">libgtk-3
 <code class="docutils literal notranslate"><span class="pre">desktop-base</span></code> in those suites, as does GNOME on Excalibur. Those ARMHF
 combinations are rejected before package installation.</p>
 </section>
+</section>
 <section id="suite-availability">
-<h2>Suite availability<a class="headerlink" href="#suite-availability" title="Link to this heading">¶</a></h2>
+<h2>Suite availability<a class="headerlink" href="#suite-availability" title="Link to this heading">#</a></h2>
 <p>The table describes amd64 configuration eligibility. Graphical boot evidence
 is in <a class="reference internal" href="desktop-validation.html"><span class="std std-doc">Desktop baseline and validation</span></a>. Package checks
 are time-sensitive for moving suites. Debian testing follows the Forky column.
@@ -371,101 +435,32 @@ and <a class="reference external" href="https://pkgmaster.devuan.org/merged/dist
 </section>
 </section>
 
-
-          </div>
-          
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
-
-
-
-
-
-
-
-
-<h3>Navigation</h3>
-<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
-<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
-<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Desktop and window-manager catalog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#desktop-environments-and-shell-sessions">Desktop environments and shell sessions</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#standalone-x11-window-managers">Standalone X11 window managers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#additional-wayland-compositors">Additional Wayland compositors</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#minimum-session-integration">Minimum session integration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#automated-verification">Automated verification</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#suite-availability">Suite availability</a></li>
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="configuration.html"><small>← Previous</small>Configuration profiles</a>
+    <a href="build-pipeline.html"><small>Next →</small>Build pipeline</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Desktop and window-manager catalog</a><ul>
+<li><a class="reference internal" href="#desktop-environments-and-shell-sessions">Desktop environments and shell sessions</a></li>
+<li><a class="reference internal" href="#standalone-x11-window-managers">Standalone X11 window managers</a></li>
+<li><a class="reference internal" href="#additional-wayland-compositors">Additional Wayland compositors</a></li>
+<li><a class="reference internal" href="#minimum-session-integration">Minimum session integration</a></li>
+<li><a class="reference internal" href="#automated-verification">Automated verification</a><ul>
+<li><a class="reference internal" href="#earlier-package-audits">Earlier package audits</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
-<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
+<li><a class="reference internal" href="#suite-availability">Suite availability</a></li>
 </ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="index.html">Documentation overview</a><ul>
-      <li>Previous: <a href="desktop-validation.html" title="previous chapter">Desktop baseline and validation</a></li>
-      <li>Next: <a href="appearance.html" title="next chapter">AcorOS appearance themes</a></li>
-  </ul></li>
+</li>
 </ul>
+</nav>
+  
 </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
 
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;.
-      
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
-      
-      |
-      <a href="_sources/desktop-catalog.md.txt"
-          rel="nofollow">Page source</a>
-    </div>
-
-    
-
-    
   </body>
 </html>

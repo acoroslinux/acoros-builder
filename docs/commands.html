@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Command reference — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Configuration profiles" href="configuration.html" />
+    <link rel="prev" title="Build recipes" href="recipes.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+
+  </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
+  <section id="command-reference">
+<h1>Command reference<a class="headerlink" href="#command-reference" title="Link to this heading">#</a></h1>
+<p>Run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">cli.py</span> <span class="pre">--help</span></code> for the installed parser and
+<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">cli.py</span> <span class="pre">--list-options</span></code> for the profiles in your checkout. The default
+target is amd64, Debian 13, generic kernel, ext4 and ISO output in mock mode.
+A desktop is a separate choice. See <a class="reference internal" href="recipes.html"><span class="std std-doc">Build recipes</span></a> for tested
+configuration examples.</p>
+<section id="select-a-target">
+<h2>Select a target<a class="headerlink" href="#select-a-target" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Positional architecture</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">amd64</span></code> (<code class="docutils literal notranslate"><span class="pre">x86_64</span></code>), <code class="docutils literal notranslate"><span class="pre">i386</span></code> (<code class="docutils literal notranslate"><span class="pre">i686</span></code>), <code class="docutils literal notranslate"><span class="pre">aarch64</span></code> (<code class="docutils literal notranslate"><span class="pre">arm64</span></code>), <code class="docutils literal notranslate"><span class="pre">armhf</span></code> or <code class="docutils literal notranslate"><span class="pre">riscv64</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--device</span></code></p></td>
+<td><p>Select a hardware profile that can supply architecture, boot and artifact settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--vm-profile</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">qemu</span></code>, <code class="docutils literal notranslate"><span class="pre">virtualbox</span></code>, <code class="docutils literal notranslate"><span class="pre">vmware</span></code> or <code class="docutils literal notranslate"><span class="pre">hyperv</span></code> for a guest.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-c</span></code>, <code class="docutils literal notranslate"><span class="pre">--config</span></code></p></td>
+<td><p>Supply the global JSON configuration file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--distro</span></code></p></td>
+<td><p>Choose a distribution profile under <code class="docutils literal notranslate"><span class="pre">configs/system/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--variant</span></code></p></td>
+<td><p>Select <code class="docutils literal notranslate"><span class="pre">live</span></code>, <code class="docutils literal notranslate"><span class="pre">minimal</span></code>, <code class="docutils literal notranslate"><span class="pre">server</span></code> or <code class="docutils literal notranslate"><span class="pre">iot</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--init-system</span></code></p></td>
+<td><p>Debian defaults to <code class="docutils literal notranslate"><span class="pre">systemd</span></code>. Devuan defaults to <code class="docutils literal notranslate"><span class="pre">sysvinit</span></code>. Check the profile before selecting <code class="docutils literal notranslate"><span class="pre">openrc</span></code> or <code class="docutils literal notranslate"><span class="pre">runit</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-d</span></code>, <code class="docutils literal notranslate"><span class="pre">--desktop</span></code></p></td>
+<td><p>Select a <a class="reference internal" href="desktop-catalog.html"><span class="std std-doc">desktop or window manager</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-k</span></code>, <code class="docutils literal notranslate"><span class="pre">--kernel</span></code></p></td>
+<td><p>Choose <code class="docutils literal notranslate"><span class="pre">generic</span></code>, <code class="docutils literal notranslate"><span class="pre">rt</span></code> or <code class="docutils literal notranslate"><span class="pre">cloud</span></code> where available.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--pae</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-pae</span></code></p></td>
+<td><p>Choose the i386 kernel variant. Non-PAE requires generic.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-b</span></code>, <code class="docutils literal notranslate"><span class="pre">--bootloader</span></code></p></td>
+<td><p>Select <code class="docutils literal notranslate"><span class="pre">grub2-hybrid</span></code>, <code class="docutils literal notranslate"><span class="pre">grub2-uefi</span></code>, <code class="docutils literal notranslate"><span class="pre">grub2-bios</span></code> or <code class="docutils literal notranslate"><span class="pre">syslinux</span></code> where compatible.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--fs-type</span></code></p></td>
+<td><p>Choose <code class="docutils literal notranslate"><span class="pre">ext4</span></code>, <code class="docutils literal notranslate"><span class="pre">btrfs</span></code>, <code class="docutils literal notranslate"><span class="pre">xfs</span></code> or <code class="docutils literal notranslate"><span class="pre">f2fs</span></code>. The interactive installer has its own partition choices.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Bootable i386 targets require Bookworm or Daedalus. Bootable RISC-V targets
+use the suite allowlist in <code class="docutils literal notranslate"><span class="pre">configs/architectures/riscv64.json</span></code>, starting
+with Trixie and Excalibur. Profile acceptance is only the first test.</p>
+</section>
+<section id="compose-an-image">
+<h2>Compose an image<a class="headerlink" href="#compose-an-image" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span></code>, <code class="docutils literal notranslate"><span class="pre">--package-profile</span></code></p></td>
+<td><p>Add a software group from <code class="docutils literal notranslate"><span class="pre">configs/software/</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--service-profile</span></code>, <code class="docutils literal notranslate"><span class="pre">--repo-profile</span></code></p></td>
+<td><p>Select service or repository profiles. Repeat or use comma-separated names.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--live-profile</span></code>, <code class="docutils literal notranslate"><span class="pre">--live-user</span></code>, <code class="docutils literal notranslate"><span class="pre">--hostname</span></code></p></td>
+<td><p>Select a live account profile, override the username or set a hostname.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--with-calamares</span></code></p></td>
+<td><p>Include the graphical live installer.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--with-debian-installer</span></code>, <code class="docutils literal notranslate"><span class="pre">--with-di</span></code></p></td>
+<td><p>Add distribution-native installer components.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--di-mode</span></code></p></td>
+<td><p>Use <code class="docutils literal notranslate"><span class="pre">live</span></code>, <code class="docutils literal notranslate"><span class="pre">netinstall</span></code> or <code class="docutils literal notranslate"><span class="pre">netboot</span></code>. Pair PXE output with <code class="docutils literal notranslate"><span class="pre">--format</span> <span class="pre">netboot</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--preseed</span></code></p></td>
+<td><p>Select a named installer configuration or a preseed path. Review any automated partitioning instructions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--with-offline-repo</span></code>, <code class="docutils literal notranslate"><span class="pre">--offline-repo-packages</span></code></p></td>
+<td><p>Request an embedded package repository and supply a comma-separated package list.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--multimedia-codecs</span></code>, <code class="docutils literal notranslate"><span class="pre">--with-flathub</span></code>, <code class="docutils literal notranslate"><span class="pre">--with-zram</span></code></p></td>
+<td><p>Request codec packages, Flatpak and Flathub, or compressed swap support.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="run-and-inspect">
+<h2>Run and inspect<a class="headerlink" href="#run-and-inspect" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-h</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code>, <code class="docutils literal notranslate"><span class="pre">--list-options</span></code></p></td>
+<td><p>Print syntax or list available profiles and exit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--validate</span></code></p></td>
+<td><p>Check the selected configuration without running the build.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">mock</span></code>, <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">real</span></code></p></td>
+<td><p>Simulate the build or construct the target as root.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-f</span></code>, <code class="docutils literal notranslate"><span class="pre">--format</span></code></p></td>
+<td><p>Select <code class="docutils literal notranslate"><span class="pre">iso</span></code>, <code class="docutils literal notranslate"><span class="pre">netboot</span></code>, <code class="docutils literal notranslate"><span class="pre">img</span></code>, <code class="docutils literal notranslate"><span class="pre">raw</span></code>, <code class="docutils literal notranslate"><span class="pre">qcow2</span></code>, <code class="docutils literal notranslate"><span class="pre">vmdk</span></code>, <code class="docutils literal notranslate"><span class="pre">vhd</span></code>, <code class="docutils literal notranslate"><span class="pre">vhdx</span></code>, <code class="docutils literal notranslate"><span class="pre">vdi</span></code>, <code class="docutils literal notranslate"><span class="pre">tarball</span></code>, <code class="docutils literal notranslate"><span class="pre">container</span></code> or <code class="docutils literal notranslate"><span class="pre">oci</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span></code></p></td>
+<td><p>Set a path or prefix. A unique build name is appended.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--compression</span></code></p></td>
+<td><p>Choose <code class="docutils literal notranslate"><span class="pre">zstd</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>, <code class="docutils literal notranslate"><span class="pre">gzip</span></code> or <code class="docutils literal notranslate"><span class="pre">lz4</span></code>. Check format-specific behavior in <a class="reference internal" href="artifacts.html"><span class="std std-doc">Artifacts</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--clean</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-clean</span></code></p></td>
+<td><p>Clean the target work directory by default or retain it for diagnosis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--use-seed</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-seed</span></code>, <code class="docutils literal notranslate"><span class="pre">--recreate-seed</span></code></p></td>
+<td><p>Reuse the bootstrap seed, bypass it or regenerate it.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--force-isolated-toolchain</span></code></p></td>
+<td><p>Request the isolated host explicitly. Real builds already use it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--fast</span></code>, <code class="docutils literal notranslate"><span class="pre">--quick</span></code></p></td>
+<td><p>Select faster staging and compression settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--tmpfs</span></code></p></td>
+<td><p>Use memory-backed work space. Check available memory before enabling it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--hooks-dir</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-hooks</span></code></p></td>
+<td><p>Replace the hook root or skip hook execution, including the bundled desktop integration hooks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-rootfs-cleanup</span></code></p></td>
+<td><p>Skip transient file removal. Mount cleanup remains active.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-manifest</span></code></p></td>
+<td><p>Suppress automatic checksums and package manifests. Leave this off for release builds.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="recipes.html"><small>← Previous</small>Build recipes</a>
+    <a href="configuration.html"><small>Next →</small>Configuration profiles</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Command reference</a><ul>
+<li><a class="reference internal" href="#select-a-target">Select a target</a></li>
+<li><a class="reference internal" href="#compose-an-image">Compose an image</a></li>
+<li><a class="reference internal" href="#run-and-inspect">Run and inspect</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+  
+</div>
+
+  </body>
+</html>

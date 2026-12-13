@@ -1,6 +1,6 @@
 # Additional live-build mechanisms useful to this project
 
-See [implemented improvements](live-build-applied.md) for subsequent changes.
+Use [Configuration](configuration.md) for current settings. See [implemented improvements](live-build-applied.md) for subsequent changes.
 This survey complements the [Debian Installer investigation](live-build-reference.md).
 It examined `/iso-builder/live-build` at commit
 `531cdb9854e04d08c3c3770463454d8a5e91b129`. References below are paths within

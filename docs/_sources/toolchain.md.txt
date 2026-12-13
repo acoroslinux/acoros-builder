@@ -50,3 +50,13 @@ Cache compression uses `xz --threads=0`, automatically consuming the available
 CPU cores while retaining the XZ integrity check.
 The default OCI reference is Debian stable (`trixie`); pin a digest in local
 configuration when a fully immutable bootstrap source is required.
+
+## Diagnose a failed setup
+
+Read the first toolchain error in the build log. Separate an unavailable
+mirror from a digest mismatch and from a missing cross-architecture handler.
+Check the configured source and pin in `configs/toolchain/defaults.json`
+before replacing any cache. Do not bypass verification to reuse a failed
+download. Use `./tools/setup_host_build_env.sh --check --target aarch64` to
+inspect ARM64 host support. See [Troubleshooting](troubleshooting.md) for
+mount and work directory checks.

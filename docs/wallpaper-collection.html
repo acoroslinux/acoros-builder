@@ -4,38 +4,93 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>AçorOS Atlantic wallpaper collection &#8212; Deb-Dev-Builder Manual</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
-    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
-    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+<title>AçorOS Atlantic wallpaper collection — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <link rel="index" title="Index" href="genindex.html" />
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Build hooks" href="hooks.html" />
-    <link rel="prev" title="Theme sources and customization" href="theme-sources.html" />
-   
-  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
-  
-
-  
-  
+    <link rel="next" title="Getting started with the builder" href="getting-started.html" />
+    <link rel="prev" title="Atlantic appearance" href="appearance.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
 
   </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
   
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          
-
-          <div class="body" role="main">
-            
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
   <section id="acoros-atlantic-wallpaper-collection">
-<h1>AçorOS Atlantic wallpaper collection<a class="headerlink" href="#acoros-atlantic-wallpaper-collection" title="Link to this heading">¶</a></h1>
-<p>The XFCE image installs the wallpaper collection in
+<h1>AçorOS Atlantic wallpaper collection<a class="headerlink" href="#acoros-atlantic-wallpaper-collection" title="Link to this heading">#</a></h1>
+<p>The shared collection contains 30 images. The XFCE image installs them in
 <code class="docutils literal notranslate"><span class="pre">/usr/share/backgrounds/atlantic</span></code> and registers its images in
 <code class="docutils literal notranslate"><span class="pre">/usr/share/xfce4/backdrops</span></code> and <code class="docutils literal notranslate"><span class="pre">/usr/share/images/desktop-base</span></code>. The latter
 also contains Debian’s fallback image, which can determine the folder shown
@@ -47,7 +102,7 @@ the other images are available alongside it for selection in XFCE.</p>
 <p>The default is a near-black Yaru Dark design with restrained coral accents and
 the AçorOS mark. Its open left side leaves room for desktop icons.</p>
 <section id="base-landscapes">
-<h2>Base landscapes<a class="headerlink" href="#base-landscapes" title="Link to this heading">¶</a></h2>
+<h2>Base landscapes<a class="headerlink" href="#base-landscapes" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">acoros-yaru-dark-default.png</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">atlantic-coast.jpg</span></code></p></li>
@@ -64,7 +119,7 @@ the AçorOS mark. Its open left side leaves room for desktop icons.</p>
 </ul>
 </section>
 <section id="fauna-and-ocean">
-<h2>Fauna and ocean<a class="headerlink" href="#fauna-and-ocean" title="Link to this heading">¶</a></h2>
+<h2>Fauna and ocean<a class="headerlink" href="#fauna-and-ocean" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">fauna-corys-shearwaters.jpg</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fauna-dolphins.jpg</span></code></p></li>
@@ -74,7 +129,7 @@ the AçorOS mark. Its open left side leaves room for desktop icons.</p>
 </ul>
 </section>
 <section id="flora-and-island-life">
-<h2>Flora and island life<a class="headerlink" href="#flora-and-island-life" title="Link to this heading">¶</a></h2>
+<h2>Flora and island life<a class="headerlink" href="#flora-and-island-life" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">culture-graciosa-windmill.jpg</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">culture-pico-vineyards.jpg</span></code></p></li>
@@ -86,107 +141,65 @@ the AçorOS mark. Its open left side leaves room for desktop icons.</p>
 </ul>
 </section>
 <section id="volcanic-places">
-<h2>Volcanic places<a class="headerlink" href="#volcanic-places" title="Link to this heading">¶</a></h2>
+<h2>Volcanic places<a class="headerlink" href="#volcanic-places" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">volcanic-algar-do-carvao.jpg</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">volcanic-furnas.jpg</span></code></p></li>
 </ul>
 </section>
+<section id="terceira">
+<h2>Terceira<a class="headerlink" href="#terceira" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>View</p></th>
+<th class="head"><p>File</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pico da Dona Joana</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">island-terceira-pico-da-dona-joana.png</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pico da Dona Joana and Ilhéus das Cabras</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">island-terceira-pico-da-dona-joana-ilheus-das-cabras.png</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Serra do Cume</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">island-terceira-serra-do-cume.png</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Serra do Cume after rain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">island-terceira-serra-do-cume-after-rain.png</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>On XFCE, open Desktop Settings and select the collection folder if the
+picker opens elsewhere. For other desktops, browse directly to
+<code class="docutils literal notranslate"><span class="pre">/usr/share/backgrounds/atlantic/</span></code>. The builder tracks the originals in
+<code class="docutils literal notranslate"><span class="pre">configs/custom_files/backgrounds/</span></code>. When adding an image, update the list
+here and check the registration hook on a fresh user account.</p>
+</section>
 </section>
 
-
-          </div>
-          
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
-
-
-
-
-
-
-
-
-<h3>Navigation</h3>
-<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration profiles</a></li>
-<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
-<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
-<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
-<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">AçorOS Atlantic wallpaper collection</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#base-landscapes">Base landscapes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#fauna-and-ocean">Fauna and ocean</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#flora-and-island-life">Flora and island life</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#volcanic-places">Volcanic places</a></li>
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="appearance.html"><small>← Previous</small>Atlantic appearance</a>
+    <a href="getting-started.html"><small>Next →</small>Getting started with the builder</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">AçorOS Atlantic wallpaper collection</a><ul>
+<li><a class="reference internal" href="#base-landscapes">Base landscapes</a></li>
+<li><a class="reference internal" href="#fauna-and-ocean">Fauna and ocean</a></li>
+<li><a class="reference internal" href="#flora-and-island-life">Flora and island life</a></li>
+<li><a class="reference internal" href="#volcanic-places">Volcanic places</a></li>
+<li><a class="reference internal" href="#terceira">Terceira</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
-<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
 </ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="index.html">Documentation overview</a><ul>
-      <li>Previous: <a href="theme-sources.html" title="previous chapter">Theme sources and customization</a></li>
-      <li>Next: <a href="hooks.html" title="next chapter">Build hooks</a></li>
-  </ul></li>
-</ul>
+</nav>
+  
 </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
 
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;.
-      
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
-      
-      |
-      <a href="_sources/wallpaper-collection.md.txt"
-          rel="nofollow">Page source</a>
-    </div>
-
-    
-
-    
   </body>
 </html>

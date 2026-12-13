@@ -1,8 +1,8 @@
 # ARM device image readiness
 
-Audit date: 2026-11-14. This describes the current builder, rather than a list
-of boards certified to boot. No physical ARM board has been tested in this
-session. ARM64 ISO installation on QEMU `virt` has reached XFCE using UEFI,
+The November 14, 2026 audit records build readiness. Physical board
+validation was outside that audit. See [Build recipes](recipes.md) for a
+generic ARM64 UEFI configuration check. ARM64 ISO installation on QEMU `virt` has reached XFCE using UEFI,
 encrypted LVM and the native graphical Debian Installer. A directly assembled
 disk image is a separate path and still needs its own boot test.
 

@@ -1,6 +1,6 @@
 # Improvements implemented from the live-build reference
 
-This page documents implemented features. The [d-i investigation](live-build-reference.md)
+This page documents implemented features. Start with [Build recipes](recipes.md) for complete commands. The [d-i investigation](live-build-reference.md)
 and [additional mechanisms](live-build-project-reference.md) preserve the earlier
 research; their proposals are not all capabilities of this builder.
 

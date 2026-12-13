@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maintenance and recovery — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Login and sessions" href="login.html" />
+    <link rel="prev" title="AçorOS Software Center" href="software-center.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+
+  </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
+  <section id="maintenance-and-recovery">
+<h1>Maintenance and recovery<a class="headerlink" href="#maintenance-and-recovery" title="Link to this heading">#</a></h1>
+<p>Open <strong>AçorOS System Tools</strong> from the desktop menu or run
+<code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--system-tools</span></code>. Available actions depend on installed
+packages, the filesystem and whether you booted live media.</p>
+<section id="inspect-the-system">
+<h2>Inspect the system<a class="headerlink" href="#inspect-the-system" title="Link to this heading">#</a></h2>
+<p><strong>Overview</strong> shows the operating system, kernel, architecture and storage
+usage. Refresh storage after a cleanup. Review copied information for private
+details before attaching it to a report.</p>
+<p><strong>Additional software</strong> offers optional software groups. You can also open a
+specific group directly. Review the proposed packages before installation.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--extras</span> <span class="pre">codecs</span></code></p></td>
+<td><p>Media codec packages</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--extras</span> <span class="pre">archives</span></code></p></td>
+<td><p>Archive utilities</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--extras</span> <span class="pre">hardware</span></code></p></td>
+<td><p>Hardware support suggestions</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="choose-a-maintenance-action">
+<h2>Choose a maintenance action<a class="headerlink" href="#choose-a-maintenance-action" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Situation</p></th>
+<th class="head"><p>Action</p></th>
+<th class="head"><p>What to check first</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>An application was removed</p></td>
+<td><p>Unused APT packages</p></td>
+<td><p>Review every candidate and architecture. Cancel if a package is still needed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unused Flatpak runtimes remain</p></td>
+<td><p>Unused Flatpak dependencies</p></td>
+<td><p>Check Personal and System separately, including runtime branches.</p></td>
+</tr>
+<tr class="row-even"><td><p>A supported SSD needs periodic discard</p></td>
+<td><p>Periodic TRIM</p></td>
+<td><p>Check the device and existing schedule before enabling weekly TRIM.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A theme displays missing icons</p></td>
+<td><p>Rebuild icon caches when available</p></td>
+<td><p>Check that the selected icon theme and its fallbacks are installed.</p></td>
+</tr>
+<tr class="row-even"><td><p>A package change needs a recovery point</p></td>
+<td><p>System snapshots</p></td>
+<td><p>Check Btrfs layout, Snapper configuration and free space.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Dependency cleanup is manual. Daily automatic installation does not approve
+a removal list for you. If another package transaction changes the list,
+review it again. <a class="reference internal" href="software-center.html"><span class="std std-doc">Software Center</span></a> describes the checks.</p>
+</section>
+<section id="protect-an-installed-system">
+<h2>Protect an installed system<a class="headerlink" href="#protect-an-installed-system" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Keep an independent backup of important data. A snapshot on the same
+drive cannot recover from drive failure.</p></li>
+<li><p>Open <strong>Snapshot Manager</strong> with <code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--snapshots</span></code>.
+Inspect the detected Btrfs subvolumes and enable protection where needed.
+A separately mounted home directory has separate coverage.</p></li>
+<li><p>Create a manual snapshot before risky changes. Check that the snapshot
+appears under the expected subvolume. Review free space periodically.</p></li>
+<li><p>If a protected package operation stops during snapshot creation, inspect
+the operation log and resolve the snapshot error before retrying.</p></li>
+</ol>
+</section>
+<section id="decide-how-to-recover">
+<h2>Decide how to recover<a class="headerlink" href="#decide-how-to-recover" title="Link to this heading">#</a></h2>
+<p>When the installed system still starts, prefer a trial boot. Select a root
+snapshot and use <strong>Add to GRUB</strong>. Reboot into the trial entry and check
+the kernel, applications and mounts before considering <strong>Restore system</strong>.
+The restore path requires a compatible root layout and boot files. Read
+<a class="reference internal" href="software-center.html"><span class="std std-doc">Snapshot protection</span></a> for the constraints.</p>
+<p>If the desktop cannot boot, start compatible live media. Under
+<strong>Maintenance</strong>, open <strong>Snapshot Recovery</strong> or use
+<code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--live-recovery</span></code>. Identify the installed filesystem
+and intended snapshot by device and subvolume. Stop if the target is unclear.
+For a bootloader problem, <strong>GRUB Repair</strong> is a separate tool available via
+<code class="docutils literal notranslate"><span class="pre">acoros-software-center</span> <span class="pre">--grub-repair</span></code>. Check the firmware boot mode and
+target disk before authorizing any write. Repairing a bootloader does not
+restore deleted files.</p>
+<p>After recovery, boot from the installed disk, verify the root and home mounts
+with <code class="docutils literal notranslate"><span class="pre">findmnt</span> <span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">findmnt</span> <span class="pre">/home</span></code>, then confirm the account, network and
+package status before deleting any recovery points.</p>
+</section>
+</section>
+
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="software-center.html"><small>← Previous</small>AçorOS Software Center</a>
+    <a href="login.html"><small>Next →</small>Login and sessions</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Maintenance and recovery</a><ul>
+<li><a class="reference internal" href="#inspect-the-system">Inspect the system</a></li>
+<li><a class="reference internal" href="#choose-a-maintenance-action">Choose a maintenance action</a></li>
+<li><a class="reference internal" href="#protect-an-installed-system">Protect an installed system</a></li>
+<li><a class="reference internal" href="#decide-how-to-recover">Decide how to recover</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+  
+</div>
+
+  </body>
+</html>

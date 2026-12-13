@@ -4,37 +4,92 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Configuration profiles &#8212; Deb-Dev-Builder Manual</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d1102ebc" />
-    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0de4fb09" />
-    <script src="_static/documentation_options.js?v=f2a433a1"></script>
+<title>Configuration profiles — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
-    <link rel="index" title="Index" href="genindex.html" />
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Build pipeline" href="build-pipeline.html" />
-    <link rel="prev" title="Getting started" href="getting-started.html" />
-   
-  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
-  
-
-  
-  
+    <link rel="next" title="Desktop and window-manager catalog" href="desktop-catalog.html" />
+    <link rel="prev" title="Command reference" href="commands.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
 
   </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
   
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          
-
-          <div class="body" role="main">
-            
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
   <section id="configuration-profiles">
-<h1>Configuration profiles<a class="headerlink" href="#configuration-profiles" title="Link to this heading">¶</a></h1>
+<h1>Configuration profiles<a class="headerlink" href="#configuration-profiles" title="Link to this heading">#</a></h1>
 <p>Operational settings are distributed by responsibility. <code class="docutils literal notranslate"><span class="pre">configs/catalog.json</span></code>
 is a loading index containing paths, not another copy of the settings. The
 former monolithic <code class="docutils literal notranslate"><span class="pre">runtime.json</span></code> is no longer needed.</p>
@@ -251,15 +306,15 @@ files stop a real build instead of producing a knowingly unbootable image.</p>
 and OCI images do not, which keeps container artifacts free of live-media and
 hardware-only packages.</p>
 <p>Examples:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>cli.py<span class="w"> </span>--list-options
-python<span class="w"> </span>cli.py<span class="w"> </span>aarch64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--package-profile<span class="w"> </span>development<span class="w"> </span>--service-profile<span class="w"> </span>network<span class="w"> </span>--validate
-python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--live-profile<span class="w"> </span>guest<span class="w"> </span>--validate
-python<span class="w"> </span>cli.py<span class="w"> </span>--device<span class="w"> </span>rpi4<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--mode<span class="w"> </span>mock
-python<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--vm-profile<span class="w"> </span>qemu<span class="w"> </span>--validate
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>--list-options
+python3<span class="w"> </span>cli.py<span class="w"> </span>aarch64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--package-profile<span class="w"> </span>development<span class="w"> </span>--service-profile<span class="w"> </span>network<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--live-profile<span class="w"> </span>guest<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>--device<span class="w"> </span>rpi4<span class="w"> </span>--distro<span class="w"> </span>debian-12<span class="w"> </span>--mode<span class="w"> </span>mock
+python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--vm-profile<span class="w"> </span>qemu<span class="w"> </span>--validate
 </pre></div>
 </div>
 <section id="toolchain-selection">
-<h2>Toolchain selection<a class="headerlink" href="#toolchain-selection" title="Link to this heading">¶</a></h2>
+<h2>Toolchain selection<a class="headerlink" href="#toolchain-selection" title="Link to this heading">#</a></h2>
 <p>The global configuration accepts <code class="docutils literal notranslate"><span class="pre">toolchain.backend</span></code> values <code class="docutils literal notranslate"><span class="pre">auto</span></code>,
 <code class="docutils literal notranslate"><span class="pre">isolated-oci</span></code> and <code class="docutils literal notranslate"><span class="pre">isolated-tarball</span></code>. Real builds use an isolated build host;
 native execution is disabled. <code class="docutils literal notranslate"><span class="pre">auto</span></code> and <code class="docutils literal notranslate"><span class="pre">isolated-oci</span></code> reuse a verified cached
@@ -268,7 +323,7 @@ tarball first, then bootstrap from the official Debian OCI image if none exists.
 See <a class="reference internal" href="toolchain.html"><span class="std std-doc">toolchain configuration</span></a> for paths and checksums.</p>
 </section>
 <section id="additional-repositories">
-<h2>Additional repositories<a class="headerlink" href="#additional-repositories" title="Link to this heading">¶</a></h2>
+<h2>Additional repositories<a class="headerlink" href="#additional-repositories" title="Link to this heading">#</a></h2>
 <p>Create <code class="docutils literal notranslate"><span class="pre">configs/repos/company.json</span></code> and select it with <code class="docutils literal notranslate"><span class="pre">--repo-profile</span> <span class="pre">company</span></code>.
 This optional directory is not needed for the built-in distro repositories.
 Profiles accept <code class="docutils literal notranslate"><span class="pre">repos</span></code> or <code class="docutils literal notranslate"><span class="pre">extra_repos</span></code>, containing APT source strings or
@@ -317,7 +372,7 @@ installer remains available. Existing installed systems need a one-time removal
 of those old artifacts; the new build policy is not applied retroactively.</p>
 </section>
 <section id="audio-sessions-without-systemd">
-<h2>Audio sessions without systemd<a class="headerlink" href="#audio-sessions-without-systemd" title="Link to this heading">¶</a></h2>
+<h2>Audio sessions without systemd<a class="headerlink" href="#audio-sessions-without-systemd" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">configs/customization/session-audio.json</span></code> installs an XDG autostart entry and a
 user-session launcher for the selected non-systemd inits, when the PipeWire,
 WirePlumber and pipewire-pulse binaries are installed. It waits for the core
@@ -337,100 +392,44 @@ relative to the target rootfs (including merged <code class="docutils literal no
 must not resolve above that root. This lets the same desktop defaults apply
 on Debian and Devuan without writing through absolute links into the host.</p>
 </section>
+<section id="package-exclusions-and-manager-assets">
+<h2>Package exclusions and manager assets<a class="headerlink" href="#package-exclusions-and-manager-assets" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">exclude_packages</span></code> for packages that should remain pinned out of the
+target’s APT selection. Use <code class="docutils literal notranslate"><span class="pre">build_exclude_packages</span></code> for desktop extras
+that should be omitted during construction but remain installable later.
+The builder filters both lists from explicit requests. It rewrites
+<code class="docutils literal notranslate"><span class="pre">/etc/apt/preferences.d/99deb-dev-builder-excludes</span></code> without the temporary
+pins when removing build inputs. <a class="reference internal" href="hooks.html"><span class="std std-doc">Hook 09</span></a> checks reused roots.
+It aborts if the removal plan includes unrelated packages or replacements.</p>
+<p>The distribution override can change a desktop’s display manager. After
+resolving it, the loader merges the manager’s optional <code class="docutils literal notranslate"><span class="pre">greeter.packages</span></code>
+and <code class="docutils literal notranslate"><span class="pre">greeter.custom_files</span></code>. The LightDM profile uses this for GTK bindings,
+the greeter entry, its executable and a configuration drop-in. KDE and LXQt
+share Qt Quick assets through the desktop profiles. See <a class="reference internal" href="login.html"><span class="std std-doc">Login</span></a>.</p>
+</section>
 </section>
 
-
-          </div>
-          
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="index.html">Deb-Dev-Builder</a></h1>
-
-
-
-
-
-
-
-
-<h3>Navigation</h3>
-<p class="caption" role="heading"><span class="caption-text">Manual</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Configuration profiles</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#toolchain-selection">Toolchain selection</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#additional-repositories">Additional repositories</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#audio-sessions-without-systemd">Audio sessions without systemd</a></li>
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="commands.html"><small>← Previous</small>Command reference</a>
+    <a href="desktop-catalog.html"><small>Next →</small>Desktop and window-manager catalog</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Configuration profiles</a><ul>
+<li><a class="reference internal" href="#toolchain-selection">Toolchain selection</a></li>
+<li><a class="reference internal" href="#additional-repositories">Additional repositories</a></li>
+<li><a class="reference internal" href="#audio-sessions-without-systemd">Audio sessions without systemd</a></li>
+<li><a class="reference internal" href="#package-exclusions-and-manager-assets">Package exclusions and manager assets</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
-<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Artifact formats</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM device image readiness</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">live-build reference and future Debian Installer customization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Additional live-build mechanisms useful to this project</a></li>
-<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Improvements implemented from the live-build reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installation flow audit — 2026-11-04</a></li>
-<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop baseline and validation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop and window-manager catalog</a></li>
-<li class="toctree-l1"><a class="reference internal" href="appearance.html">AcorOS appearance themes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources and customization</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">AçorOS Atlantic wallpaper collection</a></li>
-<li class="toctree-l1"><a class="reference internal" href="hooks.html">Build hooks</a></li>
-<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
-<li class="toctree-l1"><a class="reference internal" href="software-center.html">AçorOS Software Center</a></li>
-<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Portable build toolchain</a></li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="development.html">Development and verification</a></li>
 </ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="index.html">Documentation overview</a><ul>
-      <li>Previous: <a href="getting-started.html" title="previous chapter">Getting started</a></li>
-      <li>Next: <a href="build-pipeline.html" title="next chapter">Build pipeline</a></li>
-  </ul></li>
-</ul>
+</nav>
+  
 </div>
-<search id="searchbox" style="display: none" role="search">
-  <h3 id="searchlabel">Quick search</h3>
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script>
 
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;.
-      
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
-      
-      |
-      <a href="_sources/configuration.md.txt"
-          rel="nofollow">Page source</a>
-    </div>
-
-    
-
-    
   </body>
 </html>

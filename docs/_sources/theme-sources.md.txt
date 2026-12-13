@@ -22,7 +22,7 @@ The downloaded source archive has SHA-256
 `cbd4b3170c93a863f505a7a64481138f4a4d1012d987685b1d13b5657d6d9257`.
 
 Upstream files missing from the existing project variants were added while
-preserving files already customized for AcorOS. Their `index.theme` files use
+preserving files already customized for AçorOS. Their `index.theme` files use
 the matching Yaru-red variant, Breeze and `hicolor` fallbacks. Upstream notes that some Palette designs
 originate in Papirus; Papirus is not an installed theme dependency or a runtime
 fallback. The upstream README and GPL-3.0 license are installed under

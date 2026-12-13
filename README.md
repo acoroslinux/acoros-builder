@@ -22,11 +22,11 @@ Update `releases.json` when an edition is published. Each edition is either
 Update `release-notes.html` for the same release. The ISO download host can
 change independently from the website.
 
-After the Pages address is confirmed, set `HOME_URL` and `DOCUMENTATION_URL`
-in the builder's `configs/customization/branding.json`. Set `HOME_URL` to
-the public website and set `DOCUMENTATION_URL` to its `/docs/` subdirectory
-once the HTML manual is live. AçorOS Welcome reads both settings from
-`os-release`.
+The builder already sets `HOME_URL` and `DOCUMENTATION_URL` in
+`configs/customization/branding.json`. Check those URLs when deploying.
+The manual reads artwork directly from `website/assets/`. The standalone
+website preview does not include the generated manual. Use the combined
+preview below to test all links.
 
 ## Publishing the HTML manual
 
@@ -38,6 +38,8 @@ the builder checkout, assemble both in a fresh staging directory:
 pages_dir=$(mktemp -d)
 cp -a website/. "$pages_dir/"
 sphinx-build -W -b html -d "$pages_dir-doctrees" docs "$pages_dir/docs"
+python3 tools/check-manual.py "$pages_dir"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$pages_dir"
 ```
 
 The staging directory should contain both `index.html` and

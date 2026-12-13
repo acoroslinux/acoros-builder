@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login and sessions — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Atlantic appearance" href="appearance.html" />
+    <link rel="prev" title="Maintenance and recovery" href="system-tools.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+
+  </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recipes.html">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
+  <section id="login-and-sessions">
+<h1>Login and sessions<a class="headerlink" href="#login-and-sessions" title="Link to this heading">#</a></h1>
+<p>A display manager handles sign-in. A session locker protects a running
+desktop. To test a greeter, <strong>log out</strong> after saving your work. Locking
+Plasma tests the Plasma locker. Automatic login can bypass the greeter.</p>
+<p><img alt="Atlantic LightDM on the XFCE live desktop in VirtualBox" src="_images/xfce-lightdm.png" /></p>
+<p>The XFCE live image can show <strong>Default Xsession</strong> in the selector. That
+entry uses the distribution’s default X session. For an explicit XFCE test,
+choose <strong>Xfce Session</strong> if listed, sign in and check the running session
+with <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$XDG_CURRENT_DESKTOP&quot;</span></code>. The session list comes from LightDM.</p>
+<section id="which-screen-should-appear">
+<h2>Which screen should appear?<a class="headerlink" href="#which-screen-should-appear" title="Link to this heading">#</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Selected profile</p></th>
+<th class="head"><p>Sign-in screen</p></th>
+<th class="head"><p>Where defaults come from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>XFCE, LXDE, MATE, Cinnamon and other LightDM profiles</p></td>
+<td><p>Atlantic GTK 3 greeter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">configs/display-managers/lightdm.json</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>KDE Plasma and LXQt</p></td>
+<td><p>Atlantic Qt Quick theme for SDDM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">configs/assets/atlantic-sddm/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>GNOME</p></td>
+<td><p>GDM</p></td>
+<td><p>Distribution session and GDM configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Other SDDM profiles</p></td>
+<td><p>Distribution theme unless explicitly configured</p></td>
+<td><p>Desktop and distribution profile</p></td>
+</tr>
+</tbody>
+</table>
+<p>Check the resolved manager when changing suite. For example, Budgie switches
+from LightDM to SDDM on newer profiles. The Atlantic SDDM hook selects only
+<code class="docutils literal notranslate"><span class="pre">kde</span></code> and <code class="docutils literal notranslate"><span class="pre">lxqt</span></code>. Both Atlantic designs use
+<code class="docutils literal notranslate"><span class="pre">/usr/share/backgrounds/atlantic/acoros-yaru-dark-default.png</span></code>.
+Changing a personal wallpaper does not change the system sign-in background.</p>
+</section>
+<section id="sign-in-with-lightdm">
+<h2>Sign in with LightDM<a class="headerlink" href="#sign-in-with-lightdm" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Select the session and keyboard layout at the top. Check the layout before
+entering a password. Changing it clears the password field.</p></li>
+<li><p>Enter the account name if empty. LightDM can supply a selected account or
+hide user suggestions. Press Enter to move to the password field.</p></li>
+<li><p>Enter the password and choose <strong>Login</strong>. Follow any additional
+authentication prompts. Press Esc to cancel an active challenge.</p></li>
+<li><p><strong>Reboot</strong> and <strong>Shutdown</strong> appear when LightDM permits those actions.
+Each one asks for confirmation.</p></li>
+</ol>
+<p>The greeter runs under the display manager. It uses Python, GTK 3, Cairo
+and the LightDM GObject bindings. LightDM manages the PAM conversation and
+starts the selected session after authentication. The active selection lives
+in <code class="docutils literal notranslate"><span class="pre">/etc/lightdm/lightdm.conf.d/90-acoros-atlantic.conf</span></code> separately from
+live autologin. The desktop entry is
+<code class="docutils literal notranslate"><span class="pre">/usr/share/xgreeters/acoros-atlantic.desktop</span></code> and the executable is
+<code class="docutils literal notranslate"><span class="pre">/usr/libexec/acoros-atlantic</span></code>.</p>
+</section>
+<section id="recover-the-original-gtk-greeter">
+<h2>Recover the original GTK greeter<a class="headerlink" href="#recover-the-original-gtk-greeter" title="Link to this heading">#</a></h2>
+<p>If login loops or the greeter cannot draw, use a text console on the installed
+system, for example Ctrl+Alt+F3. Sign in with an administrator account.
+Check the files and logs first.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/etc/X11/default-display-manager
+ls<span class="w"> </span>-l<span class="w"> </span>/usr/share/xgreeters/
+sudo<span class="w"> </span>lightdm<span class="w"> </span>--show-config
+sudo<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">80</span><span class="w"> </span>/var/log/lightdm/lightdm.log
+</pre></div>
+</div>
+<p>If the log file is absent on a systemd system, inspect
+<code class="docutils literal notranslate"><span class="pre">journalctl</span> <span class="pre">-b</span> <span class="pre">-u</span> <span class="pre">lightdm</span></code>. The standard GTK greeter is retained. If the
+Atlantic override is active and the standard greeter is present, move the
+override out of the configuration directory. Save work in every session
+before rebooting.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mv<span class="w"> </span>/etc/lightdm/lightdm.conf.d/90-acoros-atlantic.conf<span class="w"> </span>/etc/lightdm/90-acoros-atlantic.disabled
+</pre></div>
+</div>
+<p>After fixing the problem, reverse the move and reboot when ready.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>mv<span class="w"> </span>/etc/lightdm/90-acoros-atlantic.disabled<span class="w"> </span>/etc/lightdm/lightdm.conf.d/90-acoros-atlantic.conf
+</pre></div>
+</div>
+</section>
+<section id="sddm-on-plasma-and-lxqt">
+<h2>SDDM on Plasma and LXQt<a class="headerlink" href="#sddm-on-plasma-and-lxqt" title="Link to this heading">#</a></h2>
+<p>Select a session and layout above the clock. Availability of Plasma Wayland
+and X11 depends on the installed session files. A greeter running on X11 can
+launch a Wayland session. Check <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$XDG_SESSION_TYPE&quot;</span></code> inside the desktop.</p>
+<p>The build hook installs the shared theme under <code class="docutils literal notranslate"><span class="pre">/usr/share/sddm/themes/acoros</span></code>,
+sets <code class="docutils literal notranslate"><span class="pre">Current=acoros</span></code> in <code class="docutils literal notranslate"><span class="pre">/etc/sddm.conf.d/90-acoros-theme.conf</span></code> and reads
+the Qt version from Breeze on KDE or Debian Maui on LXQt. If the distribution
+theme appears, check the override, <code class="docutils literal notranslate"><span class="pre">metadata.desktop</span></code>, <code class="docutils literal notranslate"><span class="pre">Atlantic.qml</span></code> and
+the wallpaper path. A local <code class="docutils literal notranslate"><span class="pre">/etc/sddm.conf</span></code> can override drop-ins.</p>
+<p>See <a class="reference internal" href="desktop-validation.html"><span class="std std-doc">desktop validation</span></a> for what has been tested.</p>
+</section>
+</section>
+
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="system-tools.html"><small>← Previous</small>Maintenance and recovery</a>
+    <a href="appearance.html"><small>Next →</small>Atlantic appearance</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Login and sessions</a><ul>
+<li><a class="reference internal" href="#which-screen-should-appear">Which screen should appear?</a></li>
+<li><a class="reference internal" href="#sign-in-with-lightdm">Sign in with LightDM</a></li>
+<li><a class="reference internal" href="#recover-the-original-gtk-greeter">Recover the original GTK greeter</a></li>
+<li><a class="reference internal" href="#sddm-on-plasma-and-lxqt">SDDM on Plasma and LXQt</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+  
+</div>
+
+  </body>
+</html>

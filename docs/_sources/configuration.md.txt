@@ -159,11 +159,11 @@ hardware-only packages.
 Examples:
 
 ```bash
-python cli.py --list-options
-python cli.py aarch64 --distro debian-13 --package-profile development --service-profile network --validate
-python cli.py amd64 --distro debian-13 --variant live --live-profile guest --validate
-python cli.py --device rpi4 --distro debian-12 --mode mock
-python cli.py amd64 --distro debian-13 --vm-profile qemu --validate
+python3 cli.py --list-options
+python3 cli.py aarch64 --distro debian-13 --package-profile development --service-profile network --validate
+python3 cli.py amd64 --distro debian-13 --variant live --live-profile guest --validate
+python3 cli.py --device rpi4 --distro debian-12 --mode mock
+python3 cli.py amd64 --distro debian-13 --vm-profile qemu --validate
 ```
 ## Toolchain selection
 
@@ -252,3 +252,19 @@ Overlay file copies replace destination symlinks such as Devuan's XFCE
 relative to the target rootfs (including merged `/usr` layouts); a destination
 must not resolve above that root. This lets the same desktop defaults apply
 on Debian and Devuan without writing through absolute links into the host.
+
+## Package exclusions and manager assets
+
+Use `exclude_packages` for packages that should remain pinned out of the
+target's APT selection. Use `build_exclude_packages` for desktop extras
+that should be omitted during construction but remain installable later.
+The builder filters both lists from explicit requests. It rewrites
+`/etc/apt/preferences.d/99deb-dev-builder-excludes` without the temporary
+pins when removing build inputs. [Hook 09](hooks.md) checks reused roots.
+It aborts if the removal plan includes unrelated packages or replacements.
+
+The distribution override can change a desktop's display manager. After
+resolving it, the loader merges the manager's optional `greeter.packages`
+and `greeter.custom_files`. The LightDM profile uses this for GTK bindings,
+the greeter entry, its executable and a configuration drop-in. KDE and LXQt
+share Qt Quick assets through the desktop profiles. See [Login](login.md).

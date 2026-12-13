@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Build recipes — AçorOS Manual</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=649a27d8" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <link rel="stylesheet" type="text/css" href="_static/atlantic.css?v=0c4e7d05" />
+    <script src="_static/documentation_options.js?v=748769dd"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script defer="defer" src="_static/atlantic.js?v=82ee90af"></script>
+    <link rel="icon" href="_static/acoros.png"/>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Command reference" href="commands.html" />
+    <link rel="prev" title="Getting started with the builder" href="getting-started.html" />
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+
+  </head><body>
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="_static/acoros.png" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="search.html" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview" href="index.html">Overview</a>
+      <p class="caption" role="heading"><span class="caption-text">Using AçorOS</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">First steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-tools.html">Desktop tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="software-center.html">Software Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="system-tools.html">Maintenance and recovery</a></li>
+<li class="toctree-l1"><a class="reference internal" href="login.html">Login and sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appearance.html">Atlantic appearance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="wallpaper-collection.html">Wallpapers</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building images</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Build recipes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="commands.html">Command reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-catalog.html">Desktop catalog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build-pipeline.html">Build pipeline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hooks.html">Hooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chroot-cleanup.html">Rootfs cleanup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="toolchain.html">Toolchain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="artifacts.html">Output formats</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installers.html">Installers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="arm-devices.html">ARM devices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update-architecture.html">Update architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theme-sources.html">Theme sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="desktop-validation.html">Desktop validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="release-checklist.html">Release checklist</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engineering notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installer-flow-audit.html">Installer flow audit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-applied.html">Implemented improvements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-reference.html">Debian Installer study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live-build-project-reference.html">Live-build study</a></li>
+</ul>
+
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  
+    <a class="back" href="index.html">← Manual overview</a>
+    <article class="body">
+  <section id="build-recipes">
+<h1>Build recipes<a class="headerlink" href="#build-recipes" title="Link to this heading">#</a></h1>
+<p>Run these commands from the repository root. Start with
+<a class="reference internal" href="getting-started.html"><span class="std std-doc">host setup</span></a>. Each recipe uses <code class="docutils literal notranslate"><span class="pre">--validate</span></code> to check a
+selection without starting a build. Validation cannot confirm that a mirror
+still has every dependency or that a machine will boot.</p>
+<section id="debian-live-iso-with-xfce-and-calamares">
+<h2>Debian live ISO with XFCE and Calamares<a class="headerlink" href="#debian-live-iso-with-xfce-and-calamares" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--with-calamares<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--mode<span class="w"> </span>real<span class="w"> </span>--validate
+</pre></div>
+</div>
+<p>To build that image after validation, run the following command on a prepared
+host. Wait for any other real build in the checkout to finish.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--with-calamares<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--mode<span class="w"> </span>real
+</pre></div>
+</div>
+<p>Find the final path in the build summary. Check the SHA256 sidecar, attach the
+ISO to a VM, then verify the live desktop and the installed system independently.
+Log out of XFCE to see the <a class="reference internal" href="login.html"><span class="std std-doc">Atlantic LightDM greeter</span></a>.</p>
+</section>
+<section id="devuan-live-iso-with-lxqt">
+<h2>Devuan live ISO with LXQt<a class="headerlink" href="#devuan-live-iso-with-lxqt" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>devuan-6<span class="w"> </span>--init-system<span class="w"> </span>sysvinit<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>lxqt<span class="w"> </span>--with-calamares<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--validate
+</pre></div>
+</div>
+<p>Test the LXQt panel, PCManFM-Qt, QTerminal, notification agent and SDDM after
+logout. Verify audio and the update scheduler on the selected init system.</p>
+</section>
+<section id="plasma-with-flatpak-support">
+<h2>Plasma with Flatpak support<a class="headerlink" href="#plasma-with-flatpak-support" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>kde<span class="w"> </span>--with-calamares<span class="w"> </span>--with-flathub<span class="w"> </span>--validate
+</pre></div>
+</div>
+<p>Check the system and personal Flatpak scopes separately. Enabling Flathub
+in the image leaves daily automatic installation opt-in.</p>
+</section>
+<section id="native-installer-and-network-deployment">
+<h2>Native installer and network deployment<a class="headerlink" href="#native-installer-and-network-deployment" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>live<span class="w"> </span>--desktop<span class="w"> </span>mate<span class="w"> </span>--with-debian-installer<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--di-mode<span class="w"> </span>netinstall<span class="w"> </span>--format<span class="w"> </span>iso<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--di-mode<span class="w"> </span>netboot<span class="w"> </span>--format<span class="w"> </span>netboot<span class="w"> </span>--validate
+</pre></div>
+</div>
+<p>The first command prepares a live installation path. The other two select
+network installers that do not copy the customized live desktop. See
+<a class="reference internal" href="installers.html"><span class="std std-doc">Installers</span></a> for preseeding and boot requirements.</p>
+</section>
+<section id="virtual-disks-and-root-filesystems">
+<h2>Virtual disks and root filesystems<a class="headerlink" href="#virtual-disks-and-root-filesystems" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--desktop<span class="w"> </span>xfce<span class="w"> </span>--vm-profile<span class="w"> </span>qemu<span class="w"> </span>--format<span class="w"> </span>qcow2<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>devuan-6<span class="w"> </span>--variant<span class="w"> </span>minimal<span class="w"> </span>--format<span class="w"> </span>tarball<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>amd64<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--variant<span class="w"> </span>minimal<span class="w"> </span>--format<span class="w"> </span>oci<span class="w"> </span>--validate
+python3<span class="w"> </span>cli.py<span class="w"> </span>--device<span class="w"> </span>generic-arm64-uefi<span class="w"> </span>--distro<span class="w"> </span>debian-13<span class="w"> </span>--format<span class="w"> </span>img<span class="w"> </span>--validate
+</pre></div>
+</div>
+<p>Use a disk image for a preassembled guest, a tarball for a filesystem tree
+or an OCI archive for an image-layout consumer. Check <a class="reference internal" href="arm-devices.html"><span class="std std-doc">ARM readiness</span></a>
+before using a board-specific device. Verify firmware separately.</p>
+</section>
+<section id="compare-two-builds">
+<h2>Compare two builds<a class="headerlink" href="#compare-two-builds" title="Link to this heading">#</a></h2>
+<p>Keep the command, Git revision, distribution suite, architecture, installer,
+build ID and package manifest for each run. Compare manifests before blaming
+a theme or desktop change. Mirror contents can change between builds.
+Use <code class="docutils literal notranslate"><span class="pre">--output</span></code> to choose a prefix and keep results outside <code class="docutils literal notranslate"><span class="pre">workdir/</span></code>.
+See <a class="reference internal" href="artifacts.html"><span class="std std-doc">Output formats</span></a> and <a class="reference internal" href="troubleshooting.html"><span class="std std-doc">Troubleshooting</span></a>.</p>
+</section>
+</section>
+
+</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    <a href="getting-started.html"><small>← Previous</small>Getting started with the builder</a>
+    <a href="commands.html"><small>Next →</small>Command reference</a>
+    </nav>
+  
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  
+  <nav class="local" aria-label="On this page"><b>On this page</b><ul>
+<li><a class="reference internal" href="#">Build recipes</a><ul>
+<li><a class="reference internal" href="#debian-live-iso-with-xfce-and-calamares">Debian live ISO with XFCE and Calamares</a></li>
+<li><a class="reference internal" href="#devuan-live-iso-with-lxqt">Devuan live ISO with LXQt</a></li>
+<li><a class="reference internal" href="#plasma-with-flatpak-support">Plasma with Flatpak support</a></li>
+<li><a class="reference internal" href="#native-installer-and-network-deployment">Native installer and network deployment</a></li>
+<li><a class="reference internal" href="#virtual-disks-and-root-filesystems">Virtual disks and root filesystems</a></li>
+<li><a class="reference internal" href="#compare-two-builds">Compare two builds</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+  
+</div>
+
+  </body>
+</html>
