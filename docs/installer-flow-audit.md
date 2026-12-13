@@ -1,6 +1,6 @@
 # Installation flow audit — 2026-11-04
 
-This audit covers rootfs/ISO preparation, Calamares module contracts and d-i
+For current image choices, see [Installers](installers.md). This historical audit covers rootfs/ISO preparation, Calamares module contracts and d-i
 hooks. Fixes were checked through composition tests, script execution and
 native modules extracted from packages. These checks do not replace complete
 installation and installed-disk boot in a VM.

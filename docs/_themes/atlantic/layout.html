@@ -1,0 +1,76 @@
+{% extends "basic/layout.html" %}
+{% block htmltitle %}<title>{% if pagename != 'index' %}{{ title|striptags|e }} — {% endif %}AçorOS Manual</title>{% endblock %}
+{% block extrahead %}
+<meta name="theme-color" content="#10242c">
+<script>try {document.documentElement.dataset.mode = localStorage.getItem('atlantic-mode') || 'dark'} catch {}</script>
+{% endblock %}
+{% block relbar1 %}{% endblock %}
+{% block relbar2 %}{% endblock %}
+{% block header %}
+<a class="skip" href="#manual">Skip to content</a>
+<header class="mast">
+  <div class="bar">
+    <a class="brand" href="{{ pathto('index') }}"><img src="{{ pathto('_static/acoros.png',1) }}" alt="" width="36" height="36">AçorOS <span>Manual</span></a>
+    <form class="lookup" action="{{ pathto('search') }}" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" name="q" placeholder="Search the manual" aria-label="Search the manual" required><kbd>/</kbd>
+    </form>
+    <a class="repo" href="https://github.com/acoroslinux/acoros-builder/tree/main">GitHub ↗</a>
+    <button id="mode" aria-label="Switch color theme" title="Switch color theme" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+{% set home = pagename == 'index' %}
+<div class="shell{% if home %} home{% endif %}">
+  <nav class="chapters" aria-label="Chapters">
+    <details open id="chapters"><summary>Browse chapters</summary>
+      <a class="overview{% if home %} active{% endif %}" href="{{ pathto('index') }}">Overview</a>
+      {{ toctree(maxdepth=1, collapse=False, includehidden=True) }}
+    </details>
+  </nav>
+  <main id="manual" tabindex="-1">
+  {% if home %}
+    <div class="hero">
+      <div class="eyebrow">Atlantic collection &nbsp; / &nbsp; Documentation</div>
+      <h1>AçorOS Manual</h1>
+      <p>Set up your desktop, manage software or build a custom Debian or Devuan image.</p>
+      <a class="cta" href="{{ pathto('first-steps') }}">First steps <span>→</span></a>
+    </div>
+    <h2>Choose a guide</h2>
+    <div class="cards">
+    {% for slug, label, description, path in [
+      ('desktop-tools','Use the desktop','Explore Welcome, file actions and the desktop panel.','M3 4h18v13H3z M12 17v4 M7 21h10'),
+      ('software-center','Manage software','Install packages, enable Flatpak and schedule updates.','M4 7h16l1 14H3z M8 10V6a4 4 0 0 1 8 0v4'),
+      ('system-tools','Maintain your system','Review unused packages and plan snapshot recovery.','M12 2l9 4v6q0 6-9 10Q3 18 3 12V6z M8 12l3 3 5-6'),
+      ('getting-started','Build an image','Prepare the host and validate your first ISO profile.','M3 5h18v15H3z M6 9l3 3-3 3 M12 15h5'),
+      ('desktop-catalog','Compare desktops','Find a session for your distribution and release.','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'),
+      ('troubleshooting','Solve a problem','Diagnose login, update and build failures.','M4 20l8-8m0 0a6 6 0 0 1 7-9l-4 4 2 2 4-4a6 6 0 0 1-7 9l-8 8z')
+    ] %}
+      <a href="{{ pathto(slug) }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ path }}"/></svg><strong>{{ label }}</strong><span>{{ description }}</span></a>
+    {% endfor %}
+    </div>
+    <h2>Quick reference</h2>
+    <div class="quick">
+      {% for slug,label in [('commands','CLI options'),('recipes','Build recipes'),('login','Login screens'),('artifacts','Image formats'),('release-checklist','Release checks')] %}
+      <a href="{{ pathto(slug) }}">{{ label }} →</a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <a class="back" href="{{ pathto('index') }}">← Manual overview</a>
+    <article class="body">{{ self.body() }}</article>
+    <nav class="pager" aria-label="Adjacent chapters">
+    {% if prev %}<a href="{{ prev.link|e }}"><small>← Previous</small>{{ prev.title }}</a>{% endif %}
+    {% if next %}<a href="{{ next.link|e }}"><small>Next →</small>{{ next.title }}</a>{% endif %}
+    </nav>
+  {% endif %}
+  <footer>AçorOS &nbsp; / &nbsp; Development edition <a href="https://github.com/acoroslinux/acoros-builder/issues">Report an issue ↗</a></footer>
+  </main>
+  {% if not home and display_toc %}
+  <nav class="local" aria-label="On this page"><b>On this page</b>{{ toc }}</nav>
+  {% endif %}
+</div>
+{% endblock %}
+{% block footer %}{% endblock %}

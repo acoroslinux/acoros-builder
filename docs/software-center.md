@@ -1,8 +1,11 @@
 # AçorOS Software Center
 
-The first desktop prototype reuses the APT backend and package model from the
-PeppermintOS Software Center, with a new Aurora UI interface. It is installed
-as `/usr/bin/acoros-software-center` and appears in the application menu.
+Open **AçorOS Software Center** from the application menu or run
+`acoros-software-center`. The Aurora UI client manages APT packages and
+optional Flatpak applications. Availability depends on the selected suite
+and build hooks. For disk maintenance, see [System Tools](system-tools.md).
+
+## Find and install software
 
 The application keeps its package catalog in SQLite under the user's XDG cache
 directory and loads it in pages. The interface uses a category sidebar, a
@@ -10,6 +13,8 @@ searchable package catalog, and a details panel. Category filters work across
 APT and Flatpak packages, with dedicated Installed, Updates, and Flatpak views.
 Install, remove, update, and repository-refresh output appears in a separate
 operation dialog that can be reopened while the application remains open.
+
+## Settings and software sources
 
 The Settings window offers optional update checks at startup and a preference
 to include Flatpak applications in general results. Startup checks use the
@@ -30,7 +35,12 @@ The interface always follows the active desktop theme. Preferences are stored in
 `$XDG_CONFIG_HOME/acoros/software-center/settings.json` (or
 `~/.config/acoros/software-center/settings.json` when `XDG_CONFIG_HOME` is unset).
 
-Check for updates refreshes APT and configured Flatpak metadata before listing
+## Refresh the right data
+
+The indicator menu's **Check for updates** reads the current APT lists and
+checks Flatpak candidates. **Refresh APT** requests an authorized index
+download. The scheduled indicator can request a background refresh.
+Inside the Software Center, Check for updates refreshes APT and configured Flatpak metadata before listing
 available updates. Update system upgrades APT packages and Flatpak applications.
 Flatpak support is activated when Flatpak is installed and remotes are
 configured. Builder images that include `--with-flathub` install Flatpak and
@@ -42,6 +52,29 @@ an optional software bundle, one authorization covers snapshots and the APT
 transaction. Mixed APT and Flatpak selections can require separate permissions.
 Installing Flatpak and adding the official Flathub remote from Software Sources
 also uses a single authorization.
+
+## Review a local DEB
+
+Select **Install with AçorOS Software Center** in Thunar or run
+`acoros-software-center --install-deb "/path/to/package.deb"`. Use a regular
+local file. The review shows the path, SHA256, package version and simulated
+APT changes. Compare the digest with a trusted source. A package can execute
+administrator scripts during installation.
+
+Cancel if the origin or proposed changes are unexpected. After authorization
+the helper stages the file again, compares its hash and repeats the APT
+simulation before the snapshot step. A changed archive or plan requires a new
+review. If APT does not select the local archive, check the installed version.
+A local package can still require network access to fetch dependencies.
+
+## Resolve a dependency conflict
+
+For supported APT selections, the store can try a simulation without
+recommended packages and consult Aptitude if available. APT checks each
+candidate. Use **Next option** to compare up to three plans. Check the
+omitted targets and dependency changes before **Apply this plan**.
+Flatpak selections stay pending. Plans requiring removals or downgrades
+need separate review. Automatic updates never select a conflict solution.
 
 ## Unused Flatpak dependencies
 
@@ -142,6 +175,7 @@ The following commands work without loading the desktop interface.
 
 | Command | Result |
 | --- | --- |
+| `acoros-updates --automatic` | Read the installation switches and most recent attempts. |
 | `acoros-updates --status` | Read the latest summary and whether another check is due. |
 | `acoros-updates --check` | Run a candidate check and save the result. Exit status 1 indicates an incomplete check or an error. |
 | `acoros-updates --refresh` | Request an interactive APT refresh, then check candidates. Exit status 2 indicates a refresh failure or refusal. |
@@ -186,6 +220,8 @@ and kernel and GRUB files stored on the root subvolume. It preserves the
 current mount configuration and keeps separately mounted filesystems in use,
 including during trial boots. The selected snapshot must contain a matching
 kernel, initramfs, and kernel modules.
+
+## Desktop integration and packaging
 
 While open, the interface follows desktop appearance settings without assuming
 XFCE. It reads GTK settings from the active desktop's settings service, XSettings

@@ -48,7 +48,20 @@ VM profiles select both the native format and guest integration packages:
 Examples:
 
 ```bash
-sudo python cli.py amd64 --distro debian-12 --format qcow2 --output vm/debian.qcow2 --mode real
-sudo python cli.py amd64 --distro debian-13 --vm-profile qemu --mode real
-sudo python cli.py amd64 --distro devuan-5 --format oci --output containers/devuan --mode real
+sudo python3 cli.py amd64 --distro debian-12 --format qcow2 --output vm/debian.qcow2 --mode real
+sudo python3 cli.py amd64 --distro debian-13 --vm-profile qemu --mode real
+sudo python3 cli.py amd64 --distro devuan-5 --format oci --output containers/devuan --mode real
 ```
+
+## Identify a build
+
+The default prefix is `acoros`. The output name combines distribution, image
+type, architecture, installer, desktop, variant, init, kernel, bootloader,
+filesystem, mode and a unique UTC build ID. Match sidecars to the entire
+filename, including any compression suffix. Find the exact output path in
+the final summary and the per-build log under `output/logs/`.
+
+For example, run `sha256sum path/to/image.iso` using the actual output file
+and compare its complete digest with the generated SHA256 file. A mock
+artifact exercises output routing only. Use a real image for boot tests.
+See the [release checklist](release-checklist.md) before publishing.

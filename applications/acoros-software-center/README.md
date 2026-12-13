@@ -72,3 +72,17 @@ The interface is composed in Python through Aurora UI and rendered by Qt Quick.
 Aurora exposes Qt-based dock panels, dialogs, secondary windows, tables, and
 theming; extend that API when a reusable control is missing rather than
 duplicating Qt presentation code inside this application.
+
+## Local packages and operator guides
+
+Open a regular local archive with
+`acoros-software-center --install-deb "/path/to/package.deb"`. The review
+covers SHA256 and the proposed APT changes. The privileged helper repeats
+both checks before snapshot creation and installation.
+
+See [Software Center](../../docs/software-center.md) for update settings,
+[System Tools](../../docs/system-tools.md) for maintenance and
+[Update architecture](../../docs/update-architecture.md) for D-Bus, the
+session indicator and scheduling. Use
+`pytest -q tests/test_local_deb.py tests/test_apt_resolution.py` from the
+project root to check archive handling and dependency plan validation.

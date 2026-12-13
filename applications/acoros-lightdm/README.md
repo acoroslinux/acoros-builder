@@ -25,3 +25,11 @@ sudo reboot
 ```
 
 Move the file back to its original location to re-enable Atlantic.
+
+## Image integration
+
+The loader applies the selected display manager's greeter settings after
+distribution overrides. See [Login and sessions](../../docs/login.md) for
+the XFCE live preview, the difference between session selection and screen
+locking, and the recovery procedure. The shared Qt theme for KDE and LXQt
+is under `configs/assets/atlantic-sddm/`.

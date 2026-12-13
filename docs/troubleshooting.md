@@ -34,3 +34,53 @@ own exact hook-staging directory; it cannot select an arbitrary tree.
 The profile name remains `aarch64`, while Debian tools receive the `arm64` dpkg
 architecture. The host still needs matching binfmt/QEMU support to execute target
 binaries during a real cross-architecture build.
+
+## The wrong login screen appears
+
+Save your work and log out. A screen lock tests the desktop locker. Check
+`cat /etc/X11/default-display-manager` and compare the selected desktop with
+[Login and sessions](login.md). On LightDM, **Default Xsession** is a
+session choice. Select XFCE explicitly when verifying that profile.
+
+## The store or an update notification is missing
+
+First check whether the suite could install Aurora. The build log reports a
+skipped installation when its dependencies are unavailable. Then check the
+session and its autostart entry.
+
+```bash
+command -v acoros-software-center acoros-updates
+ls /etc/xdg/autostart/acoros-updates.desktop
+acoros-updates --status
+acoros-updates --history
+acoros-updates --automatic
+```
+
+If the indicator runs but no alert appears, check notification permissions,
+Do Not Disturb, the desktop's tray and the last result. An unchanged result
+can be suppressed. A question mark means the source or its freshness is
+unknown. Use **Check updates** in Software Center while connected and inspect
+the operation log. The CLI's `--check` uses existing APT lists. Use
+`acoros-updates --refresh` for a new authorized APT refresh.
+
+If authorization fails, confirm that the desktop has a Polkit agent. Check
+for an open authentication window before repeating an operation. Wait for
+existing APT or dpkg jobs to finish. Never delete a package manager lock
+to force a second transaction.
+
+## A local DEB cannot be installed
+
+Use a regular local file, verify the expected checksum and review the
+installed version. If the file or APT plan changed, reopen the package for a
+fresh review. A conflict requiring package removals or downgrades needs
+manual analysis. See [Software Center](software-center.md).
+
+## Collect a useful report
+
+Include the distribution, suite, desktop, architecture, init system, session
+type and whether the problem occurred live or after installation. For a build
+issue, include the Git revision, sanitized command, build ID and the first
+relevant error from `output/logs/`. For a desktop issue, include steps and
+the expected and observed behavior. Remove credentials, tokens, private URLs
+and personal data before using the
+[issue tracker](https://github.com/acoroslinux/acoros-builder/issues).

@@ -42,8 +42,8 @@ run all three phases. Final checksums are generated after `post-chroot` so
 changes made by a hook are included.
 
 The bundled chroot scripts clean package caches, rebuild desktop caches and
-sanitize machine identity, SSH host keys and shell histories. The cleanup script
-removes APT lists regardless of the built-in cleaner's `cleanup.apt_lists` option.
+sanitize machine identity, SSH host keys and shell histories. The chroot cleanup hook runs `apt-get clean`. The built-in cleaner separately
+controls list retention through `cleanup.apt_lists`, which defaults to `false`.
 The post-chroot script verifies only `DEB_DEV_ARTIFACT`, the artifact produced by
 the current build, including custom output paths. Checksums are generated after
 this phase; the hook does not scan old artifacts from previous builds.
@@ -51,3 +51,21 @@ this phase; the hook does not scan old artifacts from previous builds.
 To add a hook, create (for example) `configs/hooks/chroot/40-my-customization.sh`
 and make it executable with `chmod +x`. There is no second hook root in the
 repository and no extra phase directories to configure.
+
+## Bundled chroot sequence
+
+| Script prefix | Effect |
+| --- | --- |
+| `05-install-acoros-software-center` | Tests Aurora availability, sets up the desktop tools, update service integration and cron job, and checks whether retiring PackageKit is safe. |
+| `09-remove-build-exclusions` | Removes configured build-only packages left in a reused root after checking the simulated APT plan. |
+| `10-cleanup-rootfs` | Clears package caches and temporary data. |
+| `15-merge-desktop-skel` | Merges the marked desktop defaults into the skeleton and live homes. |
+| `18-register-gnome-vendor-logos` | Registers the AçorOS vendor marks for GNOME and GNOME Flashback. |
+| `19-configure-acoros-sddm` | Sets up Atlantic for KDE and LXQt using the installed greeter's Qt version. |
+| `20-rebuild-desktop-caches` | Refreshes desktop, icon and font caches when the tools exist. |
+| `25-register-xfce-wallpapers` | Registers shared wallpapers in XFCE. |
+| `30-sanitize-live-system` | Clears machine-specific state before packaging. |
+
+The LightDM greeter comes from the resolved manager profile, independently
+of hook 19. Disabling hooks skips the application installation and desktop
+merge steps. A successful mock run cannot verify those effects.

@@ -1,6 +1,6 @@
 # AçorOS Atlantic wallpaper collection
 
-The XFCE image installs the wallpaper collection in
+The shared collection contains 30 images. The XFCE image installs them in
 `/usr/share/backgrounds/atlantic` and registers its images in
 `/usr/share/xfce4/backdrops` and `/usr/share/images/desktop-base`. The latter
 also contains Debian's fallback image, which can determine the folder shown
@@ -50,3 +50,18 @@ the AçorOS mark. Its open left side leaves room for desktop icons.
 
 - `volcanic-algar-do-carvao.jpg`
 - `volcanic-furnas.jpg`
+
+## Terceira
+
+| View | File |
+| --- | --- |
+| Pico da Dona Joana | `island-terceira-pico-da-dona-joana.png` |
+| Pico da Dona Joana and Ilhéus das Cabras | `island-terceira-pico-da-dona-joana-ilheus-das-cabras.png` |
+| Serra do Cume | `island-terceira-serra-do-cume.png` |
+| Serra do Cume after rain | `island-terceira-serra-do-cume-after-rain.png` |
+
+On XFCE, open Desktop Settings and select the collection folder if the
+picker opens elsewhere. For other desktops, browse directly to
+`/usr/share/backgrounds/atlantic/`. The builder tracks the originals in
+`configs/custom_files/backgrounds/`. When adding an image, update the list
+here and check the registration hook on a fresh user account.

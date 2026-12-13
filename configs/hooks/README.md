@@ -42,3 +42,8 @@ Settings live under `hooks` in `../global_build.json`. `--hooks-dir PATH` select
 an alternative root with the same three-phase layout; `--no-hooks` disables hooks.
 Mock mode does not execute scripts. See [the manual](../../docs/hooks.md) for the
 full execution context and installer-only builds.
+
+The chroot sequence includes Software Center setup, build-only exclusion
+checks, GNOME vendor branding and the KDE/LXQt Atlantic SDDM theme. The
+LightDM GTK greeter is supplied by the display-manager profile. Consult the
+[hook inventory](../../docs/hooks.md) before changing script order.

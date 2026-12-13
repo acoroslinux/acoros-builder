@@ -71,3 +71,8 @@ VirtIO graphics and USB keyboard and tablet devices:
 ```bash
 tools/qemu/test-rpi-qemu.sh --machine virt --gui aarch64 output/example-rpi4-xfce.img
 ```
+
+See [ARM readiness](../../docs/arm-devices.md) for the distinction between
+UEFI guest tests and physical board support. Record the image build ID and
+use separate state directories when following the
+[release checklist](../../docs/release-checklist.md).

@@ -5,7 +5,20 @@ opt-in scheduled installation are implemented. Interactive package installation
 through the system service remains a proposal. See the
 [Software Center guide](software-center.md) for current behavior.
 
-## Decision
+## Implementation map
+
+| Responsibility | Code under `applications/acoros-software-center/acoros_store/` |
+| --- | --- |
+| Candidate discovery and history | `core/updates.py`, `core/update_history.py` |
+| Session status, tray and desktop messages | `update_agent.py`, `update_indicator.py`, `update_notifications.py` |
+| System bus refresh and policy | `core/refresh_client.py`, `update_service.py` |
+| Opt-in scheduler | `automatic.py` |
+| Interactive APT plans and local archives | `apt_resolution.py`, `apt_transaction.py`, `local_deb.py` |
+
+The [user guide](software-center.md) describes the difference between
+reindexing a catalog, reading package candidates and refreshing repositories.
+
+## Design decisions
 
 Use one Python library for update discovery, a per-user session agent for
 desktop integration and a small system service for machine-wide operations.
@@ -15,7 +28,7 @@ operation has equivalent safeguards and tests.
 
 | Option | Benefit | Limitation for AçorOS |
 | --- | --- | --- |
-| Keep PackageKit and the existing indicator | Lowest migration cost | The current indicator opens the store but does not consume its APT and Flatpak results. |
+| Keep PackageKit and the existing indicator | Lowest migration cost | The legacy indicator did not share the store’s APT and Flatpak results. |
 | Put a scheduler in the GUI | Reuses the existing controls | Closing the window stops checks. Multiple sessions can duplicate machine-wide work. |
 | One privileged daemon for everything | One machine-wide queue | User remotes, private catalogs and desktop notifications belong to separate sessions. |
 | Shared library, session agent and system service | Headless system checks and isolated user state | Requires two lifecycles, explicit ownership and integration tests. |
@@ -86,7 +99,10 @@ do not lock the database across the final invocation. Never assume a
 transaction spans multiple scopes. The last attempt is stored separately
 from discovery history.
 
-## Target ownership and communication
+## Proposed extensions to ownership and communication
+
+The remaining design sections describe future service responsibilities.
+Use the implementation map above for the interfaces available today.
 
 - The session agent starts once per user via XDG autostart and owns a session
   bus name. It queries user Flatpak in that user's environment. The indicator,
@@ -152,7 +168,7 @@ runtime updates in plans. Do not infer security status from package names.
    scope. Flatpak may contact remotes. A reported command failure prevents
    replacing update flags in the catalog check. A separate catalog rebuild can
    still replace the index. Runtime inventory is still pending.
-2. **Read-only status and indicator.** The CLI and Qt tray use a
+2. **Read-only status and indicator (implemented, runtime checks pending).** The CLI and Qt tray use a
    shared per-user database. Verify offline startup, Flatpak-only
    updates, absent Flatpak, multiple users, session restart and one notification
    per changed result. Test KDE first, then GTK desktops and LXQt. Retire the
@@ -161,7 +177,7 @@ runtime updates in plans. Do not infer security status from package names.
    denial, stale plans, native lock contention, snapshot failure, held packages,
    low disk space, runtime-only upgrades, partial failure and crash recovery in
    disposable installed VMs. Keep a working manual path during migration.
-4. **Opt-in automation.** Test missed deadlines, login after downtime, policy
+4. **Opt-in automation (implemented, runtime checks pending).** Test missed deadlines, login after downtime, policy
    changes, network loss and live-media suppression on both init systems.
    Verify history and disable controls before shipping automatic writes.
 

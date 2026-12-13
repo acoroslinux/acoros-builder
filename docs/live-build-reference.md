@@ -1,6 +1,6 @@
 # live-build reference and future Debian Installer customization
 
-Status descriptions record the time of the investigation. See
+For current instructions, see [Installers](installers.md). Status descriptions record the time of the investigation. See
 [implemented improvements](live-build-applied.md) for subsequent implementation.
 "Observed" describes inspected code/artifacts; "Proposed" does not mean a
 feature is already available in our CLI. The wider package/cache/firmware/boot

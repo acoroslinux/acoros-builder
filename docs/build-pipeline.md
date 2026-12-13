@@ -18,3 +18,16 @@ virtual mounts are still present and use `C.UTF-8` unless explicitly overridden.
 
 Installer-only netinstall/netboot builds skip rootfs construction and the
 chroot hook phase. Mock mode does not execute any hook scripts.
+
+## Inspect the result
+
+Check the build ID and artifact path in the final summary. Look for an
+Aurora dependency skip, a rejected package plan or a missing session before
+testing the image. [Hooks](hooks.md) describes the desktop-specific stages.
+The [release checklist](release-checklist.md) separates checks that run
+during the build from VM and installed-system checks.
+
+The default cleanup policy retains APT indexes for local package browsing.
+An index represents the repositories at build time. The update indicator
+can request a newer index after login. See [Rootfs cleanup](chroot-cleanup.md)
+and [Software Center](software-center.md).

@@ -15,3 +15,7 @@ text initrd.
 
 The upstream font copyright and license notices are distributed alongside it at
 `usr/share/doc/deb-dev-installer/fonts-dejavu-copyright` in the GTK overlay.
+
+See [Installer integration](../../../docs/installers.md) for the media
+selection and [Atlantic appearance](../../../docs/appearance.md) for the
+separate boot, greeter and desktop artwork.

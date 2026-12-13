@@ -1,5 +1,20 @@
 # Installers
 
+## Choose the installation path
+
+| Media | Build selection | What reaches the target |
+| --- | --- | --- |
+| Live desktop with Calamares | `--with-calamares` | The prepared live filesystem with installed-system cleanup. |
+| Native live installer | `--with-debian-installer` | The live SquashFS through the distribution installer. |
+| Network ISO | `--di-mode netinstall` | Packages selected by the installer from repositories. |
+| PXE archive | `--di-mode netboot --format netboot` | A boot tree for network deployment. |
+
+See [Build recipes](recipes.md) for complete commands. Verify the chosen
+[login manager](login.md) after installation with the USB drive removed.
+Live autologin and the installed account are separate settings.
+
+## Installer implementation and ARM64 finalization
+
 The detailed research notes for future d-i overlays, initrd repacking, scripts
 and GTK customization are in [the live-build reference guide](live-build-reference.md).
 
@@ -55,7 +70,7 @@ Calamares settings, creates the desktop launcher and adds the live-session
 polkit rule.
 
 ```bash
-sudo python cli.py amd64 --distro debian-13 --desktop kde \
+sudo python3 cli.py amd64 --distro debian-13 --desktop kde \
   --with-calamares --format iso --mode real
 ```
 
@@ -206,7 +221,7 @@ editor never follows these links on the host and rejects alias loops, escapes
 from the archive root and non-directory parents before replacing the initrd.
 
 ```bash
-sudo python cli.py amd64 --distro devuan-6 --desktop xfce --init-system sysvinit \
+sudo python3 cli.py amd64 --distro devuan-6 --desktop xfce --init-system sysvinit \
   --with-debian-installer --di-mode live --mode real
 ```
 
@@ -352,7 +367,7 @@ with a rebuilt ISO.
 Live ISO with d-i installing the built system:
 
 ```bash
-sudo python cli.py amd64 --distro debian-13 --desktop xfce \
+sudo python3 cli.py amd64 --distro debian-13 --desktop xfce \
   --with-debian-installer --di-mode live --mode real
 ```
 
@@ -440,14 +455,14 @@ The network-install overlay late-command is not run on the copied live system.
 Installer-only netinstall ISO:
 
 ```bash
-sudo python cli.py amd64 --distro debian-13 \
+sudo python3 cli.py amd64 --distro debian-13 \
   --di-mode netinstall --preseed server --format iso --mode real
 ```
 
 PXE/TFTP netboot archive:
 
 ```bash
-sudo python cli.py amd64 --distro debian-13 \
+sudo python3 cli.py amd64 --distro debian-13 \
   --di-mode netboot --preseed server --mode real
 ```
 

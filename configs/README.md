@@ -51,3 +51,11 @@ Native theme, boot, preseed, shell and installer files retain the format their
 consumer requires. In particular, installed-system partition/account policies
 are separate from live-media and raw disk-image defaults. Avoid copying their
 contents into a second JSON representation.
+
+## Desktop integration
+
+The resolved display manager can contribute `greeter.packages` and
+`greeter.custom_files`. See [LightDM and SDDM](../docs/login.md) for file
+paths and fallback behavior. Desktop profiles can also supply temporary
+`build_exclude_packages` alongside persistent `exclude_packages`. See
+[configuration](../docs/configuration.md) and [hook order](../docs/hooks.md).

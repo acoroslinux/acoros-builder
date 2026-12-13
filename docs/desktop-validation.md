@@ -6,7 +6,21 @@ as Debian restored audio on both Debian and Devuan without changing the ISOs.
 A passing configuration check does not establish package availability, a
 working graphical session, or a successful installation.
 
-## Current runtime evidence
+## Atlantic integration evidence
+
+The December 13 XFCE live VM displayed the [Atlantic LightDM screen](login.md)
+at 1024 × 768 with Default Xsession and the US keyboard selected. The
+simulated GTK checks also covered a 640 × 480 display. Verify successful
+PAM authentication, retries, logout, a non-US keyboard and the installed
+account separately. Previous XFCE boot reports predate the new greeter.
+
+The LXQt live VM displayed Atlantic SDDM and the update notification.
+The shared theme has since been enabled for Plasma. Verify the KDE sign-in
+screen after logout, separately from the Plasma locker. Previous Plasma
+desktop tests covered the installed Welcome and Software Center settings.
+Recheck pinned applications and notifications on a fresh installed account.
+
+## Earlier runtime evidence
 
 | Desktop | Login manager | Session profile | Debian 13 / systemd | Devuan 6 / SysVinit |
 |---|---|---|---|---|
@@ -15,7 +29,7 @@ working graphical session, or a successful installation.
 | GNOME | GDM | X11 and Wayland | Live session, network and audio confirmed | Live session, network and audio confirmed; installed encrypted boot and Plymouth prompt confirmed |
 | MATE | LightDM | X11 | Pending | Pending |
 | Cinnamon | LightDM | X11 | See installation evidence below | See installation evidence below |
-| LXQt | SDDM | X11 | Pending | Pending |
+| LXQt | SDDM | X11 | Live desktop and greeter seen in a Debian VM, installed login pending | Pending |
 | i3 | LightDM | X11 | Pending | Pending |
 | Sway | SDDM | Wayland | Pending | Pending |
 | Hyprland | SDDM | Wayland | Dependencies verified with backports; VM test pending | Dependencies verified with backports; VM test pending |
@@ -115,7 +129,7 @@ its defaults, and sets the distributor from branding `bootloaderEntryName`
 rather than the configured `GRUB_DISTRIBUTOR` default. The builder now supplies
 both values. Running the actual Calamares 3.4.3 module extracted from the Ceres
 ISO against temporary plain and encrypted target fixtures confirmed the theme,
-product label and encrypted-root arguments. The complete suite passes 590 tests.
+product label and encrypted-root arguments. The suite at that revision passed 590 tests.
 The user subsequently confirmed the corrected GRUB behavior on Ceres; the
 equivalent Freia retest remains pending.
 

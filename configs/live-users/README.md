@@ -41,3 +41,7 @@ The configured password is applied only to the named live account using
 `chpasswd` on standard input. The root account stays locked. Desktop autologin
 uses the display manager's separate PAM service; manual login and screen
 unlocking use the configured account password.
+
+These are public live-session defaults. Never reuse them for an installed
+account or commit a personal password. Automatic login can bypass the
+greeter. See [Login and sessions](../../docs/login.md) for manual testing.
