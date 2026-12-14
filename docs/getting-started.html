@@ -236,9 +236,8 @@ headless images without a configured live password retain a locked live account.
 (substitute the selected account name) before locking the screen. This fixes
 only that running session unless persistence is enabled; rebuild with a live
 password to fix the ISO. The builder preserves the packaged display-manager
-PAM rules and the system’s shadow/password-helper permissions. The XFCE
-light-locker uses <a class="reference external" href="https://github.com/the-cavalry/light-locker">LightDM authentication</a>
-for screen unlocking.</p>
+PAM rules and the system’s shadow/password-helper permissions. See <a class="reference internal" href="login.html"><span class="std std-doc">XFCE screen locking</span></a>
+for the difference between unlocking and signing in.</p>
 <p>Guest profiles receive no passwordless sudo rule. Normal display-manager PAM
 authentication is preserved; passwordless PAM configuration is confined to
 autologin services. Calamares privileges are restricted to active local sudo

@@ -195,8 +195,12 @@ never retries a refused or failed service request via another helper.
 Standalone installations without the activation file retain the old helper.</p></li>
 <li><p>GetJob accepts the returned identifier. States are running, succeeded,
 failed, offline, deferred and unknown. The service retains the last 32 jobs in memory and exits
-after about a minute of inactivity. Treat unknown as a failed check.
-No repository output is sent over the bus.</p></li>
+after about a minute of inactivity. Treat unknown as a failed check.</p></li>
+<li><p>GetOutput returns new APT lines from a supplied offset only to the same
+bus connection authorized for a manual refresh. Scheduled requests do not
+grant log access. The service removes credentials from repository URLs
+and retains up to 1,000 lines of 2,048 characters each per job.
+Review the log for private repository details before sharing it.</p></li>
 <li><p>Test on a private bus with
 <code class="docutils literal notranslate"><span class="pre">dbus-run-session</span> <span class="pre">--</span> <span class="pre">env</span> <span class="pre">ACOROS_TEST_PRIVATE_BUS=1</span> <span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">tests/test_update_bus.py</span></code>.
 This simulates the authorization service and the APT worker. Also test real

@@ -98,6 +98,18 @@ Plasma tests the Plasma locker. Automatic login can bypass the greeter.</p>
 entry uses the distribution’s default X session. For an explicit XFCE test,
 choose <strong>Xfce Session</strong> if listed, sign in and check the running session
 with <code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$XDG_CURRENT_DESKTOP&quot;</span></code>. The session list comes from LightDM.</p>
+<section id="xfce-screen-locking">
+<h2>XFCE screen locking<a class="headerlink" href="#xfce-screen-locking" title="Link to this heading">#</a></h2>
+<p>On Debian 13, Devuan 6 and newer XFCE images, <strong>Lock Screen</strong> uses
+<code class="docutils literal notranslate"><span class="pre">xfce4-screensaver</span></code> inside your session. Move the mouse or press a key
+to reveal the unlock prompt. Enter your account password to resume.
+<strong>Log Out</strong> ends the session and returns to Atlantic LightDM.
+Debian 12 and Devuan 5 images still use <code class="docutils literal notranslate"><span class="pre">light-locker</span></code> and show LightDM
+when unlocking.</p>
+<p>To test, open a text editor, run <code class="docutils literal notranslate"><span class="pre">xflock4</span></code> from a terminal and unlock
+the desktop. Check that the same editor window remains open. Test
+suspend and resume separately on supported hardware.</p>
+</section>
 <section id="which-screen-should-appear">
 <h2>Which screen should appear?<a class="headerlink" href="#which-screen-should-appear" title="Link to this heading">#</a></h2>
 <table class="docutils align-default">
@@ -201,6 +213,7 @@ the wallpaper path. A local <code class="docutils literal notranslate"><span cla
   
   <nav class="local" aria-label="On this page"><b>On this page</b><ul>
 <li><a class="reference internal" href="#">Login and sessions</a><ul>
+<li><a class="reference internal" href="#xfce-screen-locking">XFCE screen locking</a></li>
 <li><a class="reference internal" href="#which-screen-should-appear">Which screen should appear?</a></li>
 <li><a class="reference internal" href="#sign-in-with-lightdm">Sign in with LightDM</a></li>
 <li><a class="reference internal" href="#recover-the-original-gtk-greeter">Recover the original GTK greeter</a></li>

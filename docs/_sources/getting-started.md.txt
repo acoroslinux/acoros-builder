@@ -169,9 +169,8 @@ If an existing live session has a locked account, run `sudo passwd liveuser`
 (substitute the selected account name) before locking the screen. This fixes
 only that running session unless persistence is enabled; rebuild with a live
 password to fix the ISO. The builder preserves the packaged display-manager
-PAM rules and the system's shadow/password-helper permissions. The XFCE
-light-locker uses [LightDM authentication](https://github.com/the-cavalry/light-locker)
-for screen unlocking.
+PAM rules and the system's shadow/password-helper permissions. See [XFCE screen locking](login.md)
+for the difference between unlocking and signing in.
 
 Guest profiles receive no passwordless sudo rule. Normal display-manager PAM
 authentication is preserved; passwordless PAM configuration is confined to

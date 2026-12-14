@@ -13,7 +13,34 @@ Quitting the indicator ends it for the current session. Use Software Center
 settings to change the check interval or automatic installation policy.
 See [how the indicator counts updates](software-center.md).
 
+## Built with Aurora UI Studio
+
+AçorOS uses **Aurora UI Studio for Qt Quick** to describe desktop interfaces
+in Python. Aurora generates the QML that Qt Quick renders. You can see the
+same controls in three everyday tasks.
+
+| Application | Try it | Python source |
+| --- | --- | --- |
+| Welcome | Open **First steps** on an installed system. | [welcome.py](https://github.com/acoroslinux/acoros-builder/blob/main/applications/acoros-software-center/acoros_store/welcome.py) |
+| [Software Center](software-center.md) | Search for a package and review its status. | [app.py](https://github.com/acoroslinux/acoros-builder/blob/main/applications/acoros-software-center/acoros_store/app.py) |
+| [System Tools](system-tools.md) | Open **Overview** to inspect storage usage. | [system_tools.py](https://github.com/acoroslinux/acoros-builder/blob/main/applications/acoros-software-center/acoros_store/system_tools.py) |
+
+The image builder uses the bundled Aurora Debian package. You do not need
+to install anything from PyPI to use these applications.
+
+To build your own interface, start with the
+[Aurora tutorials](https://acoroslinux.github.io/Aurora_ui_studio/) or browse
+the [library source](https://github.com/acoroslinux/Aurora_ui_studio).
+For experiments in a separate Python virtual environment, the
+[PyPI package](https://pypi.org/project/aurora-ui-studio/) is named
+`aurora-ui-studio` and the Python import is `import aurora_ui`.
+
 ## XFCE and Thunar
+
+The power button beside the clock opens a shutdown confirmation with a
+countdown. Choose **Cancel** to keep working. XFCE Terminal starts with
+11-point Monospace and an underline cursor. Adjust either setting in the
+terminal preferences without changing the desktop font.
 
 Right-click **one local item** in Thunar. The selection determines the menu.
 The builder extends the distribution's existing actions, so a native action

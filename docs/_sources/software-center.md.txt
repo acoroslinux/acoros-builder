@@ -31,6 +31,24 @@ applications depend on them. System-wide changes use `pkexec` when available;
 `sudo -A` is used only if `pkexec` is not installed. The application never
 collects or stores passwords and delegates sudo authentication to its configured
 askpass program.
+
+### Flatpak launchers in the desktop menu
+
+The image prepares the user and system Flatpak export directories before
+the XFCE panel starts. Flatpak itself remains optional. After installing
+your first application, reopen the menu and search for the application name.
+To check both locations in a terminal, run
+
+```sh
+printf '%s\n' "$XDG_DATA_DIRS" | tr ':' '\n' | grep '/flatpak/exports/share'
+```
+
+On older images, if the paths are missing after enabling Flatpak, sign out
+and back in once. You can also use `flatpak list --app` to find the application
+ID and `flatpak run APP_ID` to launch it in the current session.
+
+### Appearance and preferences
+
 The interface always follows the active desktop theme. Preferences are stored in
 `$XDG_CONFIG_HOME/acoros/software-center/settings.json` (or
 `~/.config/acoros/software-center/settings.json` when `XDG_CONFIG_HOME` is unset).
@@ -41,7 +59,18 @@ The indicator menu's **Check for updates** reads the current APT lists and
 checks Flatpak candidates. **Refresh APT** requests an authorized index
 download. The scheduled indicator can request a background refresh.
 Inside the Software Center, Check for updates refreshes APT and configured Flatpak metadata before listing
-available updates. Update system upgrades APT packages and Flatpak applications.
+available updates. The operation window stays open with the APT output,
+Flatpak messages and final count. Close it to browse the Updates view.
+Package installations, removals and updates display a completion message
+and append the result to the operation log.
+
+**Update system** refreshes sources and simulates `apt-get dist-upgrade`.
+This allows APT to install new dependencies from configured repositories.
+If packages must be removed, review the additional list before confirming.
+Cancel to stop before applying either APT or Flatpak updates. The APT
+transaction rejects unapproved removals. Daily automatic updates continue
+to use a conservative upgrade without removals or new dependencies.
+
 Flatpak support is activated when Flatpak is installed and remotes are
 configured. Builder images that include `--with-flathub` install Flatpak and
 configure Flathub. Refresh catalog reindexes the metadata already present on

@@ -102,8 +102,48 @@ Quitting the indicator ends it for the current session. Use Software Center
 settings to change the check interval or automatic installation policy.
 See <a class="reference internal" href="software-center.html"><span class="std std-doc">how the indicator counts updates</span></a>.</p>
 </section>
+<section id="built-with-aurora-ui-studio">
+<h2>Built with Aurora UI Studio<a class="headerlink" href="#built-with-aurora-ui-studio" title="Link to this heading">#</a></h2>
+<p>AçorOS uses <strong>Aurora UI Studio for Qt Quick</strong> to describe desktop interfaces
+in Python. Aurora generates the QML that Qt Quick renders. You can see the
+same controls in three everyday tasks.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Application</p></th>
+<th class="head"><p>Try it</p></th>
+<th class="head"><p>Python source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Welcome</p></td>
+<td><p>Open <strong>First steps</strong> on an installed system.</p></td>
+<td><p><a class="reference external" href="https://github.com/acoroslinux/acoros-builder/blob/main/applications/acoros-software-center/acoros_store/welcome.py">welcome.py</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="software-center.html"><span class="std std-doc">Software Center</span></a></p></td>
+<td><p>Search for a package and review its status.</p></td>
+<td><p><a class="reference external" href="https://github.com/acoroslinux/acoros-builder/blob/main/applications/acoros-software-center/acoros_store/app.py">app.py</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="system-tools.html"><span class="std std-doc">System Tools</span></a></p></td>
+<td><p>Open <strong>Overview</strong> to inspect storage usage.</p></td>
+<td><p><a class="reference external" href="https://github.com/acoroslinux/acoros-builder/blob/main/applications/acoros-software-center/acoros_store/system_tools.py">system_tools.py</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>The image builder uses the bundled Aurora Debian package. You do not need
+to install anything from PyPI to use these applications.</p>
+<p>To build your own interface, start with the
+<a class="reference external" href="https://acoroslinux.github.io/Aurora_ui_studio/">Aurora tutorials</a> or browse
+the <a class="reference external" href="https://github.com/acoroslinux/Aurora_ui_studio">library source</a>.
+For experiments in a separate Python virtual environment, the
+<a class="reference external" href="https://pypi.org/project/aurora-ui-studio/">PyPI package</a> is named
+<code class="docutils literal notranslate"><span class="pre">aurora-ui-studio</span></code> and the Python import is <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">aurora_ui</span></code>.</p>
+</section>
 <section id="xfce-and-thunar">
 <h2>XFCE and Thunar<a class="headerlink" href="#xfce-and-thunar" title="Link to this heading">#</a></h2>
+<p>The power button beside the clock opens a shutdown confirmation with a
+countdown. Choose <strong>Cancel</strong> to keep working. XFCE Terminal starts with
+11-point Monospace and an underline cursor. Adjust either setting in the
+terminal preferences without changing the desktop font.</p>
 <p>Right-click <strong>one local item</strong> in Thunar. The selection determines the menu.
 The builder extends the distribution’s existing actions, so a native action
 such as <strong>Open Terminal Here</strong> remains available when provided upstream.</p>
@@ -207,6 +247,7 @@ opens but its background integration is missing.</p>
   <nav class="local" aria-label="On this page"><b>On this page</b><ul>
 <li><a class="reference internal" href="#">Desktop tools</a><ul>
 <li><a class="reference internal" href="#welcome-and-the-panel">Welcome and the panel</a></li>
+<li><a class="reference internal" href="#built-with-aurora-ui-studio">Built with Aurora UI Studio</a></li>
 <li><a class="reference internal" href="#xfce-and-thunar">XFCE and Thunar</a><ul>
 <li><a class="reference internal" href="#when-a-menu-entry-is-missing">When a menu entry is missing</a></li>
 </ul>

@@ -119,10 +119,26 @@ enable or disable Flatpak remotes, and remove remotes when no installed
 applications depend on them. System-wide changes use <code class="docutils literal notranslate"><span class="pre">pkexec</span></code> when available;
 <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">-A</span></code> is used only if <code class="docutils literal notranslate"><span class="pre">pkexec</span></code> is not installed. The application never
 collects or stores passwords and delegates sudo authentication to its configured
-askpass program.
-The interface always follows the active desktop theme. Preferences are stored in
+askpass program.</p>
+<section id="flatpak-launchers-in-the-desktop-menu">
+<h3>Flatpak launchers in the desktop menu<a class="headerlink" href="#flatpak-launchers-in-the-desktop-menu" title="Link to this heading">#</a></h3>
+<p>The image prepares the user and system Flatpak export directories before
+the XFCE panel starts. Flatpak itself remains optional. After installing
+your first application, reopen the menu and search for the application name.
+To check both locations in a terminal, run</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;%s\n&#39;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$XDG_DATA_DIRS</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">&#39;:&#39;</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;/flatpak/exports/share&#39;</span>
+</pre></div>
+</div>
+<p>On older images, if the paths are missing after enabling Flatpak, sign out
+and back in once. You can also use <code class="docutils literal notranslate"><span class="pre">flatpak</span> <span class="pre">list</span> <span class="pre">--app</span></code> to find the application
+ID and <code class="docutils literal notranslate"><span class="pre">flatpak</span> <span class="pre">run</span> <span class="pre">APP_ID</span></code> to launch it in the current session.</p>
+</section>
+<section id="appearance-and-preferences">
+<h3>Appearance and preferences<a class="headerlink" href="#appearance-and-preferences" title="Link to this heading">#</a></h3>
+<p>The interface always follows the active desktop theme. Preferences are stored in
 <code class="docutils literal notranslate"><span class="pre">$XDG_CONFIG_HOME/acoros/software-center/settings.json</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">~/.config/acoros/software-center/settings.json</span></code> when <code class="docutils literal notranslate"><span class="pre">XDG_CONFIG_HOME</span></code> is unset).</p>
+</section>
 </section>
 <section id="refresh-the-right-data">
 <h2>Refresh the right data<a class="headerlink" href="#refresh-the-right-data" title="Link to this heading">#</a></h2>
@@ -130,8 +146,17 @@ The interface always follows the active desktop theme. Preferences are stored in
 checks Flatpak candidates. <strong>Refresh APT</strong> requests an authorized index
 download. The scheduled indicator can request a background refresh.
 Inside the Software Center, Check for updates refreshes APT and configured Flatpak metadata before listing
-available updates. Update system upgrades APT packages and Flatpak applications.
-Flatpak support is activated when Flatpak is installed and remotes are
+available updates. The operation window stays open with the APT output,
+Flatpak messages and final count. Close it to browse the Updates view.
+Package installations, removals and updates display a completion message
+and append the result to the operation log.</p>
+<p><strong>Update system</strong> refreshes sources and simulates <code class="docutils literal notranslate"><span class="pre">apt-get</span> <span class="pre">dist-upgrade</span></code>.
+This allows APT to install new dependencies from configured repositories.
+If packages must be removed, review the additional list before confirming.
+Cancel to stop before applying either APT or Flatpak updates. The APT
+transaction rejects unapproved removals. Daily automatic updates continue
+to use a conservative upgrade without removals or new dependencies.</p>
+<p>Flatpak support is activated when Flatpak is installed and remotes are
 configured. Builder images that include <code class="docutils literal notranslate"><span class="pre">--with-flathub</span></code> install Flatpak and
 configure Flathub. Refresh catalog reindexes the metadata already present on
 the system without contacting repositories.</p>
@@ -366,7 +391,11 @@ capabilities beyond its current component set.</p>
   <nav class="local" aria-label="On this page"><b>On this page</b><ul>
 <li><a class="reference internal" href="#">AçorOS Software Center</a><ul>
 <li><a class="reference internal" href="#find-and-install-software">Find and install software</a></li>
-<li><a class="reference internal" href="#settings-and-software-sources">Settings and software sources</a></li>
+<li><a class="reference internal" href="#settings-and-software-sources">Settings and software sources</a><ul>
+<li><a class="reference internal" href="#flatpak-launchers-in-the-desktop-menu">Flatpak launchers in the desktop menu</a></li>
+<li><a class="reference internal" href="#appearance-and-preferences">Appearance and preferences</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#refresh-the-right-data">Refresh the right data</a></li>
 <li><a class="reference internal" href="#review-a-local-deb">Review a local DEB</a></li>
 <li><a class="reference internal" href="#resolve-a-dependency-conflict">Resolve a dependency conflict</a></li>
