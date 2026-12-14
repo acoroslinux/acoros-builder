@@ -100,7 +100,7 @@ class ConfigLoader:
         for selector, values in overrides.items():
             if not isinstance(selector, str) or not selector or not isinstance(values, dict):
                 raise ConfigLoaderError('Desktop distribution overrides require named objects')
-            if set(values) - {'packages', 'exclude_packages', 'backports_mirror', 'backports_suite', 'apt_target_release', 'display_manager', 'session_type'}:
+            if set(values) - {'packages', 'exclude_packages', 'build_exclude_packages', 'backports_mirror', 'backports_suite', 'apt_target_release', 'display_manager', 'session_type'}:
                 raise ConfigLoaderError('Desktop distribution overrides only accept package, session and backports settings')
             for key, packages in values.items():
                 if key == 'session_type':

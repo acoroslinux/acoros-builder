@@ -29,7 +29,7 @@ from .catalog import PackageCatalog
 from .core import Package, PackageState
 from .core import snapshots, update_history
 from . import apt_resolution, apt_transaction, automatic, local_deb
-from .core.removal import plan_removal, remove_selection
+from .core.removal import plan_dist_upgrade, plan_removal, remove_selection
 from .feature_packages import FEATURES, feature_choices, simulate_install
 from .repositories import inspect_signing_key, list_apt_sources, read_apt_source, save_apt_source, save_signing_key
 from .system_theme import SystemThemeAdapter
@@ -834,8 +834,7 @@ class StoreView(ui.View):
                 ).format(installed=len(completed), total=total))
         else:
             message = _("All selected packages are installed.")
-            self.status.set(text=message)
-            self.operation_status.set(text=message)
+            self._complete_operation(message)
         self.reload()
 
     def _ask_remove_selection(self, selection=None):
@@ -912,8 +911,7 @@ class StoreView(ui.View):
                 ).format(removed=len(completed), total=total))
         else:
             message = _("All reviewed packages were removed.")
-            self.status.set(text=message)
-            self.operation_status.set(text=message)
+            self._complete_operation(message)
         self.reload()
 
     def _package_page_failed(self, error):
@@ -1015,7 +1013,7 @@ class StoreView(ui.View):
             return
         self._confirm_operation(
             _("Update system?"),
-            _("Install available APT and Flatpak updates now?"),
+            _("Install available APT and Flatpak updates now?") + "\n\napt-get dist-upgrade",
             self.update_system,
         )
 
@@ -1224,8 +1222,7 @@ class StoreView(ui.View):
         if self.update_count is not None or update_count:
             self._set_update_count(update_count)
         message = _("The selected packages were installed.")
-        self.status.set(text=message)
-        self.operation_status.set(text=message)
+        self._complete_operation(message)
         self.reload()
         if self.feature_window.get("opened"):
             self.refresh_feature_choices()
@@ -1401,8 +1398,7 @@ class StoreView(ui.View):
             message = _("The Flatpak repository was removed.")
         else:
             message = _("The Flatpak repository was updated.")
-        self.status.set(text=message)
-        self.operation_status.set(text=message)
+        self._complete_operation(message)
         self._refresh_sources_window()
         self.reload()
 
@@ -1520,6 +1516,13 @@ class StoreView(ui.View):
         self.status.set(text=message)
         self.operation_status.set(text=message)
 
+    def _complete_operation(self, message):
+        self._queue_operation_output(1, message)
+        self._flush_operation_output()
+        self.status.set(text=message)
+        self.operation_status.set(text=message)
+        self.application.notify(message, kind="success")
+
     def _operation_finished(self, result):
         action, name, backend_id, known_updates = result
         self.busy = False
@@ -1529,8 +1532,7 @@ class StoreView(ui.View):
         if self.update_count is not None or known_updates:
             self._set_update_count(known_updates)
         completed = _("installed") if action == "install" else _("updated")
-        self.status.set(text=_("Package {name} {action} successfully.").format(name=name, action=completed))
-        self.operation_status.set(text=_("Package {name} {action} successfully.").format(name=name, action=completed))
+        self._complete_operation(_("Package {name} {action} successfully.").format(name=name, action=completed))
         self.reload()
 
     def _operation_failed(self, error):
@@ -1586,8 +1588,7 @@ class StoreView(ui.View):
         self._show_package_selection()
         self._set_update_count(count)
         message = _("The selected APT plan was applied.")
-        self.status.set(text=message)
-        self.operation_status.set(text=message)
+        self._complete_operation(message)
         self.reload()
         if self.feature and self.feature_window.get("opened"):
             self.refresh_feature_choices()
@@ -1675,6 +1676,7 @@ class StoreView(ui.View):
 
         def check():
             self.catalog.refresh_sources(progress_callback=progress_callback, background=startup)
+            progress_callback(0, _("Checking for available updates…"))
             return self.catalog.check_updates()
 
         self.application.run_task(check, on_success=partial(self._updates_checked, startup=startup),
@@ -1691,10 +1693,10 @@ class StoreView(ui.View):
         self.status.set(text=message)
         self.operation_status.set(text=message)
         self._set_update_count(count)
+        self._queue_operation_output(1, message)
         self._flush_operation_output()
         if startup:
             return
-        self.operation_window.close()
         self.search.set(text="")
         self._select_category(UPDATES_CATEGORY)
 
@@ -1708,8 +1710,41 @@ class StoreView(ui.View):
 
         progress_callback = self._queue_operation_output
 
-        def operate():
+        def prepare():
             self.catalog.refresh_sources(progress_callback=progress_callback, reindex=False)
+            progress_callback(0, "$ apt-get --simulate dist-upgrade")
+            return plan_dist_upgrade()
+
+        self.application.run_task(prepare, on_success=self._review_upgrade, on_error=self._refresh_failed)
+
+    def _review_upgrade(self, removals):
+        self.busy = False
+        self._flush_operation_output()
+        if not removals:
+            self._apply_upgrade(())
+            return
+        self.action_button.set(enabled=bool(self.selected_name))
+        self.operation_status.set(text=_("No packages were changed."))
+        self.status.set(text=_("No packages were changed."))
+        if self.operation_window.get("opened"):
+            self._confirm_operation(
+                _("Remove the listed packages?"),
+                "apt-get dist-upgrade\n\n" + _("Additional APT removals") + "\n" + "\n".join(removals),
+                partial(self._apply_upgrade, removals), accept_text=_("Update system"), danger=True,
+            )
+
+    def _apply_upgrade(self, approved):
+        if self.busy or self.preview:
+            return
+        self.busy = True
+        self.action_button.set(enabled=False)
+        message = _("Updating system packages and Flatpak applications…")
+        self.status.set(text=message)
+        self.operation_status.set(text=message)
+        self.output_timer.start()
+        progress_callback = self._queue_operation_output
+
+        def operate():
             flatpak = self.catalog.backends.get("flatpak")
             scopes = flatpak.update_scopes() if flatpak else ()
             paths = (*snapshots.APT_PATHS, *(snapshots.flatpak_path(scope) for scope in scopes))
@@ -1719,7 +1754,7 @@ class StoreView(ui.View):
                 if backend_id == "flatpak":
                     success = backend.update_all(progress_callback=progress_callback, scopes=scopes)
                 else:
-                    success = backend.update_all(progress_callback=progress_callback)
+                    success = backend.update_all(progress_callback=progress_callback, approved=approved)
                 results.append((backend_id, success))
             failed = [backend for backend, success in results if not success]
             if failed:
@@ -1732,11 +1767,9 @@ class StoreView(ui.View):
     def _system_update_finished(self, count):
         self.busy = False
         self._set_update_count(count)
-        self.status.set(text=_("{count} updates remain.").format(count=count) if count else _("System is up to date."))
-        self.operation_status.set(text=_("System update completed. {count} updates remain.").format(count=count))
+        self._complete_operation(_("System update completed. {count} updates remain.").format(count=count)
+                                 if count else _("System is up to date."))
         if count:
-            self._flush_operation_output()
-            self.operation_window.close()
             self.search.set(text="")
             self._select_category(UPDATES_CATEGORY)
             return

@@ -10,6 +10,14 @@ from deb_dev_builder.core.customizer import SystemCustomizer
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.parametrize("profile", ["etc/xdg", "desktops/xfce/.config"])
+def test_xfce_shows_menu_icons(profile):
+    settings = ROOT / "configs/custom_files" / profile / "xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
+    images = ElementTree.parse(settings).find("./property[@name='Gtk']/property[@name='MenuImages']")
+    assert images is not None
+    assert images.get("type") == "bool" and images.get("value") == "true"
+
+
 def test_admin_actions_extend_xfce_only(tmp_path):
     defaults = tmp_path / "etc/xdg/Thunar/uca.xml"
     defaults.parent.mkdir(parents=True)
@@ -23,6 +31,11 @@ def test_admin_actions_extend_xfce_only(tmp_path):
     xfce.configure_thunar_actions()
     xfce.configure_thunar_actions()
     terminal, folder, text, checksum, iso, deb, copy, link, executable, search, shell = ElementTree.parse(target).findall("action")
+    theme = ROOT / "configs/custom_files/icons/Yaru"
+    for action in (folder, text, checksum, iso, deb, copy, link, executable, search, shell):
+        icon = action.findtext("icon")
+        assert icon
+        assert any(theme.glob(f"16x16/*/{icon}.png")) or any(theme.glob(f"scalable/*/{icon}.svg"))
     for entry in (copy, link):
         assert entry.find("directories") is not None
         assert entry.find("image-files") is not None

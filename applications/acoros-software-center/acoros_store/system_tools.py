@@ -291,7 +291,9 @@ class SystemTools(ui.View):
 
         def done(_result):
             self._enable_cleanup(True)
-            self.review_status.set(text=_("All reviewed packages were removed."))
+            message = _("All reviewed packages were removed.")
+            self.review_status.set(text=message)
+            self.application.notify(message, kind="success")
             self._refresh_storage()
 
         def apply():

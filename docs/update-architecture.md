@@ -74,7 +74,11 @@ The indicator uses a separate method for scheduled checks.
 - GetJob accepts the returned identifier. States are running, succeeded,
   failed, offline, deferred and unknown. The service retains the last 32 jobs in memory and exits
   after about a minute of inactivity. Treat unknown as a failed check.
-  No repository output is sent over the bus.
+- GetOutput returns new APT lines from a supplied offset only to the same
+  bus connection authorized for a manual refresh. Scheduled requests do not
+  grant log access. The service removes credentials from repository URLs
+  and retains up to 1,000 lines of 2,048 characters each per job.
+  Review the log for private repository details before sharing it.
 - Test on a private bus with
   `dbus-run-session -- env ACOROS_TEST_PRIVATE_BUS=1 pytest -q tests/test_update_bus.py`.
   This simulates the authorization service and the APT worker. Also test real

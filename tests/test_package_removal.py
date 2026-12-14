@@ -27,6 +27,12 @@ def test_apt_hook_matches_architecture_and_rejects_extra_actions():
 
     header = ["VERSION 3\n", "APT::Get::Assume-Yes=1\n", "\n"]
     remove = "example 1 amd64 none > - - none **REMOVE**\n"
+    install = "demo 1 amd64 none < 2 amd64 none /tmp/demo.deb\n"
+    mixed = header + [remove, install, install.replace("/tmp/demo.deb", "**CONFIGURE**")]
+    assert helper.matches_plan(iter(mixed), {"example:amd64"}, upgrade=True)
+    assert not helper.matches_plan(iter(mixed), {"example:amd64"})
+    assert not helper.matches_plan(iter(mixed + [remove.replace("example ", "extra ")]),
+                                   {"example:amd64"}, upgrade=True)
     assert helper.matches_plan(iter(header + [remove]), {"example:amd64"})
     assert not helper.matches_plan(iter(header + [remove]), {"example:i386"})
     assert not helper.matches_plan(iter(header + [remove, remove.replace("example ", "dependent ")]), {"example:amd64"})
@@ -171,3 +177,30 @@ def test_native_autoremove_uses_transaction_verifier(removal, monkeypatch):
     assert backend.remove_reviewed_packages(("example",), ("example:all",))
     args = backend._run_privileged.call_args.args
     assert "--no-auto-remove" in args and args[-3:] == ("remove", "--", "example")
+
+
+def test_dist_upgrade_removals_need_explicit_approval(removal, monkeypatch):
+    from acoros_store.core import apt_backend
+
+    def read(*args):
+        if args[0] == "/usr/bin/dpkg":
+            return "amd64"
+        assert "--simulate" in args and "dist-upgrade" in args
+        return "Inst new-codec (2.0)\nRemv old-codec [1.0]\nConf new-codec (2.0)"
+
+    monkeypatch.setattr(removal, "_read_command", read)
+    monkeypatch.setattr(removal, "_dpkg_inventory", lambda: {"old-codec:amd64": False})
+    plan = removal.plan_dist_upgrade()
+    assert plan == ("old-codec:amd64",)
+    apt = apt_backend.AptBackend()
+    apt._run_privileged = Mock(return_value=(True, ""))
+    assert apt.update_all()
+    assert "--no-remove" in apt._run_privileged.call_args.args
+    monkeypatch.setattr(apt_backend.os, "access", lambda *args: True)
+    assert apt.update_all(approved=plan)
+    args = apt._run_privileged.call_args.args
+    assert "dist-upgrade" in args and "--no-remove" not in args
+    assert any(arg.endswith("--dist-upgrade old-codec:amd64") for arg in args)
+    monkeypatch.setattr(removal, "_dpkg_inventory", lambda: {"old-codec:amd64": True})
+    with pytest.raises(RuntimeError, match="protected"):
+        removal.plan_dist_upgrade()

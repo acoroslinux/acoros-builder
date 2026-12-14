@@ -1,0 +1,4 @@
+[Configuration]
+FontUseSystem=FALSE
+FontName=Monospace 11
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_UNDERLINE

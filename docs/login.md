@@ -11,6 +11,19 @@ entry uses the distribution's default X session. For an explicit XFCE test,
 choose **Xfce Session** if listed, sign in and check the running session
 with `echo "$XDG_CURRENT_DESKTOP"`. The session list comes from LightDM.
 
+## XFCE screen locking
+
+On Debian 13, Devuan 6 and newer XFCE images, **Lock Screen** uses
+`xfce4-screensaver` inside your session. Move the mouse or press a key
+to reveal the unlock prompt. Enter your account password to resume.
+**Log Out** ends the session and returns to Atlantic LightDM.
+Debian 12 and Devuan 5 images still use `light-locker` and show LightDM
+when unlocking.
+
+To test, open a text editor, run `xflock4` from a terminal and unlock
+the desktop. Check that the same editor window remains open. Test
+suspend and resume separately on supported hardware.
+
 ## Which screen should appear?
 
 | Selected profile | Sign-in screen | Where defaults come from |

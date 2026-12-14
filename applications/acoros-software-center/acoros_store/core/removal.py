@@ -66,9 +66,20 @@ def plan_autoremove():
     return _parse_removals(output)
 
 
+def plan_dist_upgrade():
+    output = _read_command("/usr/bin/apt-get", "--simulate", "-y", *APT_REMOVE_OPTIONS, "dist-upgrade")
+    if re.search(r"(?m)^Purg |DOWNGRADED|held packages will be changed", output):
+        raise RuntimeError(_("The APT removal plan is invalid.") + "\n" + output)
+    return _removal_instances(output)
+
+
 def _parse_removals(output):
     if re.search(r"(?m)^(?:Inst|Conf|Purg) ", output):
         raise RuntimeError(_("APT proposed additional changes beyond removal. No packages were changed.") + "\n" + output)
+    return _removal_instances(output)
+
+
+def _removal_instances(output):
     names = re.findall(r"(?m)^Remv (\S+)", output)
     if not names:
         return ()

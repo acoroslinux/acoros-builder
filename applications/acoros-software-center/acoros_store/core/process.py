@@ -23,6 +23,8 @@ def run_process(
     input_text: str | None = None,
     output_callback: Callable[[str], None] | None = None,
     cancel_event=None,
+    env=None,
+    cwd=None,
 ) -> tuple[bool, str]:
     """Return command success and combined output, forwarding each output line."""
     try:
@@ -33,6 +35,9 @@ def run_process(
             stderr=subprocess.STDOUT,
             text=True,
             bufsize=1,
+            errors="replace",
+            env=env,
+            cwd=cwd,
         )
     except OSError as error:
         return False, str(error)

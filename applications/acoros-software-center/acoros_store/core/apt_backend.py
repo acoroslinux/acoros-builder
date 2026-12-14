@@ -898,21 +898,15 @@ class AptBackend(PackageBackend):
 
     def remove_reviewed_packages(self, names, approved, progress_callback=None, *, autoremove=False) -> bool:
         """Apply a reviewed removal plan without automatic repairs or extra removals."""
-        from ..i18n import get_current_language
         from .removal import APT_AUTOREMOVE_OPTIONS, APT_REMOVE_OPTIONS, PACKAGE_ARGUMENT
 
-        if bool(names) == autoremove or not approved or any(not PACKAGE_ARGUMENT.fullmatch(name) for name in (*names, *approved)):
+        if bool(names) == autoremove or any(not PACKAGE_ARGUMENT.fullmatch(name) for name in names):
             raise ValueError(_("The APT removal plan is invalid."))
-        helper = "/usr/libexec/acoros-apt-remove-plan"
-        if not os.access(helper, os.X_OK):
-            raise RuntimeError(_("The APT removal plan verifier is unavailable."))
-        hook = " ".join((helper, f"--language={get_current_language()}", *sorted(approved)))
         options = APT_AUTOREMOVE_OPTIONS if autoremove else APT_REMOVE_OPTIONS
         action = ("autoremove",) if autoremove else ("remove", "--", *names)
         success, self.last_operation_output = self._run_privileged(
             "/usr/bin/apt-get", "-y", *options,
-            "-o", f"DPkg::Pre-Install-Pkgs::={hook}",
-            "-o", f"DPkg::Tools::options::{helper}::Version=3",
+            *self._removal_guard(approved),
             *action, timeout=600,
             output_callback=(lambda line: progress_callback(0, line)) if progress_callback else None,
         )
@@ -946,12 +940,31 @@ class AptBackend(PackageBackend):
             logger.error(f"Failed to update '{package_name}': {e}")
             return False
     
-    def update_all(self, cancel_event=None, **kwargs) -> bool:
-        """Update all packages"""
-        progress_callback = kwargs.get("progress_callback")
+    @staticmethod
+    def _removal_guard(approved, *, upgrade=False):
+        from ..i18n import get_current_language
+        from .removal import PACKAGE_ARGUMENT
+
+        if not approved or any(not PACKAGE_ARGUMENT.fullmatch(name) for name in approved):
+            raise ValueError(_("The APT removal plan is invalid."))
+        helper = "/usr/libexec/acoros-apt-remove-plan"
+        if not os.access(helper, os.X_OK):
+            raise RuntimeError(_("The APT removal plan verifier is unavailable."))
+        flags = ["--dist-upgrade"] if upgrade else []
+        hook = " ".join((helper, f"--language={get_current_language()}", *flags, *sorted(approved)))
+        return ("-o", f"DPkg::Pre-Install-Pkgs::={hook}",
+                "-o", f"DPkg::Tools::options::{helper}::Version=3")
+
+    def update_all(self, cancel_event=None, *, progress_callback=None, approved=()) -> bool:
+        """Allow dependency changes, but only remove explicitly reviewed packages."""
+        from .removal import APT_REMOVE_OPTIONS
+
+        guard = self._removal_guard(approved, upgrade=True) if approved else ("--no-remove",)
         try:
+            if progress_callback:
+                progress_callback(0, "$ apt-get dist-upgrade")
             success, output = self._run_privileged(
-                "apt-get", "upgrade", "-y",
+                "/usr/bin/apt-get", "-y", *APT_REMOVE_OPTIONS, *guard, "dist-upgrade",
                 timeout=1800, cancel_event=cancel_event,
                 output_callback=lambda line: progress_callback(0.0, line) if progress_callback else None,
             )
@@ -988,7 +1001,13 @@ class AptBackend(PackageBackend):
         callback = (lambda line: progress_callback(0.0, line)) if progress_callback else None
         if os.path.isfile("/usr/share/dbus-1/system-services/org.acoros.Updates1.service"):
             from .refresh_client import request_refresh
-            state = request_refresh(scheduled=True) if background else request_refresh()
+            if background:
+                state = request_refresh(scheduled=True)
+            elif callback:
+                callback("$ apt-get --error-on=any update")
+                state = request_refresh(output_callback=callback)
+            else:
+                state = request_refresh()
             success = state == "succeeded"
             output = ""
             if not success:

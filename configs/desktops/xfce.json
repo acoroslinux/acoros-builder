@@ -24,8 +24,7 @@
     "python3-gi",
     "gir1.2-gtk-3.0",
     "mousepad",
-    "thunar-volman",
-    "light-locker"
+    "thunar-volman"
   ],
   "custom_files": [
     {
@@ -63,25 +62,42 @@
         "mate-polkit"
       ]
     },
+    "debian-12": {
+      "packages": ["light-locker"]
+    },
     "devuan-5": {
       "packages": [
+        "light-locker",
         "policykit-1-gnome"
       ]
     },
+    "debian-13": {
+      "packages": ["xfce4-screensaver"],
+      "build_exclude_packages": ["light-locker"]
+    },
+    "debian-14": {
+      "packages": ["xfce4-screensaver"],
+      "build_exclude_packages": ["light-locker"]
+    },
+    "debian-testing": {
+      "packages": ["xfce4-screensaver"],
+      "build_exclude_packages": ["light-locker"]
+    },
+    "debian-sid": {
+      "packages": ["xfce4-screensaver"],
+      "build_exclude_packages": ["light-locker"]
+    },
     "devuan-6": {
-      "packages": [
-        "xfce-polkit"
-      ]
+      "packages": ["xfce4-screensaver", "xfce-polkit"],
+      "build_exclude_packages": ["light-locker"]
     },
     "devuan-testing": {
-      "packages": [
-        "xfce-polkit"
-      ]
+      "packages": ["xfce4-screensaver", "xfce-polkit"],
+      "build_exclude_packages": ["light-locker"]
     },
     "devuan-ceres": {
-      "packages": [
-        "xfce-polkit"
-      ]
+      "packages": ["xfce4-screensaver", "xfce-polkit"],
+      "build_exclude_packages": ["light-locker"]
     }
   }
 }

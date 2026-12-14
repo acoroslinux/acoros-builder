@@ -2,7 +2,7 @@
 """D-Bus activated APT metadata service. Run as an isolated script."""
 
 import os
-import subprocess
+import re
 import sys
 import threading
 import time
@@ -15,6 +15,7 @@ if __name__ == "__main__" and sys.flags.isolated:
     sys.path.insert(0, "/usr/lib/acoros-software-center")
 
 from acoros_store import automatic
+from acoros_store.core.process import run_process
 
 NAME = "org.acoros.Updates1"
 PATH = "/org/acoros/Updates1"
@@ -33,28 +34,32 @@ INTERFACE = Gio.DBusNodeInfo.new_for_xml(f"""
       <arg type="s" direction="in" name="job"/>
       <arg type="s" direction="out" name="state"/>
     </method>
+    <method name="GetOutput">
+      <arg type="s" direction="in" name="job"/>
+      <arg type="u" direction="in" name="offset"/>
+      <arg type="as" direction="out" name="lines"/>
+    </method>
   </interface>
 </node>
 """).interfaces[0]
 
 
-def refresh():
+def refresh(output_callback=None):
     try:
-        completed = subprocess.run(
+        success, _output = run_process(
             ["/usr/bin/apt-get", "--error-on=any", "update"],
             env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C", "HOME": "/root"},
-            cwd="/", stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-            timeout=900, check=False,
+            cwd="/", timeout=900, output_callback=output_callback,
         )
-        if completed.returncode:
+        if not success:
             return "failed"
         STAMP.touch(mode=0o644)
         return "succeeded"
-    except (OSError, subprocess.TimeoutExpired):
+    except OSError:
         return "failed"
 
 
-def scheduled_refresh():
+def scheduled_refresh(output_callback=None):
     """Bound downloads across sessions and D-Bus service restarts."""
     try:
         now = time.time()
@@ -65,7 +70,7 @@ def scheduled_refresh():
         ATTEMPT.touch(mode=0o600)
         if not Gio.NetworkMonitor.get_default().get_network_available():
             return "offline"
-        return refresh()
+        return refresh(output_callback)
     except (OSError, GLib.Error):
         return "failed"
 
@@ -73,11 +78,20 @@ def scheduled_refresh():
 class Service:
     def __init__(self):
         self.jobs = {}
+        self.logs = {}
+        self.readers = {}
         self.current = None
         self.pending = set()
         self.idle_since = time.monotonic()
 
     def handle(self, bus, sender, path, interface, method, parameters, invocation):
+        if method == "GetOutput":
+            job, offset = parameters.unpack()
+            if sender not in self.readers.get(job, ()):
+                invocation.return_dbus_error(NAME + ".Denied", "Output unavailable")
+                return
+            invocation.return_value(GLib.Variant("(as)", (self.logs[job][offset:],)))
+            return
         if method == "GetJob":
             job, = parameters.unpack()
             invocation.return_value(GLib.Variant("(s)", (self.jobs.get(job, "unknown"),)))
@@ -124,13 +138,27 @@ class Service:
         if self.current is None:
             self.current = uuid.uuid4().hex
             self.jobs[self.current] = "running"
+            self.logs[self.current] = []
+            self.readers[self.current] = set()
             if len(self.jobs) > 32:
-                del self.jobs[next(iter(self.jobs))]
+                oldest = next(iter(self.jobs))
+                for records in (self.jobs, self.logs, self.readers):
+                    del records[oldest]
             threading.Thread(target=self.worker, args=(scheduled,), daemon=True).start()
+        if not scheduled:
+            self.readers[self.current].add(sender)
         invocation.return_value(GLib.Variant("(s)", (self.current,)))
 
     def worker(self, scheduled):
-        GLib.idle_add(self.finished, scheduled_refresh() if scheduled else refresh())
+        lines = self.logs[self.current]
+
+        def record(line):
+            # One writer per job. Strip URI credentials and bound D-Bus replies.
+            if len(lines) < 1000:
+                line = re.sub(r"(://)[^\s/]+@", r"\1", line.replace("\x00", ""))
+                lines.append(line[:2048])
+
+        GLib.idle_add(self.finished, scheduled_refresh(record) if scheduled else refresh(record))
 
     def finished(self, state):
         self.jobs[self.current] = state

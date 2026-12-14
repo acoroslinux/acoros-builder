@@ -26,6 +26,27 @@ def test_session_policies_reference_selectable_desktop_profiles():
         assert set(POLICY[key]) <= profiles
 
 
+@pytest.mark.parametrize('distro', [
+    'debian-13', 'debian-14', 'debian-testing', 'debian-sid',
+    'devuan-6', 'devuan-testing', 'devuan-ceres',
+])
+def test_xfce_locks_in_session_and_keeps_lightdm_for_login(distro):
+    config = BuildOrchestrator(distro=distro, desktop='xfce', mode='mock').config
+    assert config['display_manager'] == 'lightdm'
+    assert 'xfce4-screensaver' in config['software']
+    assert 'light-locker' not in config['software']
+    assert 'light-locker' in config['build_exclude_packages']
+    assert 'light-locker' not in config['exclude_packages']
+
+
+@pytest.mark.parametrize('distro', ['debian-12', 'devuan-5'])
+def test_older_xfce_suites_keep_the_available_locker(distro):
+    config = BuildOrchestrator(distro=distro, desktop='xfce', mode='mock').config
+    assert 'light-locker' in config['software']
+    assert 'xfce4-screensaver' not in config['software']
+    assert 'light-locker' not in config.get('build_exclude_packages', [])
+
+
 @pytest.mark.parametrize('distro', ['debian-14', 'debian-testing', 'debian-sid', 'devuan-testing', 'devuan-ceres'])
 def test_recent_budgie_selects_its_native_wayland_stack(distro):
     build = BuildOrchestrator(distro=distro, desktop='budgie', variant='live', mode='mock')

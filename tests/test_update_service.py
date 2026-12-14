@@ -31,15 +31,15 @@ def test_policy_and_activation_files():
 
 
 def test_only_success_sets_stamp(service, monkeypatch):
-    run = Mock(return_value=Mock(returncode=100))
-    monkeypatch.setattr(service.subprocess, "run", run)
+    run = Mock(return_value=(False, "failed"))
+    monkeypatch.setattr(service, "run_process", run)
     assert service.refresh() == "failed"
     assert not service.STAMP.exists()
-    run.side_effect = service.subprocess.TimeoutExpired("apt-get", 900)
+    run.side_effect = OSError("apt-get")
     assert service.refresh() == "failed"
     assert not service.STAMP.exists()
     run.side_effect = None
-    run.return_value.returncode = 0
+    run.return_value = (True, "")
     assert service.refresh() == "succeeded"
     assert service.STAMP.exists()
     assert run.call_args.args[0] == ["/usr/bin/apt-get", "--error-on=any", "update"]
@@ -68,6 +68,15 @@ def test_authorization_and_join(service, monkeypatch):
     assert first == second == (daemon.current,)
     thread.return_value.start.assert_called_once()
     request(":1.5", False).return_dbus_error.assert_called_once()
+    daemon.logs[first[0]].extend(["first", "second"])
+    for sender in (":1.3", ":1.5"):
+        invocation = Mock()
+        daemon.handle(bus, sender, service.PATH, service.NAME, "GetOutput",
+                      service.GLib.Variant("(su)", (first[0], 1)), invocation)
+        if sender == ":1.3":
+            assert invocation.return_value.call_args.args[0].unpack() == (["second"],)
+        else:
+            invocation.return_dbus_error.assert_called_once()
     daemon.finished("failed")
     assert daemon.jobs[first[0]] == "failed"
     assert request(":1.3", True).return_value.call_args.args[0].unpack() != first
@@ -120,6 +129,10 @@ def test_scheduled_refresh_policy_is_local_and_noninteractive(service, monkeypat
             invocation.return_dbus_error.assert_called_once()
     thread.return_value.start.assert_called_once()
     assert thread.call_args.kwargs["args"] == (True,)
+    read = Mock()
+    daemon.handle(bus, sender, service.PATH, service.NAME, "GetOutput",
+                  service.GLib.Variant("(su)", (daemon.current, 0)), read)
+    read.return_dbus_error.assert_called_once()
 
 
 def test_background_offline_backoff_and_reuse(service, monkeypatch, tmp_path):
@@ -127,8 +140,8 @@ def test_background_offline_backoff_and_reuse(service, monkeypatch, tmp_path):
     monitor = Mock()
     monkeypatch.setattr(service.Gio.NetworkMonitor, "get_default", lambda: monitor)
     monitor.get_network_available.return_value = False
-    run = Mock(return_value=Mock(returncode=0))
-    monkeypatch.setattr(service.subprocess, "run", run)
+    run = Mock(return_value=(True, ""))
+    monkeypatch.setattr(service, "run_process", run)
     assert service.scheduled_refresh() == "offline"
     assert not service.STAMP.exists()
     monitor.get_network_available.return_value = True
@@ -197,3 +210,19 @@ def test_startup_refresh_uses_background_authorization(service, monkeypatch, tmp
     request.reset_mock()
     catalog.refresh_sources(reindex=False)
     request.assert_called_once_with()
+
+
+def test_manual_check_forwards_apt_output_before_failure(service, monkeypatch):
+    from acoros_store.core import apt_backend, refresh_client
+
+    backend = apt_backend.AptBackend()
+    monkeypatch.setattr(apt_backend.os.path, "isfile", lambda path: True)
+    def refresh(*, output_callback):
+        output_callback("Hit:1 example")
+        output_callback("Failed to fetch index")
+        return "failed"
+
+    monkeypatch.setattr(refresh_client, "request_refresh", refresh)
+    lines = []
+    assert not backend.refresh_repositories(lambda _, line: lines.append(line))
+    assert lines[:3] == ["$ apt-get --error-on=any update", "Hit:1 example", "Failed to fetch index"]

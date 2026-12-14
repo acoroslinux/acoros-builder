@@ -133,7 +133,10 @@ nav a[aria-current="page"] {
 .button-secondary { color: var(--text); border-color: #667780; background: #111b20bb; }
 .button-secondary:hover { color: var(--text); background: #263a44; }
 
-.home-editions, .inner-page { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.home-editions, .inner-page, .aurora { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.aurora { border-top: 1px solid var(--border); }
+.aurora h2 { font-size: clamp(1.75rem, 4vw, 3rem); letter-spacing: -.045em; }
+.aurora p { max-width: 72ch; margin-top: 1rem; color: var(--muted); }
 
 .section-heading { margin-bottom: 1.5rem; }
 .section-heading h2, .page-intro h1 {

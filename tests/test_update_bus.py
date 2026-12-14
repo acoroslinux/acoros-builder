@@ -23,8 +23,13 @@ def test_private_refresh_bus(monkeypatch, tmp_path):
     daemon = service.Service()
     monkeypatch.setattr(service.automatic, "POLICY", tmp_path / "policy")
     monkeypatch.setattr(service.automatic, "allowed_session", lambda: True)
-    monkeypatch.setattr(service, "refresh", lambda: "succeeded")
-    monkeypatch.setattr(service, "scheduled_refresh", lambda: "offline")
+    def refresh(output):
+        output("Hit:1 https://user:secret@example.com Debian")
+        output("Reading package lists...")
+        return "succeeded"
+
+    monkeypatch.setattr(service, "refresh", refresh)
+    monkeypatch.setattr(service, "scheduled_refresh", lambda output: "offline")
     authority = Gio.DBusNodeInfo.new_for_xml("""
     <node><interface name="org.freedesktop.PolicyKit1.Authority">
     <method name="CheckAuthorization">
@@ -47,7 +52,8 @@ def test_private_refresh_bus(monkeypatch, tmp_path):
     loop = GLib.MainLoop()
     client = subprocess.Popen([sys.executable, "-c",
         "from acoros_store.core.refresh_client import request_refresh, set_automatic; "
-        "print(request_refresh(), request_refresh(), request_refresh(scheduled=True)); set_automatic('apt', True)"],
+        "lines = []; print(request_refresh(), request_refresh(output_callback=lines.append), "
+        "request_refresh(scheduled=True)); print(*lines); set_automatic('apt', True)"],
         env=dict(os.environ, PYTHONPATH=str(app)), stdout=subprocess.PIPE, text=True, cwd=tmp_path)
     def done():
         if client.poll() is not None:
@@ -59,7 +65,7 @@ def test_private_refresh_bus(monkeypatch, tmp_path):
     loop.run()
     if client.poll() is None:
         client.kill()
-    assert client.communicate()[0].strip() == "denied succeeded offline"
+    assert client.communicate()[0].strip() == "denied succeeded offline\nHit:1 https://example.com Debian Reading package lists..."
     assert (tmp_path / "policy/apt").is_file()
 
 

@@ -34,6 +34,28 @@ if [[ ! -x "$icon_cache_helper" ]]; then
 fi
 
 apt-get install -y --no-install-recommends "${packages[@]}"
+# Start menu monitors before the first optional Flatpak installation.
+install -d /etc/profile.d /etc/X11/Xsession.d /var/lib/flatpak/exports/share/applications
+cat > /etc/profile.d/acoros-flatpak.sh <<'EOF'
+# Login shells and Xsession can both source this file.
+if [ -n "${HOME:-}" ]; then
+    _acoros_user_exports=${XDG_DATA_HOME:-"$HOME/.local/share"}/flatpak/exports/share
+    if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && [ ! -d "$_acoros_user_exports/applications" ]; then
+        mkdir -p -- "$_acoros_user_exports/applications" 2>/dev/null || :
+    fi
+    XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
+    for _acoros_exports in /var/lib/flatpak/exports/share "$_acoros_user_exports"; do
+        case ":$XDG_DATA_DIRS:" in
+            *":$_acoros_exports:"*|*":$_acoros_exports/:"*) ;;
+            *) XDG_DATA_DIRS="$_acoros_exports:$XDG_DATA_DIRS" ;;
+        esac
+    done
+    export XDG_DATA_DIRS
+    unset _acoros_exports _acoros_user_exports
+fi
+EOF
+ln -sf /etc/profile.d/acoros-flatpak.sh /etc/X11/Xsession.d/19acoros-flatpak
+
 install -d /etc/cron.d /etc/xdg/autostart
 cat > /etc/cron.d/acoros-updates <<'EOF'
 17 * * * * root /usr/bin/python3 -I /usr/lib/acoros-software-center/acoros_store/automatic.py --system

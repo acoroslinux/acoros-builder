@@ -5,6 +5,7 @@
     <property name="IconThemeName" type="string" value="Yaru-red-dark"/>
   </property>
   <property name="Gtk" type="empty">
+    <property name="MenuImages" type="bool" value="true"/>
     <property name="FontName" type="string" value="Sans 10"/>
     <property name="MonospaceFontName" type="string" value="Monospace 10"/>
   </property>
